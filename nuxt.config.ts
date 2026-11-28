@@ -66,6 +66,11 @@ export default defineNuxtConfig({
   },
   routeRules: {
     "/": { prerender: true },
+    // On every response. The page's own Content-Security-Policy, with hashes for its inline scripts, is written to
+    // _headers by scripts/csp.mjs after the build; it must not be set here too, or responses would carry two.
+    "/**": { headers: { "X-Content-Type-Options": "nosniff", "Referrer-Policy": "strict-origin-when-cross-origin" } },
+    // The API only returns JSON.
+    "/api/**": { headers: { "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'" } },
   },
   nitro: {
     preset: "cloudflare_module",
