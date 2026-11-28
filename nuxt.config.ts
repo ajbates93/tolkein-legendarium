@@ -49,7 +49,7 @@ export default defineNuxtConfig({
         },
         { name: "color-scheme", content: "light dark" },
         { name: "author", content: "Alex Bates" },
-        { name: "theme-color", content: "#173a31" },
+        { name: "theme-color", content: "#232A7A" },
         { property: "og:type", content: "website" },
         { property: "og:site_name", content: "Peoples of Middle-earth" },
         { property: "og:title", content: "Peoples of Middle-earth" },

@@ -10,6 +10,8 @@ import type { View } from "./viewport";
 
 export interface Theme {
   bg: string; surface: string; ink: string; muted: string; line: string; faint: string; accent: string;
+  /** Highlighted lines: bloodlines, relationship routes and their overlays. */
+  route: string;
   tutor: string; create: string; onMark: string;
   group: Record<string, string>;
   mark: Record<string, string>;
@@ -27,7 +29,7 @@ export function readTheme(el: Element, groups: string[]): Theme {
   const v = (n: string) => cs.getPropertyValue(n).trim();
   const t: Omit<Theme, "key"> = {
     bg: v("--bg"), surface: v("--surface"), ink: v("--ink"), muted: v("--muted"), line: v("--line"), faint: v("--faint"),
-    accent: v("--accent"), tutor: v("--tutor"), create: v("--create"), onMark: v("--on-mark"),
+    accent: v("--accent"), route: v("--route") || v("--accent"), tutor: v("--tutor"), create: v("--create"), onMark: v("--on-mark"),
     group: Object.fromEntries(groups.map((g) => [g, v("--g-" + g)])),
     mark: Object.fromEntries(MARKS.map((m) => [m, v("--mk-" + m)])),
     sil: [v("--sil-0"), v("--sil-1"), v("--sil-2")],
@@ -240,7 +242,7 @@ export function draw(ctx: CanvasRenderingContext2D, scene: Scene, theme: Theme, 
 
   // Lines: dim ones first, then highlighted ones on top, as paint() reorders the SVG.
   const edgeColour = (e: PreparedEdge, on: boolean, gone: boolean) => {
-    if (focus && on && e.cls !== "m2" && e.cls !== "tutor" && e.cls !== "create") return T.accent;
+    if (focus && on && e.cls !== "m2" && e.cls !== "tutor" && e.cls !== "create") return T.route;
     if (gone || (focus && !on)) return e.cls === "m2" ? T.surface : T.faint;
     return e.cls === "m2" ? T.surface : e.cls === "tutor" ? T.tutor : e.cls === "create" ? T.create : T.line;
   };
@@ -263,7 +265,7 @@ export function draw(ctx: CanvasRenderingContext2D, scene: Scene, theme: Theme, 
   for (const i of litEdges) strokeEdge(scene.edges[i]!, edgeColour(scene.edges[i]!, true, !!s.gone?.edges.has(i)));
   ctx.setLineDash([]);
   ctx.lineCap = "butt";
-  ctx.strokeStyle = T.accent;
+  ctx.strokeStyle = T.route;
   ctx.lineWidth = 1.6;
   for (const p of s.overlays) ctx.stroke(p);
   ctx.lineWidth = 2.6;

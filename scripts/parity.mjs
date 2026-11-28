@@ -4,6 +4,7 @@
 // Prints one line per check and writes screenshots of interaction states to tests/screenshots/out/parity-*.png.
 import { chromium, devices } from "playwright";
 import { alignToLegacy } from "./align.mjs";
+import { useLegacyPalette } from "./legacy-palette.mjs";
 import { mkdir, writeFile } from "node:fs/promises";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -27,6 +28,7 @@ async function pair(opts, hash = "") {
   const mk = async (target, legacy) => {
     const ctx = await browser.newContext(opts);
     const page = await ctx.newPage();
+    if (!legacy) await useLegacyPalette(page, opts.colorScheme ?? "light");
     const errors = [];
     page.on("pageerror", (e) => errors.push(String(e)));
     await page.goto(target + hash);

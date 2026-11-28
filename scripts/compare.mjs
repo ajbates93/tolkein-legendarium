@@ -4,6 +4,7 @@
 // Writes tests/screenshots/out/<region>-<theme>.png (legacy left, rebuild right) and prints frame rates and pixel diffs.
 import { chromium } from "playwright";
 import { alignToLegacy } from "./align.mjs";
+import { useLegacyPalette } from "./legacy-palette.mjs";
 import { mkdir } from "node:fs/promises";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -31,6 +32,7 @@ const browser = await chromium.launch();
 async function open(theme, target, dpr = 1) {
   const ctx = await browser.newContext({ viewport: { width: 1400, height: 900 }, colorScheme: theme, deviceScaleFactor: dpr });
   const page = await ctx.newPage();
+  if (target !== legacyUrl) await useLegacyPalette(page, theme);
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   await page.goto(target);
