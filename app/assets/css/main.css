@@ -200,3 +200,11 @@ header.top .find input,header.top .find.wide input{width:100%}
 .menu-panel.about{width:min(380px,calc(100vw - 24px));font-size:.84rem;color:var(--muted)}
 .menu-panel.about p{margin:0 0 8px}.menu-panel.about p:last-child{margin:0}
 @media (max-width:640px){ .menu-btn.info{width:30px} }
+/* Silmaril badges: three coloured dots in the key, and a dot per jewel on the card. */
+.lines svg.d3{width:40px;height:14px;overflow:visible}
+.lines svg.d3 .siln{font-size:8.5px;font-weight:700;fill:var(--on-mark);text-anchor:middle;font-family:var(--body)}
+.lines .sil-key{white-space:normal}
+#card .meta .sil-tag{display:inline-flex;align-items:center;gap:3px}
+.sil-dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+.sil-dot.sil-0{background:var(--sil-0)}.sil-dot.sil-1{background:var(--sil-1)}.sil-dot.sil-2{background:var(--sil-2)}
+.sil-dot:last-of-type{margin-right:3px}

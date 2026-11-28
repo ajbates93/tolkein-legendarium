@@ -17,6 +17,10 @@ const name = (id: string) => T.tree.byId[id]!.name;
   <p v-if="info.aka" class="aka">{{ info.aka }}</p>
   <div class="meta">
     <span v-for="(m, i) in info.meta" :key="i" :class="{ tag: i > 0 }">{{ m }}</span>
+    <span v-if="info.silmaril" class="tag sil-tag">
+      <i v-for="j in info.silmaril.jewels" :key="j" class="sil-dot" :class="`sil-${j}`" aria-hidden="true" />{{ info.silmaril.text }}
+    </span>
+    <span v-if="info.fate" class="tag">{{ info.fate }}</span>
   </div>
   <p v-if="info.title"><strong>{{ info.title }}</strong></p>
   <p v-if="info.dates" class="dates">{{ info.dates }}</p>

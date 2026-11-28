@@ -82,11 +82,27 @@ describe("timeline", () => {
 
 describe("cards", () => {
   it("match for every node", () => {
+    // The Silmaril badge was reworded at the owner's request ("Held all three Silmarils (2nd holder of each)"
+    // instead of "Silmaril: 2nd to hold it"); everything else on every card still matches the legacy page.
+    const notSil = (m: string) => !m.startsWith("Silmaril:");
     const got = Object.fromEntries(tree.nodes.map((n) => {
       const c = cardInfo(tree, n);
-      return [n.id, { name: c.name, aka: c.aka, meta: c.meta, title: c.title, dates: c.dates, relatives: c.relatives }];
+      return [n.id, { name: c.name, aka: c.aka, meta: [...c.meta, ...(c.fate ? [c.fate] : [])], title: c.title, dates: c.dates, relatives: c.relatives }];
     }));
-    expect(got).toEqual(gCards);
+    const want = Object.fromEntries(Object.entries(gCards).map(([id, c]) => [id, { ...c, meta: c.meta.filter(notSil) }]));
+    expect(got).toEqual(want);
+  });
+  it("Silmaril badges say which jewels and in what order", () => {
+    const badge = (id: string) => cardInfo(tree, tree.byId[id]!).silmaril;
+    expect(badge("feanor")).toEqual({ jewels: [0, 1, 2], text: "Held all three Silmarils (1st holder of each)" });
+    expect(badge("melkor")).toEqual({ jewels: [0, 1, 2], text: "Held all three Silmarils (2nd holder of each)" });
+    expect(badge("eonwe")).toEqual({ jewels: [0, 2], text: "Held two Silmarils (3rd holder of each)" });
+    expect(badge("beren")).toEqual({ jewels: [1], text: "Held a Silmaril twice (3rd and 6th holder)" });
+    expect(badge("earendil")).toEqual({ jewels: [1], text: "Held a Silmaril (10th holder)" });
+    expect(badge("frodo")).toBeNull();
+    // Every holder in the legacy data gets a badge, and nobody else does.
+    const holders = Object.entries(gCards).filter(([, c]) => c.meta.some((m) => m.startsWith("Silmaril:"))).map(([id]) => id).sort();
+    expect(tree.nodes.filter((n) => badge(n.id)).map((n) => n.id).sort()).toEqual(holders);
   });
   it("date lines", () => {
     expect(Object.fromEntries(tree.nodes.filter((n) => n.dates).map((n) => [n.id, n.dates]))).toEqual(gDates);

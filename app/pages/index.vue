@@ -180,7 +180,7 @@ onBeforeUnmount(() => { document.removeEventListener("pointerdown", onDocDown); 
         <span><svg class="d"><circle class="mk mk-one" cx="6" cy="6" r="4.5" /></svg>The One Ring</span>
         <span><svg class="d"><circle class="mk mk-nine" cx="6" cy="6" r="4.5" /></svg>One of the Nine</span>
         <span><svg class="d"><circle class="mk mk-helm" cx="6" cy="6" r="4.5" /></svg>Dragon-helm of Dor-lómin</span>
-        <span><svg class="d"><circle class="sil sil-1" cx="6" cy="6" r="6" /></svg>Order of Silmaril possession (one colour per jewel)</span>
+        <span class="sil-key"><svg class="d3" viewBox="0 0 40 14" aria-hidden="true"><circle class="sil sil-0" cx="7" cy="7" r="6.5" /><circle class="sil sil-1" cx="20" cy="7" r="6.5" /><circle class="sil sil-2" cx="33" cy="7" r="6.5" /></svg>The three Silmarils, one colour each. The number on a dot is the order of holding: Fëanor, who made them, is 1st.</span>
       </div>
           </div>
         </div>
