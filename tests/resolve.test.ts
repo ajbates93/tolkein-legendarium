@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { dataset } from "../shared/dataset";
 import { buildTree } from "../app/utils/tree";
-import { editDistance, resolveName } from "../app/utils/resolve";
+import { editDistance, isQuestionShaped, resolveName, suggestNames } from "../app/utils/resolve";
 
 const tree = buildTree(dataset);
 const r = (s: string | null) => resolveName(tree.nodes, s);
@@ -49,5 +49,23 @@ describe("resolveName", () => {
     expect(editDistance("kitten", "sitting")).toBe(3);
     expect(editDistance("abc", "abc")).toBe(0);
     expect(editDistance("abcdef", "x", 2)).toBe(3);
+  });
+});
+
+describe("type-ahead suggestions", () => {
+  const first = (q: string) => suggestNames(tree.nodes, q)[0]?.id;
+  it("suggests the right person for names written with epithets", () => {
+    expect(first("gandalf the grey")).toBe("gandalf");
+    expect(first("aragorn son of arathorn")).toBe("aragorn");
+    expect(first("thorin oakenshield")).toBe("thorin2");
+  });
+  it("treats those as names, and relationship questions as questions", () => {
+    for (const q of ["gandalf the grey", "aragorn son of arathorn", "thorin oakenshield"]) expect(isQuestionShaped(q)).toBe(false);
+    expect(isQuestionShaped("how is aragorn related to elros")).toBe(true);
+    // A question gets no name suggestions from the fallback, so Enter sends it to the model.
+    expect(suggestNames(tree.nodes, "how is aragorn related to elros")).toEqual([]);
+  });
+  it("keeps the legacy substring results when there are any", () => {
+    expect(first("galadr")).toBe("galadriel");
   });
 });

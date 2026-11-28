@@ -6,8 +6,8 @@
 // box, so the page never shifts.
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { useTree } from "../composables/useTree";
+import { isQuestionShaped, resolveName, suggestNames } from "../utils/resolve";
 import { searchNames } from "../utils/search";
-import { resolveName } from "../utils/resolve";
 import type { TreeNode, TreePerson } from "../utils/tree";
 
 interface Turnstile {
@@ -28,16 +28,13 @@ const TOKEN_TIMEOUT_MS = 120_000;
 
 const q = ref("");
 const hitsOpen = ref(false);
-const hits = computed(() => searchNames(tree.nodes, q.value));
+// Suggestions as you type. With the model on, epithets ("Gandalf the Grey") resolve here too, so a plain name never
+// needs Turnstile or a model call. With the model off, the box behaves exactly as the legacy page's.
+const hits = computed(() => (askOn.value ? suggestNames(tree.nodes, q.value) : searchNames(tree.nodes, q.value)));
 const sub = (n: TreeNode) => (n.kind === "person" ? n.title ?? "" : n.sub);
 const person = (id: string) => tree.byId[id] as TreePerson;
 
-const QUESTION_START = /^(how|who|whose|what|which|where|when|is|are|was|were|did|does|do|can|could|show|find|tell|locate|related)\b/;
-/** Looks like something to ask rather than a name to look up. */
-const questionShaped = (s: string) => {
-  const t = s.trim().toLowerCase();
-  return t.includes("?") || QUESTION_START.test(t) || /\b(related|relation|kin|cousin|ancestor|descendant)\b/.test(t) || /\s(and|to)\s/.test(t) || t.split(/\s+/).length > 4;
-};
+const questionShaped = isQuestionShaped;
 const offerAsk = computed(() => askOn.value && !!q.value.trim() && (questionShaped(q.value) || !hits.value.length));
 
 // ---------- popover for the question flow ----------

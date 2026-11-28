@@ -1,7 +1,7 @@
 // Turns a name as a visitor wrote it into people on the tree. Used by the natural-language search box, whose model
 // only copies names out of the question; this decides who they mean.
 import type { TreePerson, TreeNode } from "./tree";
-import { norm } from "./search";
+import { norm, searchNames } from "./search";
 
 export type Resolved =
   | { kind: "one"; id: string }
@@ -82,4 +82,25 @@ function resolvePhrase(nodes: TreeNode[], written: string | null | undefined, fu
     else if (d === best && d <= max) ids.push(n.id);
   }
   return pick(best <= max ? ids : []) ?? { kind: "none" };
+}
+
+const QUESTION_START = /^(how|who|whose|what|which|where|when|is|are|was|were|did|does|do|can|could|show|find|tell|locate|related)\b/;
+
+/** Looks like something to ask the model rather than a name to look up. */
+export function isQuestionShaped(s: string): boolean {
+  const t = s.trim().toLowerCase();
+  return t.includes("?") || QUESTION_START.test(t) || /\b(related|relation|kin|cousin|ancestor|descendant)\b/.test(t) || /\s(and|to)\s/.test(t) || t.split(/\s+/).length > 4;
+}
+
+/**
+ * Type-ahead suggestions: the legacy substring search first; when that finds nobody, the same matching the
+ * search box uses for the model's answers, so "Gandalf the Grey" or "Thorin Oakenshield" still suggests someone.
+ */
+export function suggestNames(nodes: TreeNode[], query: string, limit = 8): TreeNode[] {
+  const hits = searchNames(nodes, query, limit);
+  if (hits.length || isQuestionShaped(query)) return hits;
+  const r = resolveName(nodes, query);
+  const ids = r.kind === "one" ? [r.id] : r.kind === "many" ? r.ids : [];
+  const byId = new Map(nodes.map((n) => [n.id, n]));
+  return ids.slice(0, limit).map((id) => byId.get(id)!);
 }
