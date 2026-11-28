@@ -2,19 +2,62 @@
 
 An interactive family tree of every people in Tolkien's legendarium: 611 entries covering the Ainur, Elves, Dwarves, Men, Hobbits, Ents, Eagles and the servants of the Enemy.
 
-Hover a name for a short biography and dates. Select it to trace ancestors and descendants. "How is X related to…?" works out the relationship between any two people. A timeline slider fades everyone not alive in a given year, and a mini-map shows where you are.
+Hover a name for a short biography and dates. Select it to trace ancestors and descendants. "How is X related to…?" works out the relationship between any two people, and an optional search box answers the same question typed in plain English. A timeline slider fades everyone not alive in a given year, and a mini-map shows where you are.
+
+## How it is built
+
+The site is a Nuxt 4 app deployed as one Cloudflare Worker. The page is prerendered and served as a static asset; the same Worker runs the one API route, `/api/ask`, behind the natural-language search box.
+
+The tree is drawn on a single `<canvas>`. Everything it draws, and every answer it gives, comes from pure functions in `app/utils/` that were ported from the original single-file page and are tested against a recording of that page's behaviour. The data lives in `data/*.json` with hand-placed coordinates; `shared/data.ts` holds its types and a validator that runs before every build.
+
+The natural-language search sends the visitor's question to Claude Haiku 5.5, which only turns it into `{intent, a, b}` (relate two people, find one, or neither). The page then resolves the names and runs the same relationship finder as the rest of the site, so the model never works out a relationship itself. Cloudflare Turnstile is checked before the model is called, so a blocked request costs nothing.
 
 ## Running it
 
-The site is a single static page in `public/index.html` with no build step.
+Use Node 24 (`nvm use` reads `.nvmrc`).
 
 ```
 npm install
-npm run dev      # local preview
-npm run deploy   # publish to Cloudflare (needs `wrangler login` first)
+npm run dev       # Nuxt dev server with hot reload
+npm run preview   # production build served by wrangler dev, as Cloudflare runs it
+npm test          # unit tests against the golden record
+npm run typecheck
+npm run deploy    # build and publish to Cloudflare (needs `wrangler login`)
 ```
 
-`wrangler.jsonc` serves `public/` through Cloudflare Workers static assets.
+## Configuration
+
+| Name | Kind | Where it is set | Purpose |
+|---|---|---|---|
+| `NUXT_PUBLIC_SEARCH_ENABLED` | Variable | `vars` in `wrangler.jsonc` | The kill switch for the search box. `"true"` shows it; `"false"` hides it and makes `/api/ask` return 404. |
+| `NUXT_PUBLIC_TURNSTILE_SITE_KEY` | Variable | `vars` in `wrangler.jsonc` | Public Turnstile site key. Not a secret. |
+| `NUXT_TURNSTILE_SECRET_KEY` | Secret | `wrangler secret put`, `.env` locally | Verifies Turnstile tokens. |
+| `NUXT_ANTHROPIC_API_KEY` | Secret | `wrangler secret put`, `.env` locally | Calls Claude Haiku 5.5. |
+
+Locally, put the two secrets in `.env`, which git ignores; both `nuxt dev` and `wrangler dev` read it. In production, set them once with `npx wrangler secret put NUXT_TURNSTILE_SECRET_KEY` and `npx wrangler secret put NUXT_ANTHROPIC_API_KEY`; they carry over to later deploys.
+
+### Turning search on or off
+
+Change `NUXT_PUBLIC_SEARCH_ENABLED` in `wrangler.jsonc` and run `npm run deploy`. A redeploy is needed on purpose: the page is prerendered, so `nuxt.config.ts` reads the flag from `wrangler.jsonc` at build time, and the Worker reads the same value at runtime, which keeps the box and the route in step.
+
+For a local test of the search box with the flag on, Cloudflare's always-pass Turnstile test keys avoid the human check:
+
+```
+NUXT_PUBLIC_SEARCH_ENABLED=true NUXT_PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA npm run build
+npx wrangler dev --var NUXT_PUBLIC_SEARCH_ENABLED:true \
+  --var NUXT_PUBLIC_TURNSTILE_SITE_KEY:1x00000000000000000000AA \
+  --var NUXT_TURNSTILE_SECRET_KEY:1x0000000000000000000000000000000AA
+```
+
+## Checks against the original page
+
+The original page is kept in `legacy/index.html` until the rebuild is confirmed live. Three scripts compare against it:
+
+- `npm run golden` records the original page's data, relationships, bloodlines, timeline, cards, drawn geometry and highlight states into `tests/golden/`. The unit tests check the ported code against these files. If a golden test fails, the port is wrong, not the record.
+- `node scripts/compare.mjs <url>` screenshots the original and the rebuild at the same view for five regions in both themes, and measures panning frame rate with the CPU throttled.
+- `node scripts/parity.mjs <url>` drives both pages with mouse, keyboard and touch input and compares cards, views, links, the timeline, search and the phone layout.
+
+Run the last two against `npm run preview` (`http://localhost:8787/`) with search off, since the search box changes the header height.
 
 ## Sources and credit
 
