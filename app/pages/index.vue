@@ -2,6 +2,8 @@
 // The page shell. Markup and ids follow the legacy page so its CSS applies unchanged.
 import { computed, nextTick, ref, watch } from "vue";
 import { useTree } from "../composables/useTree";
+import { bbox } from "../utils/geometry";
+import { fitBox } from "../utils/viewport";
 
 const T = useTree();
 const { state, tree } = T;
@@ -46,10 +48,30 @@ function place() {
   }
   cardPos.value = { left, top };
 }
+
+// On phones the card is a bottom sheet over the lower part of the tree. When one opens, move the view so the
+// selected person, or the whole relationship route, sits in the space above it.
+const PHONE = "(max-width: 640px)";
+function keepClearOfSheet() {
+  const v = T.cardView.value, el = card.value;
+  if (!v || !el || !window.matchMedia(PHONE).matches) return;
+  const room = el.offsetTop - 8, W = state.stage.w;
+  if (room < 80) return;
+  if (v.kind === "relation") {
+    if (v.relation.path.length) T.setView(fitBox(bbox(v.relation.path.map((i) => tree.byId[i]!)), W, room, 1));
+    return;
+  }
+  const r = nodeRect(v.node.id);
+  if (r.top >= 8 && r.bottom <= room && r.left >= 0 && r.right <= W) return;
+  const { k, tx, ty } = state.view, n = v.node;
+  const nx = r.left >= 0 && r.right <= W ? tx : W / 2 - n.x * k;
+  T.setView({ k, tx: nx, ty: ty + (room / 2 - (r.top + r.bottom) / 2) });
+}
+
 // A hover card is placed once; a pinned card follows the tree as it moves.
 watch(
   () => [T.cardView.value?.kind === "person" ? T.cardView.value.node.id : T.cardView.value, T.cardView.value?.kind === "person" && T.cardView.value.pinned],
-  () => nextTick(place),
+  () => nextTick(() => { place(); keepClearOfSheet(); }),
 );
 watch(() => state.view, () => { const v = T.cardView.value; if (v?.kind === "person" && v.pinned) place(); });
 watch(card, (el) => { if (el) T.setCardWidth(el.offsetWidth); });
@@ -59,6 +81,9 @@ const relFromName = computed(() => (state.relFrom ? tree.byId[state.relFrom]!.na
 function cancelRelate() { state.relFrom = null; }
 
 function toggleTime() { state.timeOn = !state.timeOn; }
+
+/** On phones the footer folds into one "About this chart" line. */
+const aboutOpen = ref(false);
 
 </script>
 
@@ -114,7 +139,7 @@ function toggleTime() { state.timeOn = !state.timeOn; }
       </div></details>
       <TimelineBar />
     </div>
-    <main id="stage">
+    <main id="stage" :class="{ 'has-card': !!T.cardView.value }">
       <TreeCanvas />
       <MiniMap />
       <div v-if="state.relFrom" id="hint">
@@ -133,9 +158,10 @@ function toggleTime() { state.timeOn = !state.timeOn; }
         <PersonCard v-else :node="T.cardView.value.node" :pinned="T.cardView.value.pinned" />
       </aside>
     </main>
-    <footer class="bar">
-      <span>Every people on the original chart: Ainur, Elves, Dwarves, Men, Hobbits, Ents, Eagles and the servants of the Enemy.</span>
-      <span>Relationships follow the “Definitive Family Tree of the Tolkien Legendarium” (v7) by u/PotterGandalf117. Biographies summarise J.R.R. Tolkien's writings.</span>
+    <footer class="bar" :class="{ open: aboutOpen }">
+      <button type="button" class="about-btn" :aria-expanded="aboutOpen" @click="aboutOpen = !aboutOpen">About this chart</button>
+      <span class="about-text">Every people on the original chart: Ainur, Elves, Dwarves, Men, Hobbits, Ents, Eagles and the servants of the Enemy.</span>
+      <span class="about-text">Relationships follow the “Definitive Family Tree of the Tolkien Legendarium” (v7) by u/PotterGandalf117. Biographies summarise J.R.R. Tolkien's writings.</span>
     </footer>
   </div>
 </template>

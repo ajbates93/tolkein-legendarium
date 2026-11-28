@@ -120,9 +120,15 @@ footer.bar{padding-block:8px;color:var(--muted);font-size:.76rem;display:flex;fl
   .chiprow{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
   #card{left:8px!important;right:8px;top:auto!important;bottom:8px;width:auto;max-width:none;max-height:55%}
   #mini{width:84px;height:96px}.timebar output{min-width:0;flex:1 1 100%}
+  /* More room for the tree: the footer folds into one line, and the mini-map steps aside for a card. */
+  footer.bar{padding-block:4px}
+  footer.bar .about-btn{display:inline-block}
+  footer.bar:not(.open) .about-text{display:none}
+  #stage.has-card #mini{display:none}
 }
 @media (prefers-reduced-motion:no-preference){ .node rect{transition:stroke-width .12s} .node{transition:opacity .15s} }
 /* Canvas tree (replaces the legacy #svg). */
+.about-btn{display:none;font:inherit;font-size:.76rem;color:var(--muted);background:none;border:0;padding:4px 0;text-decoration:underline;cursor:pointer}
 .tree-host{position:absolute;inset:0}
 #tree{display:block;width:100%;height:100%;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}

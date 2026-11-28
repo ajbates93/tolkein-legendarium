@@ -231,29 +231,59 @@ for (const theme of ["light", "dark"]) {
   await both(hp, (p) => p.ctx.close());
 }
 
-// Phone layout.
+// Phone layout. This intentionally differs from the legacy page (more room for the tree, a card that keeps the
+// selection in view), so it checks the rebuild's own behaviour and compares only what should still match.
 for (const theme of ["light", "dark"]) {
   console.log(`\n== phone 390x844, ${theme} ==`);
   const pp = await pair({ ...devices["iPhone 13"], colorScheme: theme });
   const [L, R] = pp;
   const t = (s) => `${s} (phone, ${theme})`;
-  check(t("opening view"), sameView(await viewOf(L), await viewOf(R)));
+  const stageH = await both(pp, (p) => p.page.evaluate(() => document.querySelector("#stage").getBoundingClientRect().height));
+  check(t("tree gets more of the screen than before"), stageH[1] > stageH[0] + 60, `${Math.round(stageH[0])}px -> ${Math.round(stageH[1])}px`);
   const scroll = await both(pp, (p) => p.page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth));
   check(t("no sideways page scroll"), scroll.every((s) => s <= 0), scroll.join(" "));
   const rows = await both(pp, (p) => p.page.evaluate(() => { const c = document.querySelector("#chips"); return [getComputedStyle(c).flexWrap, c.scrollWidth > c.clientWidth]; }));
   check(t("people buttons in one scrolling row"), rows.every(([w, s]) => w === "nowrap" && s), JSON.stringify(rows));
-  // Tap whoever is nearest the middle of the opening view.
-  const near = await L.page.evaluate(() => {
-    const cx = (stage.clientWidth / 2 - tx) / k, cy = (stage.clientHeight / 3 - ty) / k;
-    return N.filter((n) => n.kind === "person").sort((a, b) => Math.hypot(a.x - cx, a.y - cy) - Math.hypot(b.x - cx, b.y - cy))[0].id;
+
+  // Tap someone near the bottom of the view: the card must not end up covering them.
+  const target = await R.page.evaluate(() => {
+    const T = window.__tree, v = T.state.view, H = T.state.stage.h, W = T.state.stage.w;
+    const vis = T.tree.nodes.filter((n) => n.kind === "person").map((n) => ({ id: n.id, sx: n.x * v.k + v.tx, sy: n.y * v.k + v.ty })).filter((n) => n.sx > 40 && n.sx < W - 40 && n.sy > H * 0.6 && n.sy < H - 20);
+    return vis.sort((a, b) => b.sy - a.sy)[0]?.id;
   });
-  for (const p of pp) { const pt = await nodePoint(p, near); await p.page.touchscreen.tap(pt.x, pt.y); }
-  await both(pp, (p) => p.page.waitForTimeout(200));
-  const [ba, bb] = await both(pp, cardBox);
-  check(t("card as a bottom sheet"), JSON.stringify(ba) === JSON.stringify(bb) && !!ba, `${JSON.stringify(ba)} vs ${JSON.stringify(bb)}`);
-  const [ta, tb] = await both(pp, cardText);
-  check(t("tap selects; card text"), ta === tb && !!ta);
-  check(t("phone screenshot matches"), (await shot(pp, `phone-${theme}`)) < 0.01);
+  const pt = await nodePoint(R, target);
+  await R.page.touchscreen.tap(pt.x, pt.y);
+  await R.page.waitForTimeout(300);
+  const after = await R.page.evaluate((id) => {
+    const T = window.__tree, n = T.tree.byId[id], v = T.state.view, c = document.querySelector("#card");
+    const st = document.querySelector("#stage").getBoundingClientRect(), cr = c.getBoundingClientRect();
+    return { selected: T.state.selected, nodeBottom: st.top + (n.y + n.h / 2) * v.k + v.ty, nodeTop: st.top + (n.y - n.h / 2) * v.k + v.ty, cardTop: cr.top, cardBottom: cr.bottom, stageBottom: st.bottom, mini: getComputedStyle(document.querySelector("#mini")).display };
+  }, target);
+  check(t(`tap selects ${target}`), after.selected === target);
+  check(t("card is a bottom sheet"), after.cardBottom <= after.stageBottom && after.cardBottom > after.stageBottom - 20);
+  check(t("selected person stays visible above the card"), after.nodeBottom <= after.cardTop && after.nodeTop >= 0, JSON.stringify(after));
+  check(t("mini-map hides while a card is open"), after.mini === "none");
+  const [ta, tb] = await both(pp, async (p) => { await p.page.evaluate(([id, legacy]) => (legacy ? select(id) : window.__tree.select(id)), [target, p.legacy]); await p.page.waitForTimeout(200); return cardText(p); });
+  check(t("card text matches the legacy page"), ta === tb && !!ta);
+
+  // A relationship route fits above the card.
+  await R.page.evaluate(() => window.__tree.showRelation("gimli", "thorin2"));
+  await R.page.waitForTimeout(400);
+  const route = await R.page.evaluate(() => {
+    const T = window.__tree, v = T.state.view, st = document.querySelector("#stage").getBoundingClientRect(), cr = document.querySelector("#card").getBoundingClientRect();
+    const ys = T.relation.value.path.map((i) => st.top + T.tree.byId[i].y * v.k + v.ty);
+    return { lowest: Math.max(...ys), cardTop: cr.top };
+  });
+  check(t("relationship route fits above the card"), route.lowest < route.cardTop, JSON.stringify(route));
+  await R.page.evaluate(() => window.__tree.select(null));
+  await R.page.waitForTimeout(150);
+  check(t("mini-map returns when the card closes"), (await R.page.evaluate(() => getComputedStyle(document.querySelector("#mini")).display)) !== "none");
+
+  // The footer folds into "About this chart".
+  const foot = await R.page.evaluate(() => document.querySelector("footer").getBoundingClientRect().height);
+  await R.page.click(".about-btn");
+  const open = await R.page.evaluate(() => [document.querySelector("footer").getBoundingClientRect().height, document.querySelector("footer").innerText.includes("PotterGandalf117")]);
+  check(t("footer folds into an About line and opens"), foot < 40 && open[0] > foot && open[1], `${Math.round(foot)}px closed, ${Math.round(open[0])}px open`);
   check(t("no page errors"), pp.every((p) => !p.errors.length));
   await both(pp, (p) => p.ctx.close());
 }
