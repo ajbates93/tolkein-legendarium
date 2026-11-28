@@ -137,6 +137,8 @@ export interface Relation {
   /** Further paragraphs, in order. */
   more: Part[][];
   chain: ChainRow[];
+  /** Every person on the route, including a parent the chain collapses into "brother of". Empty when unrelated. */
+  path: string[];
   /** People to highlight on the tree. */
   highlight: string[];
   /** Extra lines drawn over the tree: a sibling-bar route through an omitted parent. SVG path data. */
@@ -192,7 +194,7 @@ export function relate(tree: Tree, a: string, b: string): Relation {
       overlays.push({ d: `M${X.x},${top(X)}V${fam.busY}H${Y.x}V${top(Y)}`, ids: [x, y] });
     }
 
-  return { a, b, kind, headline, more, chain: path ? chainRows(tree, path) : [], highlight: [...hl], overlays };
+  return { a, b, kind, headline, more, chain: path ? chainRows(tree, path) : [], path: path ?? [], highlight: [...hl], overlays };
 }
 
 /** Plain text of parts, with ids replaced by names. */

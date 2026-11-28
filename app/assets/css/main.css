@@ -122,3 +122,8 @@ footer.bar{padding-block:8px;color:var(--muted);font-size:.76rem;display:flex;fl
   #mini{width:84px;height:96px}.timebar output{min-width:0;flex:1 1 100%}
 }
 @media (prefers-reduced-motion:no-preference){ .node rect{transition:stroke-width .12s} .node{transition:opacity .15s} }
+/* Canvas tree (replaces the legacy #svg). */
+.tree-host{position:absolute;inset:0}
+#tree{display:block;width:100%;height:100%;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+#__nuxt{height:100%}

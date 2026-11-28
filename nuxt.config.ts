@@ -60,6 +60,10 @@ export default defineNuxtConfig({
   typescript: {
     strict: true,
   },
+  // Import utils and composables explicitly; the tree's small helper names (top, lit, step…) should not be globals.
+  imports: {
+    scan: false,
+  },
   hooks: {
     // Refuse to build if data/*.json does not match the types in shared/data.ts.
     "build:before"() {
