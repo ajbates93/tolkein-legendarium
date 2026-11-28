@@ -63,6 +63,44 @@ await page.goto(pathToFileURL(pagePath).href);
 await page.waitForFunction(() => typeof showRelation === "function");
 if (errors.length) throw new Error("Legacy page threw: " + errors.join("\n"));
 
+// ---------- drawn geometry, before any interaction reorders the SVG ----------
+const render = await page.evaluate(() => {
+  const attrs = (e, names) => Object.fromEntries(names.map((n) => [n, e.getAttribute(n)]));
+  const E = [...document.querySelectorAll("#edges path.e")];
+  E.forEach((e, i) => (e._gi = i));
+  const edges = E.map((e) => ({
+    d: e.getAttribute("d"),
+    cls: e.getAttribute("class").replace(/^e ?/, ""),
+    ids: e._ids ?? null,
+    fam: e._fam ?? null,
+  }));
+  const blobs = [...document.querySelectorAll("#blobs rect")].map((r) => attrs(r, ["x", "y", "width", "height", "rx", "style"]));
+  const nodes = N.map((n) => {
+    const g = n.el;
+    return {
+      id: n.id,
+      cls: g.getAttribute("class"),
+      rect: attrs(g.querySelector("rect"), ["x", "y", "width", "height", "rx"]),
+      texts: [...g.querySelectorAll("text")].map((t) => ({ ...attrs(t, ["x", "y", "class"]), text: t.textContent })),
+      fate: g.querySelector("path.fate") ? attrs(g.querySelector("path.fate"), ["class", "d"]) : null,
+      circles: [...g.querySelectorAll("circle")].map((c) => attrs(c, ["cx", "cy", "r", "class"])),
+    };
+  });
+  const jumpLabels = jumps.map((t) => ({ ...attrs(t, ["x", "y", "text-anchor", "data-go"]), text: t.textContent, ids: t._ids }));
+  const notes = [...document.querySelectorAll("#nodes text.note")].map((t) => ({ ...attrs(t, ["x", "y", "class", "text-anchor"]), text: t.textContent }));
+  return { edges, blobs, nodes, jumps: jumpLabels, notes };
+});
+
+// What paint() lights up: node ids, edge indices (into render.edges), the parent stubs and pointer labels.
+const litState = () =>
+  page.evaluate(() => ({
+    nodes: N.filter((n) => n.el.classList.contains("on")).map((n) => n.id).sort(),
+    edges: [...document.querySelectorAll("#edges path.e.on:not(.stub)")].filter((e) => e._gi != null).map((e) => e._gi).sort((a, b) => a - b),
+    stubs: [...document.querySelectorAll("#edges path.stub")].map((e) => e.getAttribute("d")).sort(),
+    jumps: jumps.map((t, i) => (t.classList.contains("on") ? i : -1)).filter((i) => i >= 0),
+    focus: document.querySelector("#world").classList.contains("focus"),
+  }));
+
 // ---------- data dump ----------
 const data = await page.evaluate(() => {
   // Plain copy that drops DOM references and keeps Infinity readable.
@@ -194,6 +232,35 @@ const cards = await page.evaluate(() => {
 });
 const dates = Object.fromEntries(Object.entries(cards).filter(([, c]) => c.dates).map(([id, c]) => [id, c.dates]));
 
+// ---------- highlight states ----------
+const highlight = { lineage: {}, relationships: {}, groups: {}, timelineEdges: {} };
+for (const id of LINEAGE_IDS) {
+  await page.evaluate((id) => select(id), id);
+  highlight.lineage[id] = await litState();
+  await page.evaluate(() => select(null));
+}
+for (const [a, b] of pairs) {
+  await page.evaluate(([a, b]) => showRelation(a, b), [a, b]);
+  highlight.relationships[a + "|" + b] = await litState();
+  await page.evaluate(() => select(null));
+}
+for (const g of data.tables.GORDER) {
+  await page.evaluate((g) => document.querySelector(`.chip[data-g="${g}"]`).click(), g);
+  highlight.groups[g] = await litState();
+  await page.evaluate((g) => document.querySelector(`.chip[data-g="${g}"]`).click(), g);
+}
+highlight.timelineEdges = await page.evaluate((years) => {
+  document.querySelector("#tbtn").click();
+  const out = {};
+  for (const y of years) {
+    tl.value = ABS(y);
+    paintTime();
+    out[y] = [...document.querySelectorAll("#edges path.e.gone")].filter((e) => e._gi != null).map((e) => e._gi).sort((a, b) => a - b);
+  }
+  document.querySelector("#tbtn").click();
+  return out;
+}, YEARS);
+
 await browser.close();
 
 // ---------- check the known answers before writing ----------
@@ -224,6 +291,8 @@ await Promise.all([
   write("timeline.json", timeline),
   write("cards.json", cards),
   write("dates.json", dates),
+  write("render.json", render),
+  write("highlight.json", highlight),
 ]);
 console.log(
   `Recorded ${data.nodes.length} nodes, ${relationships.length} pairs, ${Object.keys(lineage).length} lineages, ` +

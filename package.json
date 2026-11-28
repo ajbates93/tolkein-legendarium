@@ -7,7 +7,7 @@
     "preview": "npm run build && wrangler dev",
     "deploy": "npm run build && wrangler deploy",
     "test": "vitest run",
-    "typecheck": "nuxt typecheck",
+    "typecheck": "nuxt typecheck && tsc -p tests",
     "golden": "node scripts/golden.mjs",
     "postinstall": "nuxt prepare"
   },
