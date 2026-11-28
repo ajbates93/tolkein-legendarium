@@ -2,6 +2,7 @@
   // Static site served by Cloudflare Workers static assets. No Worker code yet.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "tolkien-legendarium",
+  "account_id": "d77423aff634c33a038b4865a493e98a",
   "compatibility_date": "2026-11-01",
   "assets": { "directory": "./public" }
 }
