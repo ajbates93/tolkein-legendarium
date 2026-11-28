@@ -125,7 +125,6 @@ onBeforeUnmount(() => { document.removeEventListener("pointerdown", onDocDown); 
           <path class="mark-star" d="M0,-16L4,-4 16,0 4,4 0,16 -4,4 -16,0 -4,-4Z" transform="translate(100 28)" />
         </svg>
         <h1>Peoples of Middle-earth</h1>
-        <a class="credit" href="https://alexbates.dev" rel="author">by Alex Bates</a>
       </div>
       <SearchBox />
       <nav class="menus" aria-label="Tree options">

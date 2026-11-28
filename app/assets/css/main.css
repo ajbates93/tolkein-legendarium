@@ -212,8 +212,6 @@ header.top .find input,header.top .find.wide input{width:100%}
 .brand{display:flex;align-items:baseline;gap:10px;flex:0 0 auto;min-width:0}
 .brand h1{white-space:nowrap}
 .mark{width:30px;height:30px;flex:0 0 auto;align-self:center;color:var(--ink)}.mark-leaf{fill:var(--accent)}.mark-star{fill:var(--star)}
-.credit{font-size:.74rem;color:var(--muted);text-decoration:none;white-space:nowrap}
-.credit:hover,.credit:focus-visible{color:var(--accent);text-decoration:underline}
 .menu-panel.about a{color:var(--accent)}
 @media (max-width:640px){ .brand{flex:1 1 100%} header.top .brand h1{flex:0 0 auto} }
 /* Light/dark toggle: a round icon button like (i). Shows the sun in dark mode and the moon in light mode. */
