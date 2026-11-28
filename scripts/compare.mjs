@@ -9,7 +9,8 @@ import { resolve, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const url = process.argv[2] ?? "http://localhost:8787/";
+// The rebuild exposes its state to these scripts only when asked, with ?debug=tree.
+const url = (() => { const u = new URL(process.argv[2] ?? "http://localhost:8787/"); u.searchParams.set("debug", "tree"); return u.href; })();
 const fpsOnly = process.argv.includes("--fps-only");
 // Device pixel ratio for the frame-rate test; phones and most laptops are 2 or 3.
 const dprArg = process.argv.indexOf("--dpr");

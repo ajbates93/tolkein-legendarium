@@ -241,8 +241,12 @@ const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") T.clearAll(); };
 onMounted(async () => {
   // A .client component renders its template only after mounting; wait for it before touching refs.
   await nextTick();
-  // Hook for scripts/compare.mjs and debugging in the console: the shared state and actions.
-  (window as unknown as { __tree: unknown }).__tree = T;
+  // Hook for scripts/compare.mjs, parity.mjs and debugging: the shared state and actions. Only in development, or
+  // when the URL asks for it with ?debug=tree, so production pages don't expose it by default.
+  // Read the flag from the router: during start-up Nuxt briefly rewrites the URL without its query.
+  if (import.meta.dev || router.currentRoute.value.query.debug === "tree") {
+    (window as unknown as { __tree: unknown }).__tree = T;
+  }
   ctx = canvas.value!.getContext("2d");
   refreshTheme();
   ro = new ResizeObserver(resize);

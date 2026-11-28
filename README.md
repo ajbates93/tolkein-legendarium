@@ -55,6 +55,7 @@ The original page is kept in `legacy/index.html` until the rebuild is confirmed 
 
 - `npm run golden` records the original page's data, relationships, bloodlines, timeline, cards, drawn geometry and highlight states into `tests/golden/`. The unit tests check the ported code against these files. If a golden test fails, the port is wrong, not the record.
 - `node scripts/compare.mjs <url>` screenshots the original and the rebuild at the same view for five regions in both themes, and measures panning frame rate with the CPU throttled.
+- Both scripts add `?debug=tree` to the URL, which exposes the page's state as `window.__tree` (it is otherwise only set in `npm run dev`).
 - `node scripts/parity.mjs <url>` drives both pages with mouse, keyboard and touch input and compares cards, views, links, the timeline, search and the phone layout.
 
 Run the last two against `npm run preview` (`http://localhost:8787/`) built with `NUXT_PUBLIC_SEARCH_ENABLED=false`, since the name-search checks compare against the original page's search. The header and phone layout now differ from the original on purpose, so the scripts line up the two tree areas (`scripts/align.mjs`) and test the new menus and phone layout on their own terms.
