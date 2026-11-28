@@ -17,6 +17,10 @@ function wranglerVars(): Record<string, string> {
 const vars = wranglerVars();
 const pick = (name: string) => process.env[name] ?? vars[name] ?? "";
 
+// Social cards need absolute URLs. Change this if the site moves to a custom domain.
+const SITE_URL = "https://tolkien-legendarium.ajbates93.workers.dev";
+const OG_DESCRIPTION = "An interactive family tree of every people in Tolkien's legendarium. Trace bloodlines and ask how any two people are related.";
+
 export default defineNuxtConfig({
   compatibilityDate: "2026-11-01",
   devtools: { enabled: false },
@@ -45,6 +49,26 @@ export default defineNuxtConfig({
         },
         { name: "color-scheme", content: "light dark" },
         { name: "author", content: "Alex Bates" },
+        { name: "theme-color", content: "#173a31" },
+        { property: "og:type", content: "website" },
+        { property: "og:site_name", content: "Peoples of Middle-earth" },
+        { property: "og:title", content: "Peoples of Middle-earth" },
+        { property: "og:description", content: OG_DESCRIPTION },
+        { property: "og:url", content: SITE_URL + "/" },
+        { property: "og:image", content: SITE_URL + "/og.png" },
+        { property: "og:image:width", content: "1200" },
+        { property: "og:image:height", content: "630" },
+        { property: "og:image:alt", content: "Peoples of Middle-earth: a tree drawn as a family-tree diagram, with stars for leaves." },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: "Peoples of Middle-earth" },
+        { name: "twitter:description", content: OG_DESCRIPTION },
+        { name: "twitter:image", content: SITE_URL + "/og.png" },
+      ],
+      link: [
+        { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+        { rel: "icon", type: "image/png", sizes: "32x32", href: "/favicon-32.png" },
+        { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
+        { rel: "canonical", href: SITE_URL + "/" },
       ],
       // Apply a visitor's saved light or dark choice before the first paint (see ThemeToggle.vue).
       script: [
