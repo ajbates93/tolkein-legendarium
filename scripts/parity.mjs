@@ -59,7 +59,11 @@ const cardBox = (p) => p.page.evaluate(() => { const c = document.querySelector(
 const stagePoint = async (p, x, y) => { const st = await p.page.locator("#stage").boundingBox(); return { x: st.x + x, y: st.y + y }; };
 const both = (pp, f) => Promise.all(pp.map(f));
 async function shot(pp, name) {
+  // Compare the tree only. The card's text and position have their own exact checks, and its text is drawn from
+  // slightly different font files on the two pages (Google's copy and the site's own), which shifts anti-aliasing.
+  await both(pp, (p) => p.page.evaluate(() => { const c = document.querySelector("#card"); if (c) c.style.visibility = "hidden"; }));
   const [a, b] = await both(pp, (p) => p.page.locator("#stage").screenshot());
+  await both(pp, (p) => p.page.evaluate(() => { const c = document.querySelector("#card"); if (c) c.style.visibility = ""; }));
   const cmp = await browser.newPage();
   const r = await cmp.evaluate(async ([a, b]) => {
     const load = (s) => new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.src = "data:image/png;base64," + s; });
@@ -89,7 +93,14 @@ for (const theme of ["light", "dark"]) {
   const [L, R] = pp;
   const t = (s) => `${s} (${theme})`;
 
-  check(t("opening view"), sameView(await viewOf(L), await viewOf(R)));
+  // The rebuild opens zoomed in on the top of the chart (names readable); the legacy page opened zoomed out.
+  const open0 = await R.page.evaluate(() => {
+    const T = window.__tree, v = T.state.view, e = T.tree.byId.eru, sx = e.x * v.k + v.tx, sy = e.y * v.k + v.ty;
+    return { k: v.k, eruVisible: sx > 0 && sx < T.state.stage.w && sy > 0 && sy < T.state.stage.h };
+  });
+  check(t("opens at a readable zoom on Eru Ilúvatar"), open0.k >= 0.8 && open0.eruVisible, JSON.stringify(open0));
+  // From here on, start both pages from the legacy page's view so every comparison is like for like.
+  await R.page.evaluate((v) => window.__tree.setView(v), await viewOf(L));
 
   // Hover card.
   for (const p of pp) { const pt = await nodePoint(p, "galadriel"); await p.page.mouse.move(pt.x, pt.y); }
@@ -109,7 +120,8 @@ for (const theme of ["light", "dark"]) {
   check(t("pinned card text"), ta === tb, ta === tb ? "" : `\n  legacy:  ${ta}\n  rebuild: ${tb}`);
   const hashes = await both(pp, (p) => p.page.evaluate(() => location.hash));
   check(t("selecting sets #hash"), hashes[0] === hashes[1] && hashes[0] === "#galadriel", hashes.join(" "));
-  check(t("lineage highlight looks the same"), (await shot(pp, `lineage-${theme}`)) < 0.005);
+  const lshare = await shot(pp, `lineage-${theme}`);
+  check(t("lineage highlight looks the same"), lshare < 0.005, `${(lshare * 100).toFixed(2)}% differ`);
 
   // Relative button on the card moves to that person.
   for (const p of pp) await p.page.locator("#card dd button", { hasText: "Celebrían" }).first().click();
@@ -279,6 +291,8 @@ for (const theme of ["light", "dark"]) {
   const pp = await pair({ ...devices["iPhone 13"], colorScheme: theme });
   const [L, R] = pp;
   const t = (s) => `${s} (phone, ${theme})`;
+  const phoneK = await R.page.evaluate(() => window.__tree.state.view.k);
+  check(t("opens at a readable zoom"), phoneK >= 0.7, String(phoneK));
   const stageH = await both(pp, (p) => p.page.evaluate(() => document.querySelector("#stage").getBoundingClientRect().height));
   check(t("tree gets more of the screen than before"), stageH[1] > stageH[0] + 60, `${Math.round(stageH[0])}px -> ${Math.round(stageH[1])}px`);
   const scroll = await both(pp, (p) => p.page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth));
@@ -324,11 +338,12 @@ for (const theme of ["light", "dark"]) {
   await R.page.waitForTimeout(150);
   check(t("mini-map returns when the card closes"), (await R.page.evaluate(() => getComputedStyle(document.querySelector("#mini")).display)) !== "none");
 
-  // The footer folds into "About this chart".
-  const foot = await R.page.evaluate(() => document.querySelector("footer").getBoundingClientRect().height);
-  await R.page.click(".about-btn");
-  const open = await R.page.evaluate(() => [document.querySelector("footer").getBoundingClientRect().height, document.querySelector("footer").innerText.includes("PotterGandalf117")]);
-  check(t("footer folds into an About line and opens"), foot < 40 && open[0] > foot && open[1], `${Math.round(foot)}px closed, ${Math.round(open[0])}px open`);
+  // The footer is gone; its text sits behind the (i) button.
+  const hasFooter = await R.page.evaluate(() => !!document.querySelector("footer"));
+  await R.page.click("#about-btn");
+  const about = await R.page.locator(".menu-panel.about").innerText();
+  check(t("about text is behind the (i) button"), !hasFooter && about.includes("PotterGandalf117"), about.slice(0, 60));
+  await R.page.keyboard.press("Escape");
   check(t("no page errors"), pp.every((p) => !p.errors.length));
   await both(pp, (p) => p.ctx.close());
 }

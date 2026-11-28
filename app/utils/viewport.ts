@@ -12,8 +12,18 @@ export function fitBox(b: Box, W: number, H: number, maxK = 3): View {
   return { k, tx: (W - (b.x1 + b.x0) * k) / 2, ty: (H - (b.y1 + b.y0) * k) / 2 };
 }
 
-/** The opening view: the top of the chart, centred on the Elves (or the Ainur on narrow screens). */
-export function homeView(all: Box, W: number): View {
+/**
+ * The opening view: the top of the chart (Eru Ilúvatar, with Melkor and Manwë either side), zoomed in far enough
+ * for names to be read. The legacy page opened at 0.4-0.62, where names were 4-7 px tall and read as a blur.
+ */
+export const HOME = { x: 2500, top: -735, kDesktop: 0.85, kPhone: 0.75 };
+export function homeView(_all: Box, W: number): View {
+  const k = W < 700 ? HOME.kPhone : HOME.kDesktop;
+  return { k, tx: W / 2 - HOME.x * k, ty: 48 - HOME.top * k };
+}
+
+/** The legacy page's opening view, kept for comparing against it. */
+export function legacyHomeView(all: Box, W: number): View {
   let k: number, tx: number;
   if (W < 700) { k = 0.55; tx = W / 2 - 1105 * k; }
   else { k = Math.min(0.62, Math.max(0.4, W / 3300)); tx = W / 2 - 1800 * k; }

@@ -195,3 +195,8 @@ header.top .find input,header.top .find.wide input{width:100%}
   #stage.has-card .zoom.on-tree{display:none}
   .zoom.on-tree button{min-width:30px;height:30px}
 }
+/* The (i) button and its "About this chart" popover replace the footer. */
+.menu-btn.info{width:34px;padding:0;justify-content:center;font-family:var(--display);font-size:1.05rem;font-style:italic;border-radius:50%}
+.menu-panel.about{width:min(380px,calc(100vw - 24px));font-size:.84rem;color:var(--muted)}
+.menu-panel.about p{margin:0 0 8px}.menu-panel.about p:last-child{margin:0}
+@media (max-width:640px){ .menu-btn.info{width:30px} }

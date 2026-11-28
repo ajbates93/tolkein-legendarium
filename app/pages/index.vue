@@ -90,8 +90,9 @@ const PEOPLE_SECTIONS: [string, string[]][] = [
   ["Men", ["beor", "hador", "haladin", "easterling", "numenor", "arnor", "gondor", "rohan"]],
   ["Others", ["dwarf", "hobbit", "wild"]],
 ];
-const openMenu = ref<"peoples" | "key" | null>(null);
-const toggleMenu = (m: "peoples" | "key") => { openMenu.value = openMenu.value === m ? null : m; };
+type Menu = "peoples" | "key" | "about";
+const openMenu = ref<Menu | null>(null);
+const toggleMenu = (m: Menu) => { openMenu.value = openMenu.value === m ? null : m; };
 function pickGroup(g: string) {
   T.toggleGroup(g);
   openMenu.value = null;
@@ -101,8 +102,6 @@ function onDocKey(e: KeyboardEvent) { if (e.key === "Escape") openMenu.value = n
 onMounted(() => { document.addEventListener("pointerdown", onDocDown); document.addEventListener("keydown", onDocKey); });
 onBeforeUnmount(() => { document.removeEventListener("pointerdown", onDocDown); document.removeEventListener("keydown", onDocKey); });
 
-/** On phones the footer folds into one "About this chart" line. */
-const aboutOpen = ref(false);
 
 </script>
 
@@ -186,6 +185,26 @@ const aboutOpen = ref(false);
           </div>
         </div>
         <button id="tbtn" type="button" class="menu-btn" :aria-pressed="state.timeOn" @click="toggleTime">Timeline</button>
+        <div class="menu" :class="{ open: openMenu === 'about' }">
+          <button
+            id="about-btn"
+            type="button"
+            class="menu-btn info"
+            aria-label="About this chart"
+            title="About this chart"
+            aria-haspopup="true"
+            :aria-expanded="openMenu === 'about'"
+            @click="toggleMenu('about')"
+          >
+            i
+          </button>
+          <div v-if="openMenu === 'about'" class="menu-panel about" role="dialog" aria-label="About this chart">
+            <h3>About this chart</h3>
+            <p>From the Music of the Ainur to the Fourth Age. Hover a name for its story; select it to trace the bloodline.</p>
+            <p>Every people on the original chart: Ainur, Elves, Dwarves, Men, Hobbits, Ents, Eagles and the servants of the Enemy.</p>
+            <p>Relationships follow the “Definitive Family Tree of the Tolkien Legendarium” (v7) by u/PotterGandalf117. Biographies summarise J.R.R. Tolkien's writings.</p>
+          </div>
+        </div>
       </nav>
     </header>
     <div v-show="state.timeOn" class="bar timerow">
@@ -215,11 +234,5 @@ const aboutOpen = ref(false);
         <PersonCard v-else :node="T.cardView.value.node" :pinned="T.cardView.value.pinned" />
       </aside>
     </main>
-    <footer class="bar" :class="{ open: aboutOpen }">
-      <button type="button" class="about-btn" :aria-expanded="aboutOpen" @click="aboutOpen = !aboutOpen">About this chart</button>
-      <span class="about-text">From the Music of the Ainur to the Fourth Age. Hover a name for its story; select it to trace the bloodline.</span>
-      <span class="about-text">Every people on the original chart: Ainur, Elves, Dwarves, Men, Hobbits, Ents, Eagles and the servants of the Enemy.</span>
-      <span class="about-text">Relationships follow the “Definitive Family Tree of the Tolkien Legendarium” (v7) by u/PotterGandalf117. Biographies summarise J.R.R. Tolkien's writings.</span>
-    </footer>
   </div>
 </template>
