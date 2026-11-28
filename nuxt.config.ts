@@ -1,0 +1,61 @@
+// https://nuxt.com/docs/api/configuration/nuxt-config
+import { readFileSync } from "node:fs";
+
+// wrangler.jsonc is the single place the public flags are set. The index page is prerendered, so its public
+// runtime config is fixed at build time; read the same values here so the page and the Worker always agree.
+// An environment variable of the same name wins, for local experiments.
+function wranglerVars(): Record<string, string> {
+  const text = readFileSync(new URL("./wrangler.jsonc", import.meta.url), "utf8");
+  // Strip // and /* */ comments that sit outside strings, then trailing commas.
+  const json = text
+    .replace(/("(?:\\.|[^"\\])*")|\/\/[^\n]*|\/\*[\s\S]*?\*\//g, (_m, str: string | undefined) => str ?? "")
+    .replace(/,(\s*[}\]])/g, "$1");
+  return (JSON.parse(json) as { vars?: Record<string, string> }).vars ?? {};
+}
+const vars = wranglerVars();
+const pick = (name: string) => process.env[name] ?? vars[name] ?? "";
+
+export default defineNuxtConfig({
+  compatibilityDate: "2026-11-01",
+  devtools: { enabled: false },
+  css: ["~/assets/css/main.css"],
+  app: {
+    head: {
+      htmlAttrs: { lang: "en" },
+      title: "Peoples of Middle-earth",
+      meta: [
+        { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
+        {
+          name: "description",
+          content:
+            "An interactive family tree of every people in Tolkien's legendarium: hover for biographies, trace bloodlines, and ask how any two people are related.",
+        },
+        { name: "color-scheme", content: "light dark" },
+      ],
+      link: [
+        {
+          rel: "stylesheet",
+          href: "https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap",
+        },
+      ],
+    },
+  },
+  runtimeConfig: {
+    // Secrets: set with `wrangler secret put` in production and in .env locally. Never exposed to the page.
+    anthropicApiKey: "",
+    turnstileSecretKey: "",
+    public: {
+      searchEnabled: pick("NUXT_PUBLIC_SEARCH_ENABLED") === "true",
+      turnstileSiteKey: pick("NUXT_PUBLIC_TURNSTILE_SITE_KEY"),
+    },
+  },
+  routeRules: {
+    "/": { prerender: true },
+  },
+  nitro: {
+    preset: "cloudflare_module",
+  },
+  typescript: {
+    strict: true,
+  },
+});

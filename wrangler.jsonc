@@ -1,8 +1,19 @@
 {
-  // Static site served by Cloudflare Workers static assets. No Worker code yet.
+  // Nuxt app built with Nitro's cloudflare_module preset: one Worker serves the API route,
+  // and the prerendered page and other static files are served as assets.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "tolkien-legendarium",
   "account_id": "d77423aff634c33a038b4865a493e98a",
   "compatibility_date": "2026-11-01",
-  "assets": { "directory": "./public" }
+  "compatibility_flags": ["nodejs_compat"],
+  "main": ".output/server/index.mjs",
+  "assets": { "directory": ".output/public", "binding": "ASSETS" },
+  "observability": { "enabled": true },
+  "vars": {
+    // Kill switch for the natural-language search. "false" hides the box and makes /api/ask return 404.
+    // nuxt.config.ts reads these at build time too, so a change needs a rebuild and redeploy: npm run deploy.
+    "NUXT_PUBLIC_SEARCH_ENABLED": "false",
+    // Public Turnstile site key (not a secret). The secret key is the Worker secret NUXT_TURNSTILE_SECRET_KEY.
+    "NUXT_PUBLIC_TURNSTILE_SITE_KEY": "0x4AAAAAAGXEUEYYbOd0R5Ub"
+  }
 }

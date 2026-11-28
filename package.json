@@ -2,11 +2,33 @@
   "name": "tolkien-legendarium",
   "private": true,
   "scripts": {
-    "dev": "wrangler dev",
-    "deploy": "wrangler deploy"
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "preview": "npm run build && wrangler dev",
+    "deploy": "npm run build && wrangler deploy",
+    "test": "vitest run",
+    "typecheck": "nuxt typecheck",
+    "golden": "node scripts/golden.mjs",
+    "postinstall": "nuxt prepare"
   },
   "devDependencies": {
+    "@types/node": "^26.6.11",
     "playwright": "^1.65.1",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.3.14",
     "wrangler": "^4"
+  },
+  "type": "module",
+  "dependencies": {
+    "nuxt": "^4.7.0",
+    "vue": "^3.5.46",
+    "vue-router": "^5.5.3"
+  },
+  "allowScripts": {
+    "workerd@1.20261127.1": true
+  },
+  "engines": {
+    "node": ">=24.11.0"
   }
 }
