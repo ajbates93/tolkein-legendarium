@@ -9,8 +9,11 @@
   "main": ".output/server/index.mjs",
   "assets": { "directory": ".output/public", "binding": "ASSETS" },
   "observability": { "enabled": true },
-  // Served at the custom domain; the workers.dev address and version previews keep working too.
+  // Served at the custom domain. Adding a route turns off workers.dev and preview URLs unless they are set
+  // explicitly, so keep both on: old links keep working, and previews are how changes are checked before release.
   "routes": [{ "pattern": "thelegendarium.app", "custom_domain": true }],
+  "workers_dev": true,
+  "preview_urls": true,
   "vars": {
     // Kill switch for the natural-language search. "false" hides the box and makes /api/ask return 404.
     // nuxt.config.ts reads these at build time too, so a change needs a rebuild and redeploy: npm run deploy.
