@@ -3,6 +3,7 @@
 // Usage: node scripts/compare.mjs <rebuild URL, e.g. http://localhost:8787/> [--fps-only]
 // Writes tests/screenshots/out/<region>-<theme>.png (legacy left, rebuild right) and prints frame rates and pixel diffs.
 import { chromium } from "playwright";
+import { alignToLegacy } from "./align.mjs";
 import { mkdir } from "node:fs/promises";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -80,7 +81,8 @@ for (const theme of fpsOnly ? ["light"] : ["light", "dark"]) {
     L.page.evaluate(() => [stage.clientWidth, stage.clientHeight]),
     R.page.evaluate(() => [window.__tree.state.stage.w, window.__tree.state.stage.h]),
   ]);
-  if (sizes[0].join() !== sizes[1].join()) console.warn(`Stage sizes differ: legacy ${sizes[0]} rebuild ${sizes[1]}`);
+  // The rebuild's header differs: put its tree area exactly where the legacy one is.
+  await alignToLegacy(L.page, R.page, 1400);
 
   if (theme === "light") {
     const fl = await fps(L.page, true), fr = await fps(R.page, false);

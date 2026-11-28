@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // The page shell. Markup and ids follow the legacy page so its CSS applies unchanged.
-import { computed, nextTick, ref, watch } from "vue";
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { useTree } from "../composables/useTree";
 import { bbox } from "../utils/geometry";
 import { fitBox } from "../utils/viewport";
@@ -82,6 +82,25 @@ function cancelRelate() { state.relFrom = null; }
 
 function toggleTime() { state.timeOn = !state.timeOn; }
 
+// ---------- header menus ----------
+/** The people buttons, grouped. The group names are ours; the source chart already runs in this order. */
+const PEOPLE_SECTIONS: [string, string[]][] = [
+  ["Powers", ["valar", "maia", "evil"]],
+  ["Elves", ["noldor", "vanyar", "teleri", "sindar", "nandor", "avari", "halfelven"]],
+  ["Men", ["beor", "hador", "haladin", "easterling", "numenor", "arnor", "gondor", "rohan"]],
+  ["Others", ["dwarf", "hobbit", "wild"]],
+];
+const openMenu = ref<"peoples" | "key" | null>(null);
+const toggleMenu = (m: "peoples" | "key") => { openMenu.value = openMenu.value === m ? null : m; };
+function pickGroup(g: string) {
+  T.toggleGroup(g);
+  openMenu.value = null;
+}
+function onDocDown(e: PointerEvent) { if (!(e.target as Element).closest?.(".menu")) openMenu.value = null; }
+function onDocKey(e: KeyboardEvent) { if (e.key === "Escape") openMenu.value = null; }
+onMounted(() => { document.addEventListener("pointerdown", onDocDown); document.addEventListener("keydown", onDocKey); });
+onBeforeUnmount(() => { document.removeEventListener("pointerdown", onDocDown); document.removeEventListener("keydown", onDocKey); });
+
 /** On phones the footer folds into one "About this chart" line. */
 const aboutOpen = ref(false);
 
@@ -89,35 +108,62 @@ const aboutOpen = ref(false);
 
 <template>
   <div class="app">
-    <header class="bar">
+    <header class="bar top">
       <h1>Peoples of Middle-earth</h1>
-      <p class="lede">From the Music of the Ainur to the Fourth Age. Hover a name for its story; select it to trace the bloodline. Select a people to jump to it.</p>
-      <div class="tools">
-        <SearchBox />
-        <div class="zoom">
-          <button id="zout" type="button" aria-label="Zoom out" @click="T.zoomBy(1 / 1.3)">−</button>
-          <button id="zin" type="button" aria-label="Zoom in" @click="T.zoomBy(1.3)">+</button>
-          <button id="zfit" type="button" @click="T.fitAll()">Fit</button>
-          <button id="tbtn" type="button" :aria-pressed="state.timeOn" @click="toggleTime">Timeline</button>
+      <SearchBox />
+      <nav class="menus" aria-label="Tree options">
+        <div class="menu" :class="{ open: openMenu === 'peoples' }">
+          <button
+            id="peoples-btn"
+            type="button"
+            class="menu-btn"
+            :class="{ active: !!state.groupFocus }"
+            aria-haspopup="true"
+            :aria-expanded="openMenu === 'peoples'"
+            @click="toggleMenu('peoples')"
+          >
+            <template v-if="state.groupFocus">
+              <i class="dot" :style="{ '--c': `var(--g-${state.groupFocus})` }" />{{ tree.groups.groups[state.groupFocus]![0] }}
+            </template>
+            <template v-else>Peoples</template>
+            <span class="caret" aria-hidden="true">▾</span>
+          </button>
+          <button
+            v-if="state.groupFocus"
+            type="button"
+            class="menu-clear"
+            :aria-label="`Stop highlighting ${tree.groups.groups[state.groupFocus]![0]}`"
+            @click="T.toggleGroup(state.groupFocus)"
+          >
+            ×
+          </button>
+          <div v-if="openMenu === 'peoples'" id="chips" class="menu-panel peoples" role="menu">
+            <section v-for="[label, ids] in PEOPLE_SECTIONS" :key="label">
+              <h3>{{ label }}</h3>
+              <button
+                v-for="g in ids"
+                :key="g"
+                type="button"
+                class="chip"
+                role="menuitemcheckbox"
+                :aria-checked="state.groupFocus === g"
+                :aria-pressed="state.groupFocus === g && !state.selected"
+                :data-g="g"
+                :title="tree.groups.groups[g]![1]"
+                :style="{ '--c': `var(--g-${g})` }"
+                @click="pickGroup(g)"
+              >
+                <i class="dot" />{{ tree.groups.groups[g]![0] }}
+              </button>
+            </section>
+          </div>
         </div>
-      </div>
-    </header>
-    <div class="bar key">
-      <div id="chips" class="chiprow">
-        <button
-          v-for="g in tree.groups.order"
-          :key="g"
-          type="button"
-          class="chip"
-          :style="{ '--c': `var(--g-${g})` }"
-          :title="tree.groups.groups[g]![1]"
-          :aria-pressed="state.groupFocus === g && !state.selected"
-          @click="T.toggleGroup(g)"
-        >
-          {{ tree.groups.groups[g]![0] }}
-        </button>
-      </div>
-      <details class="keybox"><summary>Key to lines and symbols</summary><div class="lines">
+        <div class="menu" :class="{ open: openMenu === 'key' }">
+          <button id="key-btn" type="button" class="menu-btn" aria-haspopup="true" :aria-expanded="openMenu === 'key'" @click="toggleMenu('key')">
+            Key<span class="caret" aria-hidden="true">▾</span>
+          </button>
+          <div v-if="openMenu === 'key'" class="menu-panel keybox" role="dialog" aria-label="Key to lines and symbols">
+            <div class="lines">
         <span><svg><line class="e" x1="0" y1="5" x2="30" y2="5" /></svg>Child</span>
         <span><svg><line class="e m1" x1="0" y1="5" x2="30" y2="5" /><line class="e m2" x1="0" y1="5" x2="30" y2="5" /></svg>Marriage</span>
         <span><svg><line class="e dot" x1="0" y1="5" x2="30" y2="5" /></svg>Descent or kinship, generations unknown</span>
@@ -136,11 +182,22 @@ const aboutOpen = ref(false);
         <span><svg class="d"><circle class="mk mk-nine" cx="6" cy="6" r="4.5" /></svg>One of the Nine</span>
         <span><svg class="d"><circle class="mk mk-helm" cx="6" cy="6" r="4.5" /></svg>Dragon-helm of Dor-lómin</span>
         <span><svg class="d"><circle class="sil sil-1" cx="6" cy="6" r="6" /></svg>Order of Silmaril possession (one colour per jewel)</span>
-      </div></details>
+      </div>
+          </div>
+        </div>
+        <button id="tbtn" type="button" class="menu-btn" :aria-pressed="state.timeOn" @click="toggleTime">Timeline</button>
+      </nav>
+    </header>
+    <div v-show="state.timeOn" class="bar timerow">
       <TimelineBar />
     </div>
     <main id="stage" :class="{ 'has-card': !!T.cardView.value }">
       <TreeCanvas />
+      <div class="zoom on-tree">
+        <button id="zin" type="button" aria-label="Zoom in" @click="T.zoomBy(1.3)">+</button>
+        <button id="zout" type="button" aria-label="Zoom out" @click="T.zoomBy(1 / 1.3)">−</button>
+        <button id="zfit" type="button" aria-label="Fit the whole tree" @click="T.fitAll()">Fit</button>
+      </div>
       <MiniMap />
       <div v-if="state.relFrom" id="hint">
         Now select a second person to compare with <strong>{{ relFromName }}</strong>
@@ -160,6 +217,7 @@ const aboutOpen = ref(false);
     </main>
     <footer class="bar" :class="{ open: aboutOpen }">
       <button type="button" class="about-btn" :aria-expanded="aboutOpen" @click="aboutOpen = !aboutOpen">About this chart</button>
+      <span class="about-text">From the Music of the Ainur to the Fourth Age. Hover a name for its story; select it to trace the bloodline.</span>
       <span class="about-text">Every people on the original chart: Ainur, Elves, Dwarves, Men, Hobbits, Ents, Eagles and the servants of the Enemy.</span>
       <span class="about-text">Relationships follow the “Definitive Family Tree of the Tolkien Legendarium” (v7) by u/PotterGandalf117. Biographies summarise J.R.R. Tolkien's writings.</span>
     </footer>

@@ -57,7 +57,7 @@ The original page is kept in `legacy/index.html` until the rebuild is confirmed 
 - `node scripts/compare.mjs <url>` screenshots the original and the rebuild at the same view for five regions in both themes, and measures panning frame rate with the CPU throttled.
 - `node scripts/parity.mjs <url>` drives both pages with mouse, keyboard and touch input and compares cards, views, links, the timeline, search and the phone layout.
 
-Run the last two against `npm run preview` (`http://localhost:8787/`) with search off, since the search box changes the header height.
+Run the last two against `npm run preview` (`http://localhost:8787/`) built with `NUXT_PUBLIC_SEARCH_ENABLED=false`, since the name-search checks compare against the original page's search. The header and phone layout now differ from the original on purpose, so the scripts line up the two tree areas (`scripts/align.mjs`) and test the new menus and phone layout on their own terms.
 
 ## Sources and credit
 
