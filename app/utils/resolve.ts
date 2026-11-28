@@ -29,8 +29,27 @@ const clean = (s: string) => norm(s).replace(/[^a-z0-9\s-]/g, " ").replace(/\s+/
 const akaParts = (n: TreePerson) => (n.aka ? n.aka.split(/\s*,\s*/) : []);
 const words = (s: string) => clean(s).split(/[\s-]+/).filter(Boolean);
 
-/** Who a written name refers to, from the most to the least certain kind of match. */
+// Words that describe someone rather than name them, skipped when falling back to single words.
+const FILLER = new Set(["the", "a", "an", "of", "son", "daughter", "child", "wife", "husband", "king", "queen", "lord", "lady", "prince", "princess", "steward", "father", "mother", "brother", "sister", "grey", "white", "great", "old", "young", "elder", "younger", "and", "in", "from"]);
+
+/**
+ * Who a written name refers to, from the most to the least certain kind of match. If the whole phrase matches
+ * nobody ("Gandalf the Grey", "Aragorn son of Arathorn"), the first word that names someone wins.
+ */
 export function resolveName(nodes: TreeNode[], written: string | null | undefined): Resolved {
+  const whole = resolvePhrase(nodes, written);
+  if (whole.kind !== "none") return whole;
+  const all = words(written ?? "");
+  if (all.length < 2) return whole;
+  // Exact and whole-word matches only: a misspelling allowance here would turn "Harry" into "Merry".
+  for (const w of all.filter((w) => w.length >= 3 && !FILLER.has(w))) {
+    const r = resolvePhrase(nodes, w, false);
+    if (r.kind !== "none") return r;
+  }
+  return whole;
+}
+
+function resolvePhrase(nodes: TreeNode[], written: string | null | undefined, fuzzy = true): Resolved {
   const q = clean(written ?? "");
   if (!q) return { kind: "none" };
   const people = nodes.filter((n): n is TreePerson => n.kind === "person");
@@ -47,6 +66,7 @@ export function resolveName(nodes: TreeNode[], written: string | null | undefine
     return qw.every((w) => own.has(w));
   }));
   if (wordMatch) return wordMatch;
+  if (!fuzzy) return { kind: "none" };
   // 3. Part of a name, for three letters or more.
   if (q.length >= 3) {
     const sub = pick(where((n) => clean(n.name).includes(q) || akaParts(n).some((a) => clean(a).includes(q))));

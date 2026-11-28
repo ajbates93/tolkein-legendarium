@@ -34,6 +34,12 @@ describe("resolveName", () => {
     expect(r("Feanor")).toEqual({ kind: "one", id: "feanor" });
     expect(r("Isildor")).toEqual({ kind: "one", id: "isildur" });
   });
+  it("falls back to the first word that names someone", () => {
+    expect(r("Gandalf the Grey")).toEqual({ kind: "one", id: "gandalf" });
+    expect(r("Aragorn son of Arathorn")).toEqual({ kind: "one", id: "aragorn" });
+    expect(r("Frodo Baggins")).toEqual({ kind: "one", id: "frodo" });
+    expect(r("Strider")).toEqual({ kind: "one", id: "aragorn" });
+  });
   it("finds nobody for nonsense or empty input", () => {
     expect(r("Harry Potter")).toEqual({ kind: "none" });
     expect(r("")).toEqual({ kind: "none" });
