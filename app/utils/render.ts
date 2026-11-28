@@ -28,7 +28,9 @@ export function readTheme(el: Element, groups: string[]): Theme {
   const cs = getComputedStyle(el);
   const v = (n: string) => cs.getPropertyValue(n).trim();
   const t: Omit<Theme, "key"> = {
-    bg: v("--bg"), surface: v("--surface"), ink: v("--ink"), muted: v("--muted"), line: v("--line"), faint: v("--faint"),
+    // The tree's own background. The brand indigo stays on the header, menus and cards; the tree sits on a
+    // near-neutral ground so the people colours read as intended. Box fills, double-line gaps and marker rims use it.
+    bg: v("--bg"), surface: v("--canvas") || v("--surface"), ink: v("--ink"), muted: v("--muted"), line: v("--line"), faint: v("--faint"),
     accent: v("--accent"), route: v("--route") || v("--accent"), tutor: v("--tutor"), create: v("--create"), onMark: v("--on-mark"),
     group: Object.fromEntries(groups.map((g) => [g, v("--g-" + g)])),
     mark: Object.fromEntries(MARKS.map((m) => [m, v("--mk-" + m)])),
