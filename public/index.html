@@ -1,0 +1,1377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="An interactive family tree of every people in Tolkien's legendarium: hover for biographies, trace bloodlines, and ask how any two people are related.">
+<meta name="color-scheme" content="light dark">
+<style>:root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.45 system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Peoples of Middle-earth</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap">
+<style>
+/* Layout: one full-height app. Slim header and key on top, a pannable genealogy canvas filling the rest. */
+:root{
+  --bg:#eaefec; --surface:#fbfcfb; --ink:#17211e; --muted:#586862; --line:#3f4d48; --faint:#c3cdc8; --accent:#1c6b58; --tutor:#b3392c;
+  --g-noldor:#2a9648; --g-vanyar:#d9608c; --g-teleri:#1297ad; --g-sindar:#3a70d0; --g-nandor:#c07a10; --g-avari:#7468bf; --g-halfelven:#e2641c; --g-maia:#8b3fc4;
+  --g-beor:#b23fa0; --g-hador:#8f8d0c; --g-haladin:#c23b3b; --g-easterling:#8a6a45; --g-numenor:#0f9d78;
+  --g-valar:#d4a017; --g-evil:#5b6470; --g-wild:#6b9a1f; --g-dwarf:#9b7f55; --g-hobbit:#c98a2b; --g-arnor:#2f7fb5; --g-gondor:#4a4fa8; --g-rohan:#b8860b;
+  --create:#2f6fd6; --on-mark:#fff; --mk-barahir:#2fae62; --mk-thror:#22b8cf; --mk-vilya:#3b82f6; --mk-narya:#dc2626; --mk-one:#f5b301; --mk-helm:#868e96; --sil-0:#e8590c; --sil-1:#1c7ed6; --sil-2:#2f9e44;
+  --display:"Marcellus","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0e1615; --surface:#17211f; --ink:#e7efeb; --muted:#9dada7; --line:#b3c1bb; --faint:#34433f; --accent:#74d3b8; --tutor:#f0796a;
+  --g-noldor:#4fc46f; --g-vanyar:#f58bb0; --g-teleri:#3fc4d8; --g-sindar:#6f9df0; --g-nandor:#e6a93a; --g-avari:#a399ea; --g-halfelven:#f58a4f; --g-maia:#bd7aec;
+  --g-beor:#e070cf; --g-hador:#cfcb3a; --g-haladin:#f07070; --g-easterling:#bb9a72; --g-numenor:#3fd0a8;
+  --g-valar:#f2c84b; --g-evil:#a7b0bb; --g-wild:#a8d456; --g-dwarf:#cfb287; --g-hobbit:#eab35a; --g-arnor:#6db6e8; --g-gondor:#9aa0f0; --g-rohan:#e0b23a; --create:#7fb0ff;
+  color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0e1615; --surface:#17211f; --ink:#e7efeb; --muted:#9dada7; --line:#b3c1bb; --faint:#34433f; --accent:#74d3b8; --tutor:#f0796a;
+  --g-noldor:#4fc46f; --g-vanyar:#f58bb0; --g-teleri:#3fc4d8; --g-sindar:#6f9df0; --g-nandor:#e6a93a; --g-avari:#a399ea; --g-halfelven:#f58a4f; --g-maia:#bd7aec;
+  --g-beor:#e070cf; --g-hador:#cfcb3a; --g-haladin:#f07070; --g-easterling:#bb9a72; --g-numenor:#3fd0a8;
+  --g-valar:#f2c84b; --g-evil:#a7b0bb; --g-wild:#a8d456; --g-dwarf:#cfb287; --g-hobbit:#eab35a; --g-arnor:#6db6e8; --g-gondor:#9aa0f0; --g-rohan:#e0b23a; --create:#7fb0ff;
+  color-scheme:dark }
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:14px;line-height:1.45}
+*{box-sizing:border-box}
+.app{height:100%;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr auto;min-height:420px}
+.bar{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding-block:12px 8px}
+h1{font-family:var(--display);font-weight:400;font-size:1.6rem;margin:0;letter-spacing:.01em;text-wrap:balance}
+.lede{color:var(--muted);margin:0;font-size:.86rem;flex:1 1 260px;min-width:0}
+.tools{display:flex;gap:8px;align-items:center;flex:0 1 auto;min-width:0}
+.find{position:relative;min-width:0}
+.find input{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--faint);border-radius:6px;padding:7px 10px;width:210px;max-width:100%}
+.find ul{position:absolute;z-index:30;top:calc(100% + 4px);left:0;right:0;margin:0;padding:4px;list-style:none;background:var(--surface);border:1px solid var(--faint);border-radius:6px;box-shadow:0 8px 24px rgb(0 0 0 / .18)}
+.find li button{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:none;border:0;padding:6px 8px;border-radius:4px;cursor:pointer}
+.find li button:hover,.find li button:focus-visible{background:color-mix(in srgb,var(--accent) 16%,transparent);outline:none}
+.find li small{color:var(--muted)}
+.zoom{display:flex;gap:4px}
+.zoom button{font:inherit;font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--faint);border-radius:6px;min-width:34px;height:34px;padding:0 9px;cursor:pointer}
+.zoom button:hover{border-color:var(--accent)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.key{display:flex;flex-wrap:wrap;gap:6px 6px;align-items:center;padding-block:0 10px}
+.chip{font:inherit;font-size:.78rem;font-weight:500;white-space:nowrap;color:var(--ink);background:color-mix(in srgb,var(--c) 16%,var(--surface));border:1.5px solid var(--c);border-radius:999px;padding:3px 10px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--c);color:var(--surface)}
+.chiprow{display:flex;flex-wrap:wrap;gap:6px;min-width:0;flex:1 1 100%}
+.keybox{flex:1 1 100%;min-width:0;color:var(--muted);font-size:.76rem}.keybox summary{cursor:pointer;width:max-content}
+.lines{display:flex;flex-wrap:wrap;gap:4px 14px;padding-top:6px}
+.lines span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.lines svg{width:30px;height:10px;overflow:visible}.lines svg.d{width:12px;height:12px}
+#stage{position:relative;overflow:hidden;border-block:1px solid var(--faint);background:var(--surface);min-height:0;touch-action:none}
+#svg{display:block;width:100%;height:100%;cursor:grab;user-select:none;-webkit-user-select:none}
+#svg.drag{cursor:grabbing}
+.blob{fill:var(--c);opacity:.14}
+.e{fill:none;stroke:var(--line);stroke-width:1.6;stroke-linejoin:round}
+.e.dot{stroke-dasharray:2 5;stroke-linecap:round;stroke-width:2}
+.e.tutor{stroke:var(--tutor);stroke-dasharray:6 4}
+.e.m1{stroke-width:5.5}
+.e.m2{stroke:var(--surface);stroke-width:2}
+.e.bet{stroke-dasharray:7 5;stroke-width:2.4}
+.e.stub{stroke-width:2.6}
+.e.create{stroke:var(--create);stroke-dasharray:2 5;stroke-linecap:round;stroke-width:2}
+.fate{stroke:var(--ink);stroke-width:1.1;stroke-linejoin:round}.fate.a{fill:var(--surface)}.fate.d{fill:var(--ink)}
+.mk{stroke:var(--surface);stroke-width:1.2}.mk-barahir{fill:var(--mk-barahir)}.mk-thror{fill:var(--mk-thror)}.mk-vilya{fill:var(--mk-vilya)}.mk-narya{fill:var(--mk-narya)}.mk-one{fill:var(--mk-one)}.mk-helm{fill:var(--mk-helm)}.mk-nenya{fill:var(--surface);stroke:var(--ink)}.mk-nine{fill:var(--ink)}
+.sil{stroke:var(--surface);stroke-width:1}.sil-0{fill:var(--sil-0)}.sil-1{fill:var(--sil-1)}.sil-2{fill:var(--sil-2)}
+.node text.siln{font-size:8.5px;font-weight:700;fill:var(--on-mark);letter-spacing:0;font-style:normal}
+.node{cursor:pointer;outline:none}
+.node rect{fill:color-mix(in srgb,var(--c) 22%,var(--surface));stroke:var(--c);stroke-width:1.6}
+.node.king rect{fill:color-mix(in srgb,var(--c) 42%,var(--surface));stroke-width:3}
+.node text{fill:var(--ink);font-family:var(--body);font-size:11.5px;font-weight:600;letter-spacing:.06em;text-anchor:middle;pointer-events:none}
+.node.f text{font-style:italic}
+.node.clan{cursor:help}
+.node.clan rect{fill:var(--surface);stroke-dasharray:4 3;stroke-width:1.2}
+.node.clan text{font-family:var(--display);font-size:14px;font-weight:400;letter-spacing:.03em}
+.node.clan text.sub{font-family:var(--body);font-size:10px;fill:var(--muted);letter-spacing:.02em}
+.node:hover rect,.node:focus-visible rect{stroke-width:3.4}
+.node.sel rect{stroke:var(--ink);stroke-width:3.4}
+.jump{font-family:var(--body);font-size:10px;font-style:italic;fill:var(--muted);cursor:pointer;outline:none}
+.jump:hover,.jump:focus-visible{fill:var(--accent);text-decoration:underline}
+.note{font-family:var(--display);font-size:15px;fill:var(--muted);pointer-events:none}
+.note.small{font-family:var(--body);font-size:10px;font-style:italic}
+#world.focus .node:not(.on){opacity:.22}
+#world.focus .jump:not(.on),#world.focus .note{opacity:.3}
+#world.focus .e:not(.on){stroke:var(--faint)}
+#world.focus .e.m2:not(.on){stroke:var(--surface)}
+#world.focus .blob{opacity:.06}
+#world.focus .e.on:not(.m2):not(.tutor):not(.create){stroke:var(--accent)}
+#card{position:absolute;z-index:20;width:330px;max-width:calc(100% - 24px);max-height:calc(100% - 24px);overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:16px 18px 14px;box-shadow:0 12px 36px rgb(0 0 0 / .22);pointer-events:none}
+#card.pin{pointer-events:auto}
+#card h2{font-family:var(--display);font-weight:400;font-size:1.35rem;margin:0;line-height:1.15;padding-right:22px}
+#card .aka{color:var(--muted);font-style:italic;margin:2px 0 0}
+#card .meta{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0}
+#card .meta span{font-size:.72rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:4px;background:color-mix(in srgb,var(--c,var(--accent)) 20%,var(--surface))}
+#card .meta span.tag{background:none;border:1px solid var(--faint);color:var(--muted)}
+#card p{margin:0 0 8px}
+#card dl{margin:10px 0 0;display:grid;grid-template-columns:auto 1fr;gap:5px 10px;align-items:baseline}
+#card dt{color:var(--muted);font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+#card dd{margin:0;display:flex;flex-wrap:wrap;gap:4px;min-width:0}
+#card dd button{font:inherit;font-size:.82rem;color:var(--ink);background:none;border:1px solid var(--faint);border-radius:4px;padding:1px 7px;cursor:pointer}
+#card dd button:hover{border-color:var(--accent);color:var(--accent)}
+#card .hint{color:var(--muted);font-size:.74rem;margin:10px 0 0}
+#card .x{position:absolute;top:6px;right:6px;width:28px;height:28px;border:0;background:none;color:var(--muted);font-size:18px;cursor:pointer;border-radius:4px}
+#card:not(.pin) .x{display:none}
+#card .dates{color:var(--muted);font-size:.82rem;font-variant-numeric:tabular-nums}
+#card .acts{margin:12px 0 0}#card .acts button,#hint button{font:inherit;font-size:.8rem;color:var(--accent);background:none;border:1px solid var(--accent);border-radius:4px;padding:3px 9px;cursor:pointer}
+#card .chain{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}#card .chain li{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}
+#card .chain button{font:inherit;font-size:.84rem;color:var(--ink);background:none;border:1px solid var(--faint);border-radius:4px;padding:1px 7px;cursor:pointer}#card .chain span{color:var(--muted);font-size:.76rem;font-style:italic}#card .chain .ret{font-style:normal;font-size:.95rem;margin-left:6px;color:var(--accent)}
+#card p button[data-go]{font:inherit;color:var(--accent);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+#hint{position:absolute;z-index:25;top:10px;left:50%;transform:translateX(-50%);max-width:calc(100% - 24px);background:var(--surface);border:1px solid var(--accent);border-radius:4px;padding:7px 12px;font-size:.84rem;box-shadow:0 6px 20px rgb(0 0 0 / .18);display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+#mini{position:absolute;z-index:10;left:max(10px,env(safe-area-inset-left,0px));bottom:10px;width:132px;height:150px;background:color-mix(in srgb,var(--surface) 88%,transparent);border:1px solid var(--faint);border-radius:3px;cursor:crosshair;touch-action:none}
+.timebar{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;min-width:0;font-size:.8rem}
+.timebar input{flex:1 1 240px;min-width:0;accent-color:var(--accent)}.timebar output{font-variant-numeric:tabular-nums;font-weight:600;min-width:15em}
+.eras{display:flex;flex-wrap:wrap;gap:4px}.eras button{font:inherit;font-size:.74rem;color:var(--ink);background:var(--surface);border:1px solid var(--faint);border-radius:4px;padding:2px 7px;cursor:pointer}
+.zoom button[aria-pressed="true"]{background:var(--accent);color:var(--surface);border-color:var(--accent)}
+#world.time .node.gone{opacity:.1}#world.time .e.gone{stroke:var(--faint)}#world.time .e.m2.gone{stroke:var(--surface)}
+footer.bar{padding-block:8px;color:var(--muted);font-size:.76rem;display:flex;flex-wrap:wrap;gap:4px 18px}
+@media (max-width:640px){
+  h1{font-size:1.3rem}.lede{display:none}
+  .tools{flex:1 1 100%}.find{flex:1}.find input{width:100%}
+  .chiprow{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  #card{left:8px!important;right:8px;top:auto!important;bottom:8px;width:auto;max-width:none;max-height:55%}
+  #mini{width:84px;height:96px}.timebar output{min-width:0;flex:1 1 100%}
+}
+@media (prefers-reduced-motion:no-preference){ .node rect{transition:stroke-width .12s} .node{transition:opacity .15s} }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="bar">
+    <h1>Peoples of Middle-earth</h1>
+    <p class="lede">From the Music of the Ainur to the Fourth Age. Hover a name for its story; select it to trace the bloodline. Select a people to jump to it.</p>
+    <div class="tools">
+      <div class="find">
+        <input id="q" type="search" placeholder="Find a name…" autocomplete="off" aria-label="Find a name">
+        <ul id="hits" hidden></ul>
+      </div>
+      <div class="zoom">
+        <button id="zout" type="button" aria-label="Zoom out">−</button>
+        <button id="zin" type="button" aria-label="Zoom in">+</button>
+        <button id="zfit" type="button">Fit</button>
+        <button id="tbtn" type="button" aria-pressed="false">Timeline</button>
+      </div>
+    </div>
+  </header>
+  <div class="bar key">
+    <div id="chips" class="chiprow"></div>
+    <details class="keybox"><summary>Key to lines and symbols</summary><div class="lines">
+      <span><svg><line class="e" x1="0" y1="5" x2="30" y2="5"/></svg>Child</span>
+      <span><svg><line class="e m1" x1="0" y1="5" x2="30" y2="5"/><line class="e m2" x1="0" y1="5" x2="30" y2="5"/></svg>Marriage</span>
+      <span><svg><line class="e dot" x1="0" y1="5" x2="30" y2="5"/></svg>Descent or kinship, generations unknown</span>
+      <span><svg><line class="e tutor" x1="0" y1="5" x2="30" y2="5"/></svg>Tutorship</span>
+      <span><i>Italic</i>&nbsp;= female</span>
+      <span><svg><line class="e create" x1="0" y1="5" x2="30" y2="5"/></svg>Creation</span>
+      <span><i>from … / to …</i>&nbsp;= continues elsewhere; select to follow</span>
+      <span><svg class="d"><path class="fate a" d="M6,0L7.7,4.3 12,6 7.7,7.7 6,12 4.3,7.7 0,6 4.3,4.3Z"/></svg>Alive after the War of the Ring</span>
+      <span><svg class="d"><path class="fate d" d="M6,0L7.7,4.3 12,6 7.7,7.7 6,12 4.3,7.7 0,6 4.3,4.3Z"/></svg>Died during it</span>
+      <span><svg class="d"><circle class="mk mk-barahir" cx="6" cy="6" r="4.5"/></svg>Ring of Barahir</span>
+      <span><svg class="d"><circle class="mk mk-thror" cx="6" cy="6" r="4.5"/></svg>Ring of Thrór</span>
+      <span><svg class="d"><circle class="mk mk-vilya" cx="6" cy="6" r="4.5"/></svg>Vilya</span>
+      <span><svg class="d"><circle class="mk mk-nenya" cx="6" cy="6" r="4.5"/></svg>Nenya</span>
+      <span><svg class="d"><circle class="mk mk-narya" cx="6" cy="6" r="4.5"/></svg>Narya</span>
+      <span><svg class="d"><circle class="mk mk-one" cx="6" cy="6" r="4.5"/></svg>The One Ring</span>
+      <span><svg class="d"><circle class="mk mk-nine" cx="6" cy="6" r="4.5"/></svg>One of the Nine</span>
+      <span><svg class="d"><circle class="mk mk-helm" cx="6" cy="6" r="4.5"/></svg>Dragon-helm of Dor-lómin</span>
+      <span><svg class="d"><circle class="sil sil-1" cx="6" cy="6" r="6"/></svg>Order of Silmaril possession (one colour per jewel)</span>
+    </div></details>
+  <div id="timebar" class="timebar" hidden>
+      <input id="tl" type="range" step="1" aria-label="Year">
+      <output id="tlab" for="tl"></output>
+      <span class="eras"><button type="button" data-t="Y1400">Trees</button><button type="button" data-t="F460">First Age</button><button type="button" data-t="S1700">Second Age</button><button type="button" data-t="T1640">Third Age</button><button type="button" data-t="T3019">War of the Ring</button><button type="button" data-t="Q30">Fourth Age</button></span>
+    </div>
+  </div>
+  <main id="stage">
+    <svg id="svg" role="img" aria-label="Family tree of the peoples of Middle-earth">
+      <defs><filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="26"/></filter></defs>
+      <g id="world"><g id="blobs" filter="url(#soft)"></g><g id="edges"></g><g id="nodes"></g></g>
+    </svg>
+    <canvas id="mini" aria-label="Overview map; drag to move around the tree"></canvas>
+    <div id="hint" hidden></div>
+    <aside id="card" hidden aria-live="polite"></aside>
+  </main>
+  <footer class="bar">
+    <span>Every people on the original chart: Ainur, Elves, Dwarves, Men, Hobbits, Ents, Eagles and the servants of the Enemy.</span>
+    <span>Relationships follow the “Definitive Family Tree of the Tolkien Legendarium” (v7) by u/PotterGandalf117. Biographies summarise J.R.R. Tolkien's writings.</span>
+  </footer>
+</div>
+
+<script>
+const GROUPS={
+  noldor:["Noldor","Deep Elves"], vanyar:["Vanyar","Fair Elves"], teleri:["Falmari","Sea-elves of the Teleri"],
+  sindar:["Sindar","Grey Elves"], nandor:["Nandor & Silvan","Green and Wood Elves"], avari:["Avari","The Unwilling"],
+  maia:["Maiar","Spirits of the Ainur"], halfelven:["Peredhil","Half-elven"],
+  beor:["House of Bëor","First House of the Edain"], hador:["House of Hador","Third House of the Edain"], haladin:["Haladin","Second House of the Edain"],
+  easterling:["Easterlings & Wild Men","Easterlings, Haradrim, Drúedain and others"], numenor:["Númenóreans","Men of Westernesse"],
+  arnor:["Arnor & the Dúnedain","The northern line of Isildur"], gondor:["Gondor","Kings, Stewards and Princes"], rohan:["Rohan & Northmen","Éothéod, Rohan, Dale and the Beornings"],
+  dwarf:["Dwarves","Durin's Folk and the other houses"], hobbit:["Hobbits","Halflings of the Shire"],
+  valar:["Valar","The Powers of Arda"], evil:["Servants of the Enemy","Creatures of Morgoth and Sauron"], wild:["Trees, Ents & beasts","Olvar and kelvar, and things unexplained"]
+};
+const GORDER=["valar","maia","evil","wild","noldor","vanyar","teleri","sindar","nandor","avari","halfelven","dwarf","beor","hador","haladin","easterling","numenor","arnor","gondor","rohan","hobbit"];
+const N=[], ID={};
+function p(id,name,g,sex,x,y,title,bio,o){const n=Object.assign({id,name,g,sex,x,y,title,bio,kind:"person"},o||{});n.w=Math.max(64,name.length*8.3+24);n.h=30;N.push(n);ID[id]=n}
+function c(id,name,sub,g,x,y,bio){const n={id,name,sub,g,x,y,bio,kind:"clan",sex:""};n.w=Math.max(name.length*9.5,sub.length*5.6)+26;n.h=44;N.push(n);ID[id]=n}
+const RB="Ring of Barahir";
+
+/* ================= ELVES ================= */
+c("c_noldor","Noldor","Deep Elves · Calaquendi","noldor",1105,110,"The second clan, descended from the Tatyar. All who took the Great Journey reached Aman, where they became the greatest craftsmen and loremasters of the Elves. About a fifth of all Elves. Half the original Tatyar refused the journey and became Avari.");
+c("c_vanyar","Vanyar","Fair Elves · Calaquendi","vanyar",1590,110,"The first and smallest clan, descended from all fourteen of the Minyar. Every one of them reached Aman and they never returned to Middle-earth except for the War of Wrath. About one in ten of all Elves.");
+c("c_teleri","Teleri","The Singers","teleri",2150,105,"The third and largest clan, descended from the Nelyar. They lingered on the Great Journey and broke into many peoples: the Falmari who reached Aman, the Sindar who stayed in Beleriand, and the Nandor who turned aside at the Anduin. Those who reached Aman or Beleriand were about three in ten of all Elves.");
+c("c_avari","Avari","The Unwilling · Moriquendi","avari",3140,110,"Those who refused the summons of the Valar and never began the Great Journey: half of the Tatyar and more than a third of the Nelyar, about two in five of all Elves. Their six tribes were the Kindi, Cuind, Hwenti, Windan, Kinn-lai and Penni.");
+c("c_falmari","Falmari","Sea-elves · Calaquendi","teleri",1832,200,"The Teleri who completed the journey to Aman under Olwë. They settled at Alqualondë, the Haven of the Swans, and built the white ships that Fëanor later seized.");
+c("c_sindar","Sindar","Grey Elves · Moriquendi","sindar",2150,200,"The Teleri who stayed in Beleriand to search for their lost lord Elwë. The Iathrim of Doriath lived under the protection of Melian; the Falathrim lived on the coasts under Círdan.");
+c("c_falathrim","Falathrim","Shore-elves","sindar",2480,330,"The Sindar of the Falas, mariners and shipbuilders ruled by Círdan from the havens of Brithombar and Eglarest, and later from the Grey Havens.");
+c("c_nandor","Nandor","Those who turn back · Moriquendi","nandor",2820,200,"Teleri who abandoned the Great Journey east of the Misty Mountains, following Lenwë down the Anduin. From them came the Green Elves of Ossiriand and the Silvan Elves of Mirkwood and Lórien.");
+c("c_laiquendi","Laiquendi","Green Elves","nandor",2740,330,"The Nandor who crossed into Beleriand under Denethor and settled in Ossiriand. After his death they took no king and went to war no more.");
+c("c_silvan","Silvan","Wood Elves","nandor",2900,330,"The woodland Elves of Mirkwood and Lórien, Nandor by descent with Avari among them. In the Second and Third Ages they were ruled by Sindarin lords.");
+
+p("tata","Tata","noldor","m",1033,0,"Father of the Tatyar","The second Elf to awake at Cuiviénen. With Tatië he gathered 54 companions, making the 56 Tatyar from whom the Noldor descend.");
+p("tatie","Tatië","noldor","f",1175,0,"Mother of the Tatyar","Spouse of Tata, awoken beside him at Cuiviénen.");
+p("imin","Imin","vanyar","m",1526,0,"Father of the Minyar","The first Elf to awake. He chose only twelve companions, hoping for a better choice later, and so his people, fourteen in all, remained the smallest clan.");
+p("iminye","Iminyë","vanyar","f",1663,0,"Mother of the Minyar","Spouse of Imin, the first Elf-woman to awake.");
+p("enel","Enel","teleri","m",2068,0,"Father of the Nelyar","The third Elf to awake. His people, 74 in all, were the largest company, and from them came all the Teleri.");
+p("enelye","Enelyë","teleri","f",2232,0,"Mother of the Nelyar","Spouse of Enel, awoken beside him at Cuiviénen.");
+
+p("ingwe","Ingwë","vanyar","m",1590,215,"High King of all the Elves","Leader of the Vanyar on the Great Journey. He dwells on Taniquetil at the feet of Manwë and never returned to Middle-earth.",{king:1});
+p("ingwion","Ingwion","vanyar","m",1590,285,"Son of Ingwë","Said to have led the host of the Vanyar to Middle-earth in the War of Wrath.");
+p("indis","Indis","vanyar","f",1390,300,"Second wife of Finwë","Close kin of Ingwë (his sister or niece, by differing accounts). Her marriage to Finwë after Míriel's death divided his house between the line of Fëanor and the lines of Fingolfin and Finarfin.");
+p("elenwe","Elenwë","vanyar","f",1280,640,"Wife of Turgon","A Vanya who followed her husband into exile. She perished in the crossing of the Helcaraxë; Turgon barely saved their daughter Idril.");
+p("amarie","Amarië","vanyar","f",1410,640,"Beloved of Finrod","She was not permitted to go into exile, and Finrod never took a wife in Middle-earth. They were reunited after his return from Mandos.");
+
+p("finwe","Finwë","noldor","m",1105,300,"First King of the Noldor","Led the Noldor to Aman. Uniquely among the Elves he married twice. Morgoth slew him at the doors of Formenos when he stole the Silmarils, the first killing in the Blessed Realm.",{king:1});
+p("miriel","Míriel","noldor","f",915,300,"First wife of Finwë",'Called Þerindë, "the Broideress". Bearing Fëanor consumed her spirit and she laid down her life in Lórien. She was later re-embodied and entered the household of Vairë.',{aka:"Míriel Þerindë",tags:["Re-embodied"]});
+p("mahtan","Mahtan","noldor","m",800,300,"Smith of the Noldor","A great smith beloved of Aulë, who wore a copper circlet. He taught his son-in-law Fëanor the making of things in metal and stone, and regretted it.");
+p("nerdanel","Nerdanel","noldor","f",800,420,"Wife of Fëanor","Called the Wise, a sculptor who alone could restrain Fëanor for a time. She refused to follow him into exile.");
+p("feanor","Fëanor","noldor","m",1010,420,"High King of the Noldor","The most gifted of all the Elves: maker of the Silmarils, the palantíri and the Tengwar. His oath to recover the jewels brought the Noldor back to Middle-earth and to ruin. He was slain by Balrogs soon after landing.",{king:1,aka:"Curufinwë",tags:["Maker of the Silmarils"]});
+p("maedhros","Maedhros","noldor","m",1145,540,"Eldest son of Fëanor","Called the Tall. Hung by Morgoth from Thangorodrim and rescued by Fingon, he yielded the kingship to Fingolfin. At the end he seized a Silmaril and cast himself with it into a fiery chasm.",{tags:[]});
+p("maglor","Maglor","noldor","m",1020,540,"Second son of Fëanor","The mighty singer. He fostered Elrond and Elros, and after casting the last Silmaril into the sea wandered the shores in lament.",{tags:[]});
+p("celegorm","Celegorm","noldor","m",895,540,"Third son of Fëanor","Called the Fair, a hunter and master of the hound Huan. Slain by Dior in the sack of Doriath.");
+p("caranthir","Caranthir","noldor","m",765,540,"Fourth son of Fëanor","Called the Dark, lord of Thargelion and the harshest of the brothers. Slain in the sack of Doriath.");
+p("curufin","Curufin","noldor","m",645,540,"Fifth son of Fëanor","Called the Crafty, heir to his father's skill of hand. Slain in the sack of Doriath.");
+p("amrod","Amrod","noldor","m",540,540,"Twin son of Fëanor","One of the youngest sons, a hunter in the woods of East Beleriand. Slain in the attack on the Havens of Sirion.");
+p("amras","Amras","noldor","m",440,540,"Twin son of Fëanor","Twin of Amrod and alike to him in face and mood. Slain in the attack on the Havens of Sirion.");
+p("celebrimbor","Celebrimbor","noldor","m",645,760,"Lord of Eregion","Greatest smith of the Second Age. He repudiated his father's deeds, founded Ost-in-Edhil and forged the Three Rings. Sauron tortured and slew him in S.A. 1697.",{tags:["Maker of the Three Rings"]});
+p("fingolfin","Fingolfin","noldor","m",1190,420,"High King of the Noldor","Led the greater host across the Grinding Ice. After the Battle of Sudden Flame he rode alone to Angband and wounded Morgoth seven times before he fell.",{king:1});
+p("anaire","Anairë","noldor","f",1330,420,"Wife of Fingolfin","A friend of Eärwen. She would not leave Aman and remained behind when her husband and children went into exile.");
+p("findis","Findis","noldor","f",1450,420,"Daughter of Finwë and Indis","The eldest child of the second marriage. After her father's death she went with her mother to dwell among the Vanyar.");
+p("irime","Irimë","noldor","f",1550,420,"Daughter of Finwë and Indis","Also called Lalwen. She was close to Fingolfin and went with him into exile.");
+p("finarfin","Finarfin","noldor","m",1680,420,"King of the Noldor in Aman","The fairest and wisest of Finwë's sons. He turned back from the flight of the Noldor, was pardoned, and rules those who remained in Tirion.",{king:1});
+p("fingon","Fingon","noldor","m",1045,640,"High King of the Noldor","Called the Valiant. He rescued Maedhros from Thangorodrim and healed the feud between the houses. Slain by Gothmog in the Battle of Unnumbered Tears.",{king:1});
+p("turgon","Turgon","noldor","m",1160,640,"King of Gondolin","Built the hidden city of Gondolin and ruled it for four centuries. He succeeded Fingon as High King and died in the fall of his city.",{king:1});
+p("aredhel","Aredhel","noldor","f",840,640,"The White Lady of the Noldor","She wearied of Gondolin, strayed into Nan Elmoth and was taken to wife by Eöl. She died shielding her son from Eöl's poisoned javelin.");
+p("argon","Argon","noldor","m",945,640,"Youngest son of Fingolfin","Tall and impetuous. He fell in the Battle of the Lammoth, the first fight after the crossing of the Ice.");
+p("idril","Idril","noldor","f",1220,760,"Princess of Gondolin","Called Celebrindal, Silver-foot. Her foresight prepared the secret way by which the survivors of Gondolin escaped. She sailed West with Tuor.",{aka:"Idril Celebrindal"});
+p("maeglin","Maeglin","noldor","m",785,760,"Lord of the House of the Mole","Son of Eöl and Aredhel, a great miner and smith. His desire for Idril and his capture by Morgoth led him to betray Gondolin. Tuor cast him from the walls.");
+p("finrod","Finrod","noldor","m",1530,640,"First King of Nargothrond","Called Felagund, Hewer of Caves, and Friend of Men. He gave Barahir his ring and repaid the debt with his life, slain by a werewolf while saving Beren. He walks again in Aman.",{king:1,aka:"Finrod Felagund",tags:[RB,"Re-embodied"]});
+p("angrod","Angrod","noldor","m",1650,640,"Lord of Dorthonion","Held the northern highlands with Aegnor as vassal of Finrod. Slain in the Battle of Sudden Flame.");
+p("aegnor","Aegnor","noldor","m",1760,640,"Lord of Dorthonion","Loved the mortal woman Andreth but would not wed in time of war. Slain beside Angrod in the Battle of Sudden Flame.");
+p("galadriel","Galadriel","noldor","f",1875,640,"Lady of Lórien","The greatest of the Noldor after Fëanor, and the last of the leaders of the rebellion in Middle-earth. She kept Nenya, refused the One Ring, and sailed West at the end of the Third Age.",{tags:["Bearer of Nenya"]});
+p("orodreth","Orodreth","noldor","m",1650,760,"Second and last King of Nargothrond","Warden of Tol Sirion until Sauron took it. He ruled Nargothrond after Finrod and fell in the Battle of Tumhalad. The chart follows Tolkien's later view that he was Angrod's son.",{king:1});
+p("finduilas","Finduilas","noldor","f",1650,880,"Princess of Nargothrond","Betrothed to Gwindor, but her heart turned to Túrin. Taken captive in the sack of Nargothrond, she was slain by Orcs at the Crossings of Teiglin.");
+p("gilgalad","Gil-galad","noldor","m",1770,880,"Last High King of the Noldor","Ereinion, the Star of Radiance. He ruled Lindon through the Second Age, kept Vilya, and fell with Elendil in combat with Sauron at the end of the Last Alliance.",{king:1,aka:"Ereinion Gil-galad",tags:["Bearer of Vilya"]});
+p("guilin","Guilin","noldor","m",1480,760,"Lord of Nargothrond","A lord of Finrod's people, remembered as the father of Gelmir and Gwindor.");
+p("gelmir","Gelmir","noldor","m",1420,880,"Son of Guilin","Captured in the Battle of Sudden Flame. Morgoth's heralds murdered him before the walls of Barad Eithel to provoke the Nirnaeth.");
+p("gwindor","Gwindor","noldor","m",1530,880,"Prince of Nargothrond","His charge opened the Battle of Unnumbered Tears. He escaped Angband after fourteen years, brought Túrin to Nargothrond, and died at Tumhalad.");
+p("gildor","Gildor","noldor","m",1530,705,"Of the House of Finrod","Gildor Inglorion led a wandering company of Exiles in the Third Age. He met Frodo in the Woody End and sent word of him ahead.",{aka:"Gildor Inglorion"});
+p("rumil","Rúmil","noldor","m",1260,170,"Loremaster of Tirion","The first to devise written signs, the Sarati, and author of the Ainulindalë.");
+p("quennar","Quennar","noldor","m",1260,210,"Chronicler","Quennar i Onótimo, who reckoned the years and compiled the earliest Tale of Years.");
+p("pengolodh","Pengolodh","noldor","m",1260,250,"Loremaster of Gondolin","Greatest of the Lambengolmor, the masters of tongues. He survived the fall of Gondolin and wrote or preserved much of the history of the Elder Days.");
+p("aranwe","Aranwë","noldor","m",480,760,"Elf of Gondolin","Of the people of Fingolfin. His wife was a Sindarin Elf of the Falas, kin to Círdan.");
+p("voronwe","Voronwë","noldor","m",480,850,"Mariner of Gondolin","Sole survivor of the last ship Turgon sent West. Ulmo saved him so that he could guide Tuor to the hidden city.");
+p("ecthelion","Ecthelion","noldor","m",780,860,"Lord of the House of the Fountain","Warden of the Great Gate, fairest-voiced of the Gondolindrim. He slew Gothmog, Lord of Balrogs, in the Square of the King and died with him.");
+p("glorfindel","Glorfindel","noldor","m",905,860,"Lord of the House of the Golden Flower","He fell slaying a Balrog in the pass of Cirith Thoronath so the refugees could escape. Sent back to Middle-earth, he later drove the Nazgûl into the Bruinen.",{tags:["Re-embodied"]});
+p("egalmoth","Egalmoth","noldor","m",1030,860,"Lord of the House of the Heavenly Arch","Captain of archers, who escaped the fall of Gondolin and died later at the Havens of Sirion.");
+p("galdor_g","Galdor","noldor","m",1150,860,"Lord of the House of the Tree","Held to be the most valiant of the Gondolindrim after Turgon. He survived the fall of the city.");
+p("penlod","Penlod","noldor","m",780,905,"Lord of the Pillar and the Tower of Snow","The tallest of the Gondolindrim, lord of two houses. Slain in the fall of the city.");
+p("duilin","Duilin","noldor","m",905,905,"Lord of the House of the Swallow","Swiftest of runners and surest of archers. Slain on the walls by a Balrog's fiery bolt.");
+p("salgant","Salgant","noldor","m",1030,905,"Lord of the House of the Harp","A craven who fawned on Maeglin. His fate in the fall of Gondolin is unknown.");
+p("rog","Rog","noldor","m",1150,905,"Lord of the House of the Hammer of Wrath","Strongest of the Gondolindrim, leader of the smiths. His house fought to the last and none of it survived.");
+
+p("olwe","Olwë","teleri","m",1832,300,"King of Alqualondë","Brother of Elwë, who led most of the Teleri to Aman when his brother was lost. His refusal to lend ships to Fëanor led to the First Kinslaying.",{king:1});
+p("earwen","Eärwen","teleri","f",1832,420,"Swan-maiden of Alqualondë","Daughter of Olwë and wife of Finarfin. Through her, Finrod and Galadriel were kin to Thingol and welcome in Doriath.");
+
+p("elmo","Elmo","sindar","m",1980,300,"Brother of Elwë and Olwë","The youngest of the three brothers, who stayed in Beleriand out of love for Elwë. Grandfather of Celeborn.");
+p("elwe","Elwë Thingol","sindar","m",2150,300,"First King of Doriath","Elu Thingol, Greycloak. He alone of the Sindar had seen the Light of the Trees. Lost in Nan Elmoth under Melian's enchantment, he stayed and became High King of the Sindar. Dwarves of Nogrod slew him for the Nauglamír and its Silmaril.",{king:1,aka:"Elu Thingol, Singollo",tags:["Calaquendi"]});
+p("melian","Melian","maia","f",2300,300,"Queen of Doriath","A Maia of the gardens of Lórien who took Elvish form for love of Thingol. Her Girdle kept Doriath from harm until his death, when she returned to Valinor.");
+p("luthien","Lúthien","sindar","f",2225,640,"Princess of Doriath","Tinúviel, fairest of all the Children of Ilúvatar. She won a Silmaril from Morgoth's crown with Beren, chose mortality to follow him, and returned with him to live and die in Ossiriand.",{aka:"Lúthien Tinúviel",tags:["Returned from death"]});
+p("galadhon","Galadhon","sindar","m",1980,420,"Son of Elmo","Known only as the father of Celeborn and Galathil.");
+p("celeborn","Celeborn","sindar","m",2000,640,"Lord of Lórien","Called the Wise, a prince of Doriath. He ruled Lórien with Galadriel, founded East Lórien after the War of the Ring, and was among the last to remember the Elder Days in Middle-earth.");
+p("galathil","Galathil","sindar","m",2105,640,"Prince of Doriath","Brother of Celeborn and father of Nimloth.");
+p("nimloth","Nimloth","sindar","f",2105,880,"Queen of Doriath","Wife of Dior. Slain in Menegroth when the sons of Fëanor attacked Doriath for the Silmaril.");
+p("mablung","Mablung","sindar","m",2360,420,"Captain of Doriath","Of the Heavy Hand. He hunted the wolf Carcharoth beside Beren and fell defending the treasury of Menegroth against the Dwarves.");
+p("daeron","Daeron","sindar","m",2360,462,"Minstrel of Thingol","Named the greatest of all Elvish minstrels, and deviser of the Cirth runes. He loved Lúthien, twice betrayed her to her father, and wandered away east in grief.");
+p("beleg","Beleg","sindar","m",2360,504,"Chief of the marchwardens","Cúthalion, the Strongbow. Truest friend of Túrin, who slew him by mischance in the dark while being freed from his bonds.",{aka:"Beleg Cúthalion",tags:["Bore the Dragon-helm"]});
+p("cirdan","Círdan","sindar","m",2480,420,"Lord of the Havens","The Shipwright, kin to Elwë and the oldest Elf in Middle-earth by the Third Age. He first kept Narya and gave it to Gandalf. He remained at the Grey Havens until the last ship sailed.",{tags:["Bearer of Narya"]});
+p("eol","Eöl","sindar","m",730,640,"The Dark Elf","A smith of Nan Elmoth who shunned the Noldor and befriended Dwarves. He forged the black swords Anglachel and Anguirel. Executed in Gondolin for the killing of Aredhel.");
+p("oropher","Oropher","sindar","m",2480,560,"First King of Greenwood the Great","A Sinda of Doriath who took the lordship of the Silvan Elves east of Anduin. He charged too soon at the Battle of Dagorlad and was slain.",{king:1});
+p("thranduil","Thranduil","sindar","m",2480,680,"King of the Woodland Realm","He brought home barely a third of his father's army, and ruled northern Mirkwood through the Third Age. He fought in the Battle of Five Armies and the Battle under the Trees.",{king:1});
+p("legolas","Legolas","sindar","m",2480,800,"Prince of the Woodland Realm","One of the Nine Walkers. After the War he founded an Elvish colony in Ithilien, and at last sailed West with Gimli the Dwarf.");
+p("amdir","Amdír","sindar","m",2620,560,"First King of Lórien","Also called Malgalad. He led the Elves of Lórien to the Last Alliance and was cut off and slain in the Dead Marshes.",{king:1});
+p("amroth","Amroth","sindar","m",2620,680,"Last King of Lórien","He left his realm for love of Nimrodel. Waiting for her aboard ship at Edhellond, he was swept out to sea in a storm and drowned trying to swim back.",{king:1});
+p("celebrian","Celebrían","sindar","f",2010,1120,"Lady of Rivendell","Daughter of Galadriel and Celeborn. Waylaid and tormented by Orcs in the Redhorn Pass in T.A. 2509, she was healed in body by Elrond but sailed West the next year.");
+
+p("lenwe","Lenwë","nandor","m",2740,420,"Lord of the Nandor","He led a great part of the Teleri away from the march at the sight of the Misty Mountains, and took them south down the Anduin.",{king:1});
+p("denethor","Denethor","nandor","m",2740,510,"King of the Green Elves","Son of Lenwë. He brought his people over the Blue Mountains into Ossiriand and fell on Amon Ereb in the First Battle of Beleriand.",{king:1});
+p("ithilbor","Ithilbor","nandor","m",2900,420,"Elf of the Nandor","Known only as the father of Saeros.");
+p("saeros","Saeros","nandor","m",2900,510,"Counsellor of Thingol","A proud Elf who scorned Túrin and mocked the women of Hithlum. After ambushing Túrin he was chased naked through the woods and fell to his death in a ravine.");
+p("nimrodel","Nimrodel","nandor","f",2770,680,"Maiden of Lórien","A Silvan Elf who lived beside the stream that bears her name. She would wed Amroth only in a land of peace, and was lost in the White Mountains on the way to the sea.");
+p("mithrellas","Mithrellas","nandor","f",2900,680,"Companion of Nimrodel","She was taken in by Imrazôr the Númenórean and bore him two children before slipping away. Her son Galador was the first Prince of Dol Amroth.");
+
+p("nurwe","Nurwë","avari","m",3080,300,"Leader of the Avari","Named in early annals as one of the chieftains who refused the summons of the Valar.");
+p("morwe","Morwë","avari","m",3200,300,"Leader of the Avari","Named with Nurwë as a chieftain of those who would not leave the starlit lands of the East.");
+
+/* ================= HALF-ELVEN ================= */
+p("beren","Beren","beor","m",2350,640,"Lord of the House of Bëor","Erchamion, the One-handed. Last survivor of Barahir's outlaws, he cut a Silmaril from Morgoth's crown for the hand of Lúthien, died, and was returned to life.",{aka:"Beren Erchamion",tags:[RB,"Returned from death"]});
+p("tuor","Tuor","hador","m",1340,760,"Lord of the House of the Wing","Son of Huor, raised by Elves in Mithrim and sent by Ulmo to warn Turgon. He wed Idril and led the survivors from Gondolin. It is said he alone of mortal Men was numbered among the Elves.");
+p("dior","Dior","halfelven","m",2230,880,"Last King of Doriath","Eluchíl, Thingol's Heir, the first of the Half-elven. He restored Doriath and wore the Silmaril openly, and was slain when the sons of Fëanor came to claim it.",{king:1,aka:"Dior Eluchíl",tags:[RB]});
+p("elurin","Elurín","halfelven","m",2050,1000,"Son of Dior","Seized with his twin by servants of Celegorm and left to starve in the forest. Their fate is unknown.");
+p("elured","Eluréd","halfelven","m",2167,1000,"Son of Dior","Twin of Elurín, abandoned with him in the woods of Doriath. Maedhros searched for them in vain.");
+p("elwing","Elwing","halfelven","f",2290,1000,"Lady of the Havens of Sirion","She escaped Doriath with the Silmaril. When the sons of Fëanor attacked again she cast herself into the sea, and Ulmo bore her as a white bird to Eärendil's ship.",{tags:[RB]});
+p("earendil","Eärendil","halfelven","m",2420,1000,"The Mariner","Son of Tuor and Idril. He sailed to Valinor to plead for Elves and Men, and now sails the sky in Vingilot with the Silmaril on his brow as the Evening Star.",{tags:[]});
+p("elrond","Elrond","halfelven","m",2145,1120,"Lord of Rivendell","He chose the fate of the Elves. Herald of Gil-galad, founder of Imladris and keeper of Vilya, he sheltered the heirs of Isildur for an age and sailed West after the War of the Ring.",{tags:["Bearer of Vilya"]});
+p("elros","Elros","halfelven","m",2420,1120,"First King of Númenor","Twin of Elrond. He chose the fate of Men and ruled Númenor as Tar-Minyatur for 410 years. From him descend the Kings of Númenor, Arnor and Gondor.",{king:1,aka:"Tar-Minyatur",tags:[RB]});
+p("elladan","Elladan","halfelven","m",1300,4806,"Son of Elrond","With his twin he rode with the Rangers and hunted Orcs in memory of their mother. He fought at the Pelennor and the Black Gate.");
+p("elrohir","Elrohir","halfelven","m",1420,4806,"Son of Elrond","Twin of Elladan. He brought Aragorn the counsel to take the Paths of the Dead.");
+p("arwen","Arwen","halfelven","f",1560,4806,"Queen of the Reunited Kingdom","Undómiel, the Evenstar. Born in the Third Age, some sixty generations of Men after her uncle Elros. She chose mortality to wed Aragorn, and after his death laid herself to rest on Cerin Amroth.",{aka:"Arwen Undómiel"});
+
+/* ================= EDAIN ================= */
+c("c_edain","Edain","The three houses of the Elf-friends","hador",3500,760,"The Atani, the Men who crossed the Blue Mountains into Beleriand in the First Age and allied themselves with the Elves against Morgoth. Their survivors were given Númenor as a reward.");
+const r=[850,912,974,1036,1098,1160,1222,1284];
+/* House of Bëor */
+p("beor","Bëor the Old","beor","m",2950,r[0],"First chieftain of the First House","Born Balan. He led the first Men into Beleriand, where Finrod found them sleeping and woke them with song. He served Finrod in Nargothrond until he died of his own will, aged 93.",{king:1});
+p("baran","Baran","beor","m",2950,r[1],"Elder son of Bëor","He took up the rule of his people in Estolad when his father went to Nargothrond.");
+p("belen","Belen","beor","m",2700,r[1],"Younger son of Bëor","Ancestor of Emeldir, and through her of Beren.");
+p("boron","Boron","beor","m",2950,r[2],"Chieftain of the First House","Son of Baran and third lord of his people.");
+p("baranor","Baranor","beor","m",3190,r[2],"Son of Baran","Younger son of Baran and father of Bereg.");
+p("beldir","Beldir","beor","m",2700,r[2],"Son of Belen","Father of Belemir.");
+p("boromir_b","Boromir","beor","m",2950,r[3],"First Lord of Ladros","The Noldor granted him the lordship of Ladros in Dorthonion. The later Boromirs of Gondor were named for him.",{king:1});
+p("belegor","Belegor","beor","m",3070,r[3],"Son of Boron","Younger brother of Boromir.");
+p("bereg","Bereg","beor","m",3190,r[3],"Leader of the discontented","He spoke against the alliance with the Elves and led a thousand of Bëor's people away south, out of the histories.");
+p("belemir","Belemir","beor","m",2700,r[3],"Son of Beldir","His marriage to Adanel joined the First House to the Third.");
+p("adanel","Adanel","hador","f",2820,r[3],"Wise-woman of the House of Marach","Daughter of Malach. She preserved the Tale of Adanel, the dark legend of how Men first fell under the Shadow, and taught it to Andreth.");
+p("beren1","Beren I","beor","m",2760,r[4],"Son of Belemir and Adanel","Grandfather of Beren Erchamion, who was named for him.");
+p("bregor","Bregor","beor","m",2950,r[4],"Lord of Ladros","Father of Bregolas and Barahir. His bow was kept as an heirloom in Númenor.",{king:1});
+p("andreth","Andreth","beor","f",3070,r[4],"Wise-woman of the Edain","Called Saelind, Wise-heart. She loved Aegnor in her youth, and in old age debated the fates of Elves and Men with Finrod in the Athrabeth.");
+p("beril","Beril","beor","f",3180,r[4],"Daughter of Boromir","Sister of Bregor and Andreth.");
+p("emeldir","Emeldir","beor","f",2760,r[5],"The Man-hearted","When Dorthonion fell she armed the women and children and led them over the mountains to Brethil rather than flee without a fight.");
+p("barahir","Barahir","beor","m",2880,r[5],"Last Lord of Ladros","He rescued Finrod at the Fen of Serech and received his ring in pledge. He held out as an outlaw in Dorthonion until Gorlim was tricked into betraying the camp at Tarn Aeluin.",{king:1,tags:[RB]});
+p("bregolas","Bregolas","beor","m",3010,r[5],"Lord of Ladros","Elder son of Bregor. He fell in the Battle of Sudden Flame beside Angrod and Aegnor.",{king:1});
+p("hirwen","Hirwen","beor","f",3130,r[5],"Daughter of Bregor","Sister of Bregolas and Barahir.");
+p("gilwen","Gilwen","beor","f",3240,r[5],"Daughter of Bregor","Sister of Bregolas and Barahir.");
+p("bregil","Bregil","beor","f",3350,r[5],"Daughter of Bregor","Through her daughter Beldis she was grandmother of Brandir of Brethil.");
+p("baragund","Baragund","beor","m",2900,r[6],"Outlaw of Dorthonion","One of the twelve companions of Barahir, slain with him at Tarn Aeluin. Father of Morwen.");
+p("belegund","Belegund","beor","m",3020,r[6],"Outlaw of Dorthonion","Brother of Baragund and one of Barahir's twelve, slain at Tarn Aeluin. Father of Rían.");
+p("beleth","Beleth","beor","f",3140,r[6],"Daughter of Bregolas","Her line survived the ruin of Beleriand. In Númenor it came down to Beregar and his daughter Erendis.");
+/* House of Hador */
+p("marach","Marach","hador","m",3640,r[0],"First chieftain of the Third House","He led the largest and most warlike host of the Edain over the Blue Mountains, tall and golden-haired.",{king:1});
+p("zimrahin","Zimrahin","hador","f",3520,r[1],"Wife of Malach","Called Meldis by the Elves.");
+p("malach","Malach","hador","m",3640,r[1],"Chieftain of the Third House","Named Aradan in the Elven-tongue. He spent fourteen years in the service of Fingolfin in Hithlum.");
+p("imlach","Imlach","hador","m",3780,r[1],"Son of Marach","Father of Amlach.");
+p("magor","Magor","hador","m",3640,r[2],"The Sword","Son of Malach. He led his people south to the springs of Teiglin and served no Elf-lord.");
+p("amlach","Amlach","hador","m",3780,r[2],"Grandson of Marach","He opposed the Elves until an impostor spoke in his shape at a council of Men. Angered at the deceit, he took service with Maedhros.");
+p("hathol","Hathol","hador","m",3640,r[3],"The Axe","Son of Magor and father of Hador.");
+p("gildis","Gildis","hador","f",3520,r[4],"Wife of Hador","Mother of Galdor, Glóredhel and Gundor.");
+p("hador","Hador","hador","m",3640,r[4],"First Lord of Dor-lómin","Lórindol, the Golden-headed. Fingolfin gave him Dor-lómin in fief, and Fingon gave him the Dragon-helm. He died defending the rearguard at Eithel Sirion in the Battle of Sudden Flame.",{king:1,aka:"Hador Lórindol",tags:["Bore the Dragon-helm"]});
+p("galdor","Galdor","hador","m",3600,r[5],"Lord of Dor-lómin","Called the Tall. He held Eithel Sirion for Fingon and was killed there by an arrow seven years after his father.",{king:1,tags:["Bore the Dragon-helm"]});
+p("hareth","Hareth","haladin","f",3730,r[5],"Daughter of Halmir","Her marriage to Galdor, and her brother's to Glóredhel, bound the Haladin to the House of Hador at a single feast.");
+p("gloredhel","Glóredhel","hador","f",3880,r[5],"Daughter of Hador","She wed Haldir of Brethil and died of grief when news came of his death in the Nirnaeth.");
+p("rian","Rían","beor","f",3450,r[6],"Wife of Huor","Married two months before the Nirnaeth. She bore Tuor in the wild, gave him to the Elves of Mithrim, and laid herself down to die on the Hill of the Slain.");
+p("huor","Huor","hador","m",3570,r[6],"Brother of Húrin","As a boy he was a guest in Gondolin. He fell covering Turgon's retreat from the Nirnaeth, foretelling that a new star would rise from their two houses.");
+p("hurin","Húrin","hador","m",3720,r[6],"Lord of Dor-lómin","Thalion, the Steadfast, mightiest warrior of Men. Taken alive at the Nirnaeth, he was chained on Thangorodrim for 28 years and made to watch Morgoth's curse destroy his children.",{king:1,aka:"Húrin Thalion",tags:["Bore the Dragon-helm"]});
+p("morwen","Morwen","beor","f",3850,r[6],"Lady of Dor-lómin","Eledhwen, Elf-sheen. Proud and unbending, she stayed in occupied Dor-lómin after the Nirnaeth. She died in Húrin's arms beside the stone of her children.",{aka:"Morwen Eledhwen",tags:["Bore the Dragon-helm"]});
+p("turin","Túrin","hador","m",3680,r[7],"Turambar, Master of Doom","Fostered in Doriath, outlaw, captain of Nargothrond, and slayer of the dragon Glaurung. Morgoth's curse turned every deed to ruin, and he fell on his own black sword.",{aka:"Túrin Turambar",tags:["Bore the Dragon-helm"]});
+p("lalaith","Lalaith","hador","f",3800,r[7],"Daughter of Húrin","Urwen, called Lalaith, Laughter. She died at three years old of a plague sent out of Angband.");
+p("nienor","Nienor","hador","f",3920,r[7],"Níniel, the Tear-maiden","Robbed of her memory by Glaurung, she was found by Túrin and wed him unknowing. When the dying dragon revealed the truth she cast herself into the Teiglin.");
+p("indor","Indor","hador","m",3400,r[1],"Man of Dor-lómin","Father of Aerin.");
+p("aerin","Aerin","hador","f",3400,r[2],"Kinswoman of Húrin","Forced to marry the Easterling Brodda, she secretly helped Morwen and the poor. After Túrin killed her husband she burned the hall over herself.");
+p("brodda","Brodda","easterling","m",3280,r[2],"Easterling lord in Hithlum","He seized Húrin's lands and people after the Nirnaeth. Túrin threw him across his own table and broke his neck.");
+/* Haladin */
+p("haldad","Haldad","haladin","m",4160,r[1],"Leader of the Haladin","When Orcs fell on his scattered people in Thargelion he gathered them behind a stockade between the rivers. He was killed in a sortie.",{king:1});
+p("haldar","Haldar","haladin","m",4160,r[2],"Son of Haldad","Twin brother of Haleth. He was cut down trying to save his father's body.");
+p("haleth","Haleth","haladin","f",4290,r[2],"Lady of the Haladin","She held the stockade for seven days until Caranthir came, then refused his protection and led her people west to Brethil. They were ever after called the People of Haleth. She never married.",{king:1});
+p("haldan","Haldan","haladin","m",4160,r[3],"First Lord of Brethil","Son of Haldar. He ruled the Folk of Brethil after his aunt Haleth.",{king:1});
+p("halmir","Halmir","haladin","m",4160,r[4],"Lord of Brethil","With Beleg and the archers of Doriath he destroyed an Orc-legion at the Crossings of Teiglin.",{king:1});
+p("haldir","Haldir","haladin","m",4010,r[5],"Lord of Brethil","He fostered the young Húrin and Huor. He fell in the rearguard at the Nirnaeth.",{king:1});
+p("hiril","Hiril","haladin","f",4290,r[5],"Daughter of Halmir","Sister of Haldir and Hareth.");
+p("hundar","Hundar","haladin","m",4440,r[5],"Son of Halmir","He fell beside his brother Haldir in the Nirnaeth.");
+p("handir","Handir","haladin","m",3975,r[6],"Lord of Brethil","He was killed fighting Orcs in the woods early in 495, the year Nargothrond fell.",{king:1});
+p("beldis","Beldis","beor","f",4095,r[6],"Wife of Handir","Daughter of Bregil of the House of Bëor.");
+p("meleth","Meleth","haladin","f",4290,r[6],"Daughter of Hiril","Mother of Hunthor and Manthor.");
+p("hundad","Hundad","haladin","m",4440,r[6],"Son of Hundar","Father of Hardang.");
+p("brandir","Brandir","haladin","m",4035,r[7],"Last Lord of Brethil of the old line","Called the Lame, a healer who sought safety in secrecy. He loved Níniel, told the truth of Túrin's lineage, and was killed by Túrin for it.",{king:1});
+p("hunthor","Hunthor","haladin","m",4225,r[7],"Kinsman of Brandir","He went with Túrin to the ravine of Cabed-en-Aras to ambush Glaurung, and was struck dead by a falling stone.");
+p("manthor","Manthor","haladin","m",4340,r[7],"Master of the North-march","He defended Húrin before the Folk-moot of Brethil. Shot from ambush by Avranc.");
+p("hardang","Hardang","haladin","m",4440,r[7],"Chieftain of Brethil","He took the lordship after Brandir, imprisoned Húrin, and was killed when the moot turned against him.",{king:1});
+p("dorlas","Dorlas","haladin","m",4570,r[6],"Man of Brethil","He welcomed Túrin and mocked Brandir, then lost his nerve at the ravine and hid. Brandir killed him.");
+p("avranc","Avranc","haladin","m",4570,r[7],"Son of Dorlas","Hardang's ally. He murdered Manthor and was the last to hold the chieftaincy.");
+
+/* ================= EASTERLINGS ================= */
+c("c_east","Easterlings","Swarthy Men of the East","easterling",745,950,"Men who came late into Beleriand, after the Battle of Sudden Flame. Maedhros made alliance with two of their chieftains. One house kept faith and one sold him to Morgoth.");
+p("ulfang","Ulfang","easterling","m",560,1020,"Chieftain of the Easterlings","Called the Black. He swore allegiance to Caranthir while already in Morgoth's pay.",{king:1});
+p("uldor","Uldor","easterling","m",450,1090,"The Accursed","His false warnings delayed Maedhros, and he turned on him mid-battle at the Nirnaeth. Maglor slew him.");
+p("ulfast","Ulfast","easterling","m",560,1090,"Son of Ulfang","A traitor of the Nirnaeth, slain by the sons of Bór.");
+p("ulwarth","Ulwarth","easterling","m",680,1090,"Son of Ulfang","A traitor of the Nirnaeth, slain by the sons of Bór.");
+p("bor","Bór","easterling","m",930,1020,"Chieftain of the Easterlings","He followed Maedhros and Maglor, and he and his sons kept their oaths against Morgoth's hopes.",{king:1});
+p("borlach","Borlach","easterling","m",810,1090,"Son of Bór","He died faithful in the Nirnaeth.");
+p("borlad","Borlad","easterling","m",930,1090,"Son of Bór","He died faithful in the Nirnaeth.");
+p("borthand","Borthand","easterling","m",1055,1090,"Son of Bór","He died faithful in the Nirnaeth.");
+
+/* ================= NÚMENOR ================= */
+const KX=2420, K2=2580; const R=i=>1450+56*i;
+p("vardamir","Vardamir","numenor","m",KX,R(0),"Second King of Númenor","Called Nólimon for his love of ancient lore. He was 381 when Elros died and passed the sceptre straight to his son, but is counted as having ruled one year.",{king:1,aka:"Vardamir Nólimon",tags:[RB]});
+p("tindomiel","Tindómiel","numenor","f",2560,R(0),"Daughter of Elros","The only daughter of the first King.");
+p("manwendil","Manwendil","numenor","m",2700,R(0),"Son of Elros","Third child of the first King.");
+p("atanalcar","Atanalcar","numenor","m",2840,R(0),"Son of Elros","Youngest child of the first King.");
+p("taramandil","Tar-Amandil","numenor","m",KX,R(1),"Third King of Númenor","Son of Vardamir. He ruled 148 years.",{king:1,tags:[RB]});
+p("vardilme","Vardilmë","numenor","f",2560,R(1),"Daughter of Vardamir","Sister of Tar-Amandil.");
+p("aulendil","Aulendil","numenor","m",2690,R(1),"Son of Vardamir","Third child of Vardamir.");
+p("nolondil","Nolondil","numenor","m",3180,R(1),"Son of Vardamir","Youngest child of Vardamir. His descendants include Hallacar, husband of the first Ruling Queen.");
+p("tarelendil","Tar-Elendil","numenor","m",KX,R(2),"Fourth King of Númenor","Called Parmaitë, Book-handed. In his reign Númenórean ships first returned to Middle-earth. Both later royal lines descend from him.",{king:1,tags:[RB]});
+p("mairen","Mairen","numenor","f",2700,R(2),"Daughter of Tar-Amandil","Sister of Tar-Elendil.");
+p("earendur_p","Eärendur","numenor","m",2880,R(2),"Son of Tar-Amandil","Younger brother of Tar-Elendil.");
+p("caliondo","Caliondo","numenor","m",2880,R(3),"Son of Eärendur","Father of Malantur.");
+p("malantur","Malantur","numenor","m",2880,R(4),"Descendant of Tar-Amandil","A possible heir to Tar-Meneldur had the law of succession not been changed.");
+p("yavien","Yávien","numenor","f",3060,R(2),"Daughter of Nolondil","Granddaughter of Vardamir.");
+p("oromendil","Oromendil","numenor","m",3190,R(2),"Son of Nolondil","Grandson of Vardamir.");
+p("axantur","Axantur","numenor","m",3320,R(2),"Son of Nolondil","Grandfather of Hallatan of Hyarastorni.");
+p("lindisse","Lindissë","numenor","f",3200,R(3),"Daughter of Axantur","Sister of Cemendur.");
+p("ardamir","Ardamir","numenor","m",3320,R(3),"Son of Axantur","Brother of Cemendur.");
+p("cemendur","Cemendur","numenor","m",3440,R(3),"Son of Axantur","Father of Hallatan.");
+p("irilde","Írildë","numenor","f",3380,R(4),"Daughter of Cemendur","Sister of Hallatan.");
+p("hallatan","Hallatan","numenor","m",3500,R(4),"The Sheep-lord of Hyarastorni","A great landholder of the Mittalmar and kinsman of the King. Tar-Aldarion left him as regent when he sailed.");
+p("nessanie","Nessanië","numenor","f",3500,R(5),"Daughter of Hallatan","Sister of Hallacar.");
+p("veantur","Vëantur","numenor","m",2570,R(2),"Captain of the King's Ships","In S.A. 600 his ship Entulessë was the first from Númenor to reach Middle-earth. He taught his grandson Aldarion to love the sea.");
+p("elatan","Elatan","numenor","m",1790,R(3),"Elatan of Andúnië","Husband of Silmariën.");
+p("silmarien","Silmariën","numenor","f",1920,R(3),"Daughter of Tar-Elendil","The eldest child, barred from the sceptre by the law of her time. Her father gave her the Ring of Barahir, and through her the line of Elros survived the Downfall.",{tags:[RB]});
+p("hatholdir","Hatholdir","numenor","m",2045,R(3),"Friend of Tar-Meneldur","A descendant of the House of Hador and father of Orchaldor.");
+p("isilme","Isilmë","numenor","f",2270,R(3),"Daughter of Tar-Elendil","Second child of the fourth King.");
+p("tarmeneldur","Tar-Meneldur","numenor","m",KX,R(3),"Fifth King of Númenor","A stargazer who built a tower on Sorontil. Gil-galad's letter asking for aid moved him to resign the sceptre early to his seafaring son.",{king:1});
+p("almarian","Almarian","numenor","f",2570,R(3),"Queen of Númenor","Daughter of the mariner Vëantur and wife of Tar-Meneldur.");
+p("beregar","Beregar","numenor","m",2700,R(3),"Of the Westlands of Númenor","A descendant of the House of Bëor through Beleth, and father of Erendis.");
+p("valandil_a","Valandil","numenor","m",1855,R(4),"First Lord of Andúnië","Son of Silmariën. His house held the western haven and remained faithful to the Eldar to the end.",{king:1,tags:[RB]});
+p("orchaldor","Orchaldor","numenor","m",2045,R(4),"Husband of Ailinel","Son of Hatholdir.");
+p("ailinel","Ailinel","numenor","f",2165,R(4),"Daughter of Tar-Meneldur","The elder of Tar-Aldarion's two younger sisters.");
+p("almiel","Almiel","numenor","f",2280,R(4),"Daughter of Tar-Meneldur","Younger sister of Tar-Aldarion.");
+p("taraldarion","Tar-Aldarion","numenor","m",KX,R(4),"Sixth King of Númenor","Anardil the Mariner. He founded the Guild of Venturers and the haven of Vinyalondë, and befriended Gil-galad. His voyages cost him his marriage. He changed the law so his daughter could rule.",{king:1});
+p("erendis","Erendis","numenor","f",2580,R(4),"Wife of Tar-Aldarion","She came of shorter-lived kin and could not bear his years at sea. She withdrew to Emerië and raised their daughter to distrust men.");
+p("soronto","Soronto","numenor","m",2105,R(5),"Nephew of Tar-Aldarion","He stood to inherit under the old law and resented the change that made Ancalimë heir.");
+p("tarancalime","Tar-Ancalimë","numenor","f",KX,R(5),"Seventh ruler, first Ruling Queen","Proud and wilful, she reigned 205 years, longer than any ruler after Elros, and let her father's works in Middle-earth lapse.",{king:1});
+p("hallacar","Hallacar","numenor","m",2580,R(5),"Husband of Tar-Ancalimë","Son of Hallatan. He courted her disguised as a shepherd. The marriage was bitter.");
+p("taranarion","Tar-Anárion","numenor","m",KX,R(6),"Eighth King of Númenor","Son of Tar-Ancalimë. His two elder daughters refused the sceptre out of dislike for the old Queen.",{king:1});
+p("tarsurion","Tar-Súrion","numenor","m",KX,R(7),"Ninth King of Númenor","Third child of Tar-Anárion, who came to the throne when his sisters declined it.",{king:1});
+p("tartelperien","Tar-Telperiën","numenor","f",KX,R(8),"Tenth ruler, second Ruling Queen","She would not marry and held the sceptre until her death.",{king:1});
+p("isilmo","Isilmo","numenor","m",K2,R(8),"Son of Tar-Súrion","Brother of the Queen and father of her heir.");
+p("tarminastir","Tar-Minastir","numenor","m",K2,R(9),"Eleventh King of Númenor","He loved the Eldar and envied them. In S.A. 1700 he sent the great fleet that drove Sauron out of Eriador.",{king:1});
+p("ciryatur","Ciryatur","numenor","m",2740,R(9),"Admiral of Númenor","Commander of Tar-Minastir's fleet. He landed forces at Lindon and Lond Daer and routed Sauron at the Gwathló.");
+p("tarciryatan","Tar-Ciryatan","numenor","m",K2,R(10),"Twelfth King, the Shipbuilder","He forced his father to yield the sceptre and began exacting tribute from the Men of Middle-earth.",{king:1});
+p("taratanamir","Tar-Atanamir","numenor","m",K2,R(11),"Thirteenth King, the Great","Also called the Unwilling. He spoke openly against the Ban of the Valar and was the first King to cling to life until he died witless.",{king:1});
+p("tarancalimon","Tar-Ancalimon","numenor","m",K2,R(12),"Fourteenth King of Númenor","In his reign the people divided into the King's Men and the Faithful.",{king:1});
+p("tartelemmaite","Tar-Telemmaitë","numenor","m",K2,R(13),"Fifteenth King, the Silver-handed","Named for his love of silver. He had his servants seek mithril everywhere.",{king:1});
+p("tarvanimelde","Tar-Vanimeldë","numenor","f",K2,R(14),"Sixteenth ruler, third Ruling Queen","She cared for music and dance and left the governing to her husband.",{king:1});
+p("herucalmo","Herucalmo","numenor","m",KX,R(14),"Consort and usurper","Great-grandson of Tar-Atanamir by a younger line. On his wife's death he withheld the sceptre from their son and ruled twenty years as Tar-Anducal.");
+p("taralcarin","Tar-Alcarin","numenor","m",K2,R(15),"Seventeenth King of Númenor","Rightful King from his mother's death, though kept from the throne by his father for twenty years.",{king:1});
+p("tarcalmacil","Tar-Calmacil","numenor","m",K2,R(16),"Eighteenth King of Númenor","A great captain who won wide lands on the coasts of Middle-earth. The King's Men first used his Adûnaic name, Ar-Belzagar.",{king:1});
+p("tarardamin","Tar-Ardamin","numenor","m",K2,R(17),"Nineteenth King of Númenor","Ar-Abattârik in Adûnaic. He is missing from the king-list in The Lord of the Rings, which passes from Calmacil straight to Adûnakhôr.",{king:1});
+p("gimilzagar","Gimilzagar","numenor","m",KX,R(17),"Second son of Tar-Calmacil","Forebear of Inzilbêth on her father's side.");
+p("aradunakhor","Ar-Adûnakhôr","numenor","m",K2,R(18),"Twentieth King of Númenor","The first to take the sceptre under an Adûnaic name, Lord of the West, a title of Manwë. He forbade the Elven-tongues in his hearing.",{king:1});
+p("arzimrathon","Ar-Zimrathôn","numenor","m",K2,R(19),"Twenty-first King of Númenor","Son of Ar-Adûnakhôr.",{king:1});
+p("arsakalthor","Ar-Sakalthôr","numenor","m",K2,R(20),"Twenty-second King of Númenor","Son of Ar-Zimrathôn.",{king:1});
+p("argimilzor","Ar-Gimilzôr","numenor","m",K2,R(21),"Twenty-third King of Númenor","The bitterest enemy of the Faithful. He banned the Elven-tongues outright, forbade the Eldar to land, and let the White Tree go untended.",{king:1});
+p("inzilbeth","Inzilbêth","numenor","f",KX,R(21),"Queen of Númenor","Niece of the Lord of Andúnië and secretly one of the Faithful. She taught her elder son to love the old ways.");
+p("lindorie","Lindórië","numenor","f",2270,R(20),"Lady of the House of Andúnië","Sister of Eärendur, fifteenth Lord of Andúnië, and mother of Inzilbêth.");
+p("tarpalantir","Tar-Palantir","numenor","m",K2,R(22),"Twenty-fourth King, the Far-sighted","Ar-Inziladûn. He repented of his fathers' ways, took an Elvish name again and tended the White Tree, foretelling that the line of Kings would end with it. He came too late.",{king:1,aka:"Ar-Inziladûn"});
+p("gimilkhad","Gimilkhâd","numenor","m",KX,R(22),"Leader of the King's Men","Younger son of Ar-Gimilzôr. He opposed his brother openly and in secret.");
+p("tarmiriel","Tar-Míriel","numenor","f",K2,R(23),"Rightful Queen of Númenor","Daughter of Tar-Palantir. Her cousin forced her to marry him and took the sceptre, renaming her Ar-Zimraphel. The wave took her as she climbed the Meneltarma.",{aka:"Ar-Zimraphel"});
+p("arpharazon","Ar-Pharazôn","numenor","m",KX,R(23),"Last King of Númenor","The Golden, mightiest of the Kings. He humbled Sauron and brought him home as a hostage, was corrupted by him, and sailed against Valinor to seize immortality. Númenor was drowned in S.A. 3319.",{king:1});
+p("herumor","Herumor","numenor","m",2760,R(23),"Black Númenórean","A renegade lord who rose to power among the Haradrim in the service of Sauron.");
+p("fuinur","Fuinur","numenor","m",2880,R(23),"Black Númenórean","With Herumor, a King's Man who ruled among the Haradrim before the Last Alliance.");
+p("earendur_l","Eärendur","numenor","m",1855,R(20),"Fifteenth Lord of Andúnië","Brother of Lindórië. Thirteen lords between Valandil and him are unnamed.",{tags:[RB]});
+p("numendil","Númendil","numenor","m",1855,R(22),"Seventeenth Lord of Andúnië","Father of Amandil.",{tags:[RB]});
+p("amandil","Amandil","numenor","m",1855,R(23),"Last Lord of Andúnië","Leader of the Faithful and once a friend of Pharazôn. He sailed West to beg mercy of the Valar as Eärendil had, and was never heard of again.",{king:1,tags:[RB]});
+p("elendil","Elendil","numenor","m",1855,R(24),"High King of Arnor and Gondor","The Tall. He escaped the Downfall with nine ships, founded the Realms in Exile, and fell with Gil-galad overthrowing Sauron. His sword Narsil broke beneath him.",{king:1,tags:[RB]});
+p("isildur","Isildur","numenor","m",1760,R(25),"High King of Arnor and Gondor","He saved a fruit of the White Tree, cut the One Ring from Sauron's hand and would not destroy it. Orcs killed him at the Gladden Fields in T.A. 2.",{king:1,tags:[RB,"Bearer of the One Ring"]});
+p("anarion","Anárion","numenor","m",2230,R(25),"King of Gondor","He held Osgiliath and the Anduin against Sauron. Killed by a stone cast from Barad-dûr in S.A. 3440, a year before the siege ended.",{king:1});
+
+/* ================= RELATIONSHIPS ================= */
+const M=[["tata","tatie"],["imin","iminye"],["enel","enelye"],["miriel","finwe"],["finwe","indis"],["nerdanel","feanor"],["fingolfin","anaire"],
+ ["finarfin","earwen"],["eol","aredhel"],["turgon","elenwe"],["amarie","finrod","bet"],["galadriel","celeborn"],["elwe","melian"],["luthien","beren"],
+ ["idril","tuor"],["nimloth","dior"],["earendil","elwing"],["elrond","celebrian"],["gwindor","finduilas","bet"],["amroth","nimrodel","bet"],
+ ["belemir","adanel"],["emeldir","barahir"],["zimrahin","malach"],["gildis","hador"],["galdor","hareth"],["gloredhel","haldir"],["rian","huor"],["hurin","morwen"],
+ ["handir","beldis"],["turin","nienor","under"],["aerin","brodda"],
+ ["elatan","silmarien"],["tarmeneldur","almarian"],["orchaldor","ailinel"],["taraldarion","erendis"],["tarancalime","hallacar"],["herucalmo","tarvanimelde"],
+ ["inzilbeth","argimilzor"],["arpharazon","tarmiriel"]];
+const F=[
+ {p:["finwe","miriel"],c:["feanor"]},
+ {p:["finwe","indis"],c:["fingolfin","findis","irime","finarfin"],bus:360},
+ {p:["mahtan"],c:["nerdanel"]},
+ {p:["feanor","nerdanel"],c:["amras","amrod","curufin","caranthir","celegorm","maglor","maedhros"],bus:480},
+ {p:["curufin"],c:["celebrimbor"]},
+ {p:["fingolfin","anaire"],c:["aredhel","argon","fingon","turgon"],bus:590},
+ {p:["eol","aredhel"],c:["maeglin"]},
+ {p:["turgon","elenwe"],c:["idril"]},
+ {p:["finarfin","earwen"],c:["finrod","angrod","aegnor","galadriel"],bus:590},
+ {p:["angrod"],c:["orodreth"]},
+ {p:["orodreth"],c:["finduilas","gilgalad"],bus:820},
+ {p:["guilin"],c:["gelmir","gwindor"],bus:820},
+ {p:["aranwe"],c:["voronwe"]},
+ {p:["ingwe"],c:["ingwion"]},
+ {p:["olwe"],c:["earwen"]},
+ {p:[],c:["olwe","elmo","elwe"],bus:255},
+ {p:["elmo"],c:["galadhon"]},
+ {p:["galadhon"],c:["celeborn","galathil"],bus:590},
+ {p:["galathil"],c:["nimloth"]},
+ {p:["elwe","melian"],c:["luthien"]},
+ {p:["luthien","beren"],c:["dior"],bus:820},
+ {p:["dior","nimloth"],c:["elurin","elured","elwing"],bus:940},
+ {p:["earendil","elwing"],c:["elrond","elros"],bus:1060},
+ {p:["galadriel","celeborn"],c:["celebrian"],bus:1085},
+ {p:["elrond","celebrian"],c:["elladan","elrohir","arwen"],via:[1300,1200],bus:4770},
+ {p:["oropher"],c:["thranduil"]},{p:["thranduil"],c:["legolas"]},
+ {p:["amdir"],c:["amroth"]},{p:["lenwe"],c:["denethor"]},{p:["ithilbor"],c:["saeros"]},
+ /* Bëor */
+ {p:["beor"],c:["belen","baran"],bus:881},{p:["baran"],c:["boron","baranor"],bus:943},{p:["belen"],c:["beldir"]},{p:["beldir"],c:["belemir"]},
+ {p:["boron"],c:["boromir_b","belegor"],bus:1005},{p:["baranor"],c:["bereg"]},{p:["belemir","adanel"],c:["beren1"]},
+ {p:["boromir_b"],c:["bregor","andreth","beril"],bus:1067},{p:["beren1"],c:["emeldir"]},
+ {p:["bregor"],c:["barahir","bregolas","hirwen","gilwen","bregil"],bus:1129},
+ {p:["bregolas"],c:["baragund","belegund","beleth"],bus:1191},
+ /* Hador */
+ {p:["marach"],c:["malach","imlach"],bus:881},{p:["malach","zimrahin"],c:["magor"],bus:943},{p:["imlach"],c:["amlach"]},
+ {p:["magor"],c:["hathol"]},{p:["hathol"],c:["hador"]},{p:["hador","gildis"],c:["galdor","gloredhel"],bus:1118},
+ {p:["galdor","hareth"],c:["huor","hurin"],bus:1191},{p:["hurin","morwen"],c:["turin","lalaith","nienor"],bus:1253},{p:["indor"],c:["aerin"]},
+ /* Haladin */
+ {p:["haldad"],c:["haldar","haleth"],bus:943},{p:["haldar"],c:["haldan"]},{p:["haldan"],c:["halmir"]},
+ {p:["halmir"],c:["hareth","haldir","hiril","hundar"],bus:1134},{p:["haldir","gloredhel"],c:["handir"],bus:1191},{p:["handir","beldis"],c:["brandir"]},
+ {p:["hiril"],c:["meleth"]},{p:["meleth"],c:["hunthor","manthor"],bus:1253},{p:["hundar"],c:["hundad"]},{p:["hundad"],c:["hardang"]},{p:["dorlas"],c:["avranc"]},
+ /* Easterlings */
+ {p:["ulfang"],c:["uldor","ulfast","ulwarth"],bus:1055},{p:["bor"],c:["borlach","borlad","borthand"],bus:1055},
+ /* Númenor */
+ {p:["elros"],c:["vardamir","tindomiel","manwendil","atanalcar"],bus:1410},
+ {p:["vardamir"],c:["taramandil","vardilme","aulendil","nolondil"],bus:1478},
+ {p:["taramandil"],c:["tarelendil","mairen","earendur_p"],bus:1534},{p:["earendur_p"],c:["caliondo"]},{p:["caliondo"],c:["malantur"]},
+ {p:["nolondil"],c:["yavien","oromendil","axantur"],bus:1534},{p:["axantur"],c:["lindisse","ardamir","cemendur"],bus:1590},
+ {p:["cemendur"],c:["irilde","hallatan"],bus:1646},{p:["hallatan"],c:["hallacar","nessanie"],bus:1702},
+ {p:["tarelendil"],c:["silmarien","isilme","tarmeneldur"],bus:1590},{p:["elatan","silmarien"],c:["valandil_a"]},{p:["veantur"],c:["almarian"]},
+ {p:["hatholdir"],c:["orchaldor"]},{p:["tarmeneldur","almarian"],c:["ailinel","almiel","taraldarion"],bus:1646},{p:["orchaldor","ailinel"],c:["soronto"]},
+ {p:["beregar"],c:["erendis"],bus:1646},{p:["taraldarion","erendis"],c:["tarancalime"],bus:1702},{p:["tarancalime","hallacar"],c:["taranarion"],bus:1758},
+ {p:["taranarion"],c:["tarsurion"]},{p:["tarsurion"],c:["tartelperien","isilmo"],bus:1870},{p:["isilmo"],c:["tarminastir"]},
+ {p:["tarminastir"],c:["tarciryatan"]},{p:["tarciryatan"],c:["taratanamir"]},{p:["taratanamir"],c:["tarancalimon"]},{p:["tarancalimon"],c:["tartelemmaite"]},
+ {p:["tartelemmaite"],c:["tarvanimelde"]},{p:["herucalmo","tarvanimelde"],c:["taralcarin"],bus:2262},{p:["taralcarin"],c:["tarcalmacil"]},
+ {p:["tarcalmacil"],c:["tarardamin","gimilzagar"],bus:2374},{p:["tarardamin"],c:["aradunakhor"]},{p:["aradunakhor"],c:["arzimrathon"]},
+ {p:["arzimrathon"],c:["arsakalthor"]},{p:["arsakalthor"],c:["argimilzor"]},{p:["lindorie"],c:["inzilbeth"],bus:2598},
+ {p:["inzilbeth","argimilzor"],c:["gimilkhad","tarpalantir"],bus:2654},{p:["tarpalantir"],c:["tarmiriel"]},{p:["gimilkhad"],c:["arpharazon"]},
+ {p:[],c:["earendur_l","lindorie"],bus:2535},{p:["numendil"],c:["amandil"]},{p:["amandil"],c:["elendil"]},{p:["elendil"],c:["isildur","anarion"],bus:2822}
+];
+/* Parentage that is real but drawn as a "from / to" pointer because the two families sit far apart */
+const HID=[{p:["huor","rian"],c:["tuor"]},{p:["tuor","idril"],c:["earendil"]},{p:["barahir","emeldir"],c:["beren"]},{p:["baragund"],c:["morwen"]},
+ {p:["belegund"],c:["rian"]},{p:["malach","zimrahin"],c:["adanel"]},{p:["bregil"],c:["beldis"]}];
+const K=[["tata+tatie","c_noldor","origin"],["imin+iminye","c_vanyar","origin"],["enel+enelye","c_teleri","origin"],
+ ["c_noldor","finwe","origin"],["c_vanyar","ingwe","origin"],["c_teleri","c_falmari","origin"],["c_teleri","c_sindar","origin"],["c_teleri","c_nandor","origin"],
+ ["c_falmari","olwe","origin"],["c_sindar","elwe","origin"],["c_sindar","c_falathrim","origin"],["c_falathrim","cirdan","origin"],
+ ["c_nandor","c_laiquendi","origin"],["c_nandor","c_silvan","origin"],["c_laiquendi","lenwe","origin"],
+ ["c_avari","nurwe","origin"],["c_avari","morwe","origin"],["indis","ingwe","kin"],["mahtan","feanor","tutor"],
+ ["c_edain","beor","origin"],["c_edain","marach","origin"],["c_edain","haldad","origin"],["c_east","ulfang","origin"],["c_east","bor","origin"],
+ ["valandil_a","earendur_l","origin"],["earendur_l","numendil","origin"],["gimilzagar","inzilbeth","origin"],["taratanamir","herucalmo","desc"]];
+const FAR=[["beleth","beregar"],["valandil_a","lindorie"]];
+const J=[["tuor","up","huor","from Huor & Rían"],["huor+rian","down","tuor","to Tuor"],
+ ["idril+tuor","down","earendil","to Eärendil"],["earendil","up","tuor","from Tuor & Idril"],
+ ["emeldir+barahir","down","beren","to Beren"],["beren","up","barahir","from Barahir & Emeldir"],
+ ["baragund","down","morwen","to Morwen"],["morwen","up","baragund","from Baragund"],
+ ["belegund","down","rian","to Rían"],["rian","up","belegund","from Belegund"],
+ ["zimrahin","down","adanel","to Adanel"],["adanel","up","malach","from Malach & Zimrahin"],
+ ["bregil","down","beldis","to Beldis"],["beldis","up","bregil","from Bregil"],
+ ["beleth","down","beregar","to Beregar"],["beregar","right","beleth","from Beleth"]];
+const NOTES=[[965,833,"Lords of Gondolin",""],[2800,2150,"Kings and Queens of Númenor",""],[2820,2700,"Black Númenóreans",""],[2080,2060,"Lords of Andúnië",""],
+ [1868,2120,"thirteen lords unnamed","small"],[1868,2628,"one lord unnamed","small"],[2433,2150,"two generations between","small s"]];
+
+/* ================= AINUR ================= */
+const VY=-560, MY=-440, T=i=>2906+50*i;
+p("eru","Eru Ilúvatar","valar","",2500,-720,"The One","The creator, who made the Ainur from his thought and gave being to their Music as the World. Elves and Men are his Children alone.");
+p("vaire","Vairë","valar","f",520,VY,"The Weaver","She weaves all that has ever been into the tapestries that clothe the Halls of Mandos.");
+p("mandos","Mandos","valar","m",660,VY,"Doomsman of the Valar","Námo, keeper of the Houses of the Dead, who forgets nothing and pronounces judgement only at Manwë's bidding. He spoke the Doom of the Noldor.",{aka:"Námo"});
+p("nienna","Nienna","valar","f",820,VY,"Lady of Mourning","Sister of Mandos and Irmo. She grieves for every hurt of the world, and from her Gandalf learned pity and patience.");
+p("irmo","Irmo","valar","m",960,VY,"Master of Visions and Dreams","Usually called Lórien after his gardens in Valinor, the fairest place in the world.",{aka:"Lórien"});
+p("este","Estë","valar","f",1090,VY,"The Healer of Hurts","She sleeps by day on an island in the lake of Lórellin, and her gift is rest.");
+p("vana","Vána","valar","f",1260,VY,"The Ever-young","Younger sister of Yavanna. Flowers open where she walks and birds sing at her coming.");
+p("orome","Oromë","valar","m",1400,VY,"Lord of Forests, the Huntsman","He rode Middle-earth hunting Morgoth's monsters, found the Elves at Cuiviénen, and led them on the Great Journey.",{aka:"Araw"});
+p("nessa","Nessa","valar","f",1540,VY,"The Dancer","Sister of Oromë, swift as the deer that follow her.");
+p("tulkas","Tulkas","valar","m",1670,VY,"The Warrior","Called Astaldo, the Valiant. He came last into Arda to wrestle Melkor, and laughs in battle.");
+p("yavanna","Yavanna","valar","f",1840,VY,"Giver of Fruits","Kementári, Queen of the Earth. She sang the Two Trees into being and asked for the Ents to guard her forests.",{aka:"Kementári"});
+p("aule","Aulë","valar","m",1980,VY,"The Smith","Maker of the substance of the earth and, in his impatience, of the Dwarves. Both Sauron and Saruman were once of his people.",{aka:"Mahal"});
+p("melkor","Melkor","valar","m",2300,VY,"The first Dark Lord","Mightiest of the Ainur, who turned to marring what he could not make. Named Morgoth by Fëanor. He was cast through the Door of Night at the end of the First Age.",{aka:"Morgoth Bauglir",sil:[[0,2],[1,2],[2,2]]});
+p("manwe","Manwë","valar","m",2900,VY,"High King of Arda","Brother of Melkor in the thought of Ilúvatar, lord of airs and winds. He rules from Taniquetil.",{king:1,aka:"Manwë Súlimo"});
+p("varda","Varda","valar","f",3090,VY,"Queen of the Valar","Elbereth, Kindler of the Stars, whom the Elves love most and Melkor feared most.",{aka:"Elbereth Gilthoniel"});
+p("ulmo","Ulmo","valar","m",3400,VY,"Lord of Waters","He dwells alone in the Outer Ocean and never abandoned the Elves and Men of Middle-earth. He sent Tuor to Gondolin.");
+
+p("gandalf","Gandalf","maia","m",820,MY,"The Grey Pilgrim","Olórin, wisest of the Maiar. Sent as one of the five Wizards, he alone stayed true to the errand. He fell slaying the Balrog of Moria, was sent back as the White, and sailed West bearing Narya.",{aka:"Olórin, Mithrandir",tags:["Bearer of Narya","Returned from death"]});
+p("arien","Arien","maia","f",1200,MY,"Guide of the Sun","A spirit of fire whom Melkor could not corrupt. She steers the vessel that carries the last fruit of Laurelin.");
+p("nahar","Nahar","wild","m",1310,MY,"Steed of Oromë","The great white horse whose hooves struck sparks in the dark of Middle-earth. The Mearas of Rohan were said to descend from him.");
+p("alatar","Alatar","maia","m",1420,MY,"A Blue Wizard","One of the two Ithryn Luin, chosen by Oromë and sent into the far East. His fate is unknown.");
+p("pallando","Pallando","maia","m",1540,MY,"A Blue Wizard","Companion of Alatar on the journey into the East, from which neither returned.");
+p("tilion","Tilion","maia","m",1660,MY,"Guide of the Moon","A hunter of Oromë who loved silver. He steers the last flower of Telperion on an unsteady course, drawn towards Arien.");
+p("radagast","Radagast","maia","m",1780,MY,"The Brown","Aiwendil, friend of birds and beasts, sent at Yavanna's wish. He settled at Rhosgobel and grew forgetful of his mission.",{aka:"Aiwendil"});
+p("saruman","Saruman","maia","m",1930,MY,"The White","Curumo, chief of the Wizards and head of the White Council. He studied the Enemy's arts too long, bred an army at Isengard, and was killed at the door of Bag End.",{aka:"Curumo, Curunír"});
+p("sauron","Sauron","evil","m",2090,MY,"The Lord of the Rings","Mairon, once a Maia of Aulë, then Morgoth's lieutenant, then the second Dark Lord. He forged the One Ring and was unmade when it was destroyed.",{aka:"Mairon, Gorthaur",tags:["Bearer of the One Ring"]});
+p("gothmog","Gothmog","evil","m",2480,MY,"Lord of Balrogs","High-captain of Angband, slayer of Fëanor and Fingon. He and Ecthelion killed each other in Gondolin.");
+p("thuringwethil","Thuringwethil","evil","f",2650,MY,"Woman of Secret Shadow","Sauron's messenger in the shape of a great bat. Lúthien wore her skin to enter Angband.");
+p("eonwe","Eönwë","maia","m",2800,MY,"Herald of Manwë","Chief of the Maiar and greatest in arms. He led the Host of the West in the War of Wrath and took the two remaining Silmarils into his keeping until Maedhros and Maglor stole them.",{sil:[[0,3],[2,3]]});
+p("ilmare","Ilmarë","maia","f",3090,MY,"Handmaid of Varda","Named beside Eönwë as chief among the Maiar.");
+p("salmar","Salmar","maia","m",3280,MY,"Maia of Ulmo","Maker of the Ulumúri, the great horns of Ulmo that none forget once heard.");
+p("osse","Ossë","maia","m",3400,MY,"Lord of the coastal seas","A vassal of Ulmo who delights in storms. He taught the Teleri shipbuilding and raised the isle of Númenor from the deep.");
+p("uinen","Uinen","maia","f",3520,MY,"Lady of the Seas","Spouse of Ossë, whose hair lies through all waters. Mariners call on her to calm him.");
+p("tom","Tom Bombadil","wild","m",3800,MY,"Master of wood, water and hill","Eldest and fatherless, by his own account. The Ring has no power over him. What he is, nobody says, and the chart marks him with a question.",{aka:"Iarwain Ben-adar"});
+p("goldberry","Goldberry","wild","f",3960,MY,"The River-daughter","Tom Bombadil's wife, found by him in the Withywindle.");
+p("balrogs","Balrogs","evil","",2220,-370,"Valaraukar, demons of might","Maiar of fire who joined Melkor in the beginning. Most were destroyed in the War of Wrath.");
+p("durinsbane","Durin's Bane","evil","",2360,-370,"The Balrog of Moria","It fled the War of Wrath and slept under Caradhras until the Dwarves woke it in T.A. 1980. Gandalf threw it down from Zirakzigil.");
+p("ungoliant","Ungoliant","evil","f",2650,-370,"The Gloomweaver","A spirit of darkness in spider form. She drained the Two Trees for Melkor, then nearly devoured him. Her brood infested Nan Dungortheb.");
+p("shelob","Shelob","evil","f",2650,-300,"Last child of Ungoliant","She laired in Cirith Ungol before Sauron came to Mordor, and her lesser offspring spread to Mirkwood. Samwise wounded her; her end is not recorded.");
+p("orcs","Orcs","evil","",2060,-300,"Bred in mockery of the Children","Tolkien never settled their origin: Elves taken and corrupted, Men, or both. The chart marks the question.");
+p("urukhai","Uruk-hai","evil","",2060,-230,"Great soldier-orcs","First seen out of Mordor in T.A. 2475, and later bred by Saruman to endure the sun.");
+p("fellbeasts","Fell Beasts","evil","",2190,-300,"Winged steeds of the Nazgûl","Creatures of an older world, nursed by Sauron on fell meats. Éowyn beheaded the Witch-king's mount.");
+p("draugluin","Draugluin","evil","m",2340,-300,"Sire of werewolves","First of the werewolves of Angband, bred by Morgoth. Huan killed him at Tol-in-Gaurhoth.");
+p("carcharoth","Carcharoth","evil","m",2340,-230,"The Red Maw","Greatest wolf that ever lived, raised by Morgoth's own hand. He bit off Beren's hand with the Silmaril in it and was killed in the Hunting of the Wolf.",{sil:[[1,4]]});
+p("glaurung","Glaurung","evil","m",2480,-300,"Father of Dragons","The first of the fire-drakes, wingless. He sacked Nargothrond and bewitched the children of Húrin. Túrin killed him at Cabed-en-Aras.");
+p("ancalagon","Ancalagon","evil","m",2460,-230,"The Black","Greatest of the winged dragons. Eärendil cast him down upon Thangorodrim.");
+p("scatha","Scatha","evil","m",2570,-230,"The Worm","A long-worm of the Grey Mountains, slain by Fram of the Éothéod.");
+p("smaug","Smaug","evil","m",2670,-230,"The Golden","Last of the great fire-drakes. He took Erebor in T.A. 2770 and was shot by Bard in 2941.");
+p("thorondor","Thorondor","wild","m",2980,-340,"King of Eagles","Mightiest of all birds. He scarred Morgoth's face, bore Fingolfin's body away, and kept watch over Gondolin.");
+p("greateagle","Lord of the Eagles","wild","m",2800,-250,"The Great Eagle of the Misty Mountains","The unnamed chief who rescued Thorin's company from the burning pines and came to the Battle of Five Armies.");
+p("gwaihir","Gwaihir","wild","m",2970,-250,"The Windlord","He bore Gandalf from Orthanc and from Zirakzigil, and lifted Frodo and Sam from the slopes of Mount Doom.");
+p("landroval","Landroval","wild","m",3080,-250,"Brother of Gwaihir","He flew with Gwaihir to the Black Gate and to Mount Doom.");
+p("meneldor","Meneldor","wild","m",3200,-250,"The Swift","The young eagle who flew with Gwaihir and Landroval to Mount Doom.");
+p("beechbone","Beechbone","wild","m",1220,-320,"Ent of Fangorn","Burned by Saruman's fires in the assault on Isengard, which drove the Ents to fury.");
+p("quickbeam","Quickbeam","wild","m",1350,-320,"A hasty Ent","Bregalad, one of Skinbark's people. He made up his mind for war before the Entmoot ended and kept Merry and Pippin company meanwhile.",{aka:"Bregalad"});
+p("skinbark","Skinbark","wild","m",1470,-320,"One of the three eldest Ents","Fladrif. Wounded by Orcs who ravaged his birch-woods, he withdrew to the high slopes.",{aka:"Fladrif"});
+p("leaflock","Leaflock","wild","m",1590,-320,"One of the three eldest Ents","Finglas. He has grown sleepy and tree-ish, standing through the summers in his own meadow.",{aka:"Finglas"});
+p("fimbrethil","Fimbrethil","wild","f",1720,-320,"Entwife","Wandlimb the lightfooted, beloved of Treebeard. Lost with the other Entwives when Sauron burned their gardens.",{aka:"Wandlimb"});
+p("treebeard","Treebeard","wild","m",1860,-320,"Eldest of the Ents","Fangorn, guardian of the forest that bears his name. He led the Ents against Isengard.",{aka:"Fangorn"});
+p("telperion","Telperion","wild","",140,MY,"The Silver Tree of Valinor","Elder of the Two Trees. Its last flower became the Moon.");
+p("laurelin","Laurelin","wild","f",270,MY,"The Golden Tree of Valinor","Younger of the Two Trees. Its last fruit became the Sun.");
+p("galathilion","Galathilion","wild","",200,0,"White Tree of Tirion","Made by Yavanna for the Elves in the image of Telperion, though it gave no light of its own.");
+p("celeborn_t","Celeborn","wild","",200,420,"White Tree of Tol Eressëa","A seedling of Galathilion planted on the Lonely Isle.");
+p("nimloth_t","Nimloth","wild","",200,1730,"White Tree of Númenor","A gift of the Eldar that grew in the King's Court. Ar-Pharazôn burned it on Sauron's altar, but Isildur had already stolen a fruit.");
+p("wt1","First White Tree","wild","",200,T(0),"In Minas Ithil","Grown from the fruit Isildur saved. Sauron burned it when he took the city in S.A. 3429.");
+p("wt2","Second White Tree","wild","",200,T(5),"In Minas Anor","Planted by Isildur in memory of Anárion. It died in the Great Plague of T.A. 1636.");
+p("wt3","Third White Tree","wild","",200,T(16),"In Minas Anor","Planted by King Tarondor in 1640. It died with Steward Belecthor II in 2872 and was left standing in the court.");
+p("wt4","Fourth White Tree","wild","",200,T(38),"In Minas Tirith","A sapling Aragorn found on the slopes of Mindolluin in 3019.");
+
+/* ================= MEN: PEOPLES ================= */
+c("c_men","Men","The Secondborn · Atani","hador",3900,560,"The younger Children of Ilúvatar, who awoke in Hildórien at the first rising of the Sun. The chart divides them into Easterlings, Haradrim, the Middle Peoples (from whom the Northmen come), the Edain, Lossoth, Drúedain, Hobbits, Dunlendings and Men of Bree.");
+c("c_middle","Middle Peoples","Men of Twilight","rohan",3740,660,"Men akin to the Edain who never crossed into Beleriand. From them came the Northmen of Rhovanion, the Éothéod, the Rohirrim, the Men of Dale and the Beornings.");
+c("c_harad","Haradrim","Southrons","easterling",3930,660,"The peoples of the hot lands south of Gondor, long under the sway of Black Númenóreans and of Sauron.");
+c("c_lossoth","Lossoth","Snowmen of Forochel","easterling",4080,660,"Descendants of the Forodwaith on the icy northern cape. They sheltered Arvedui and received the Ring of Barahir from him.");
+c("c_dunland","Dunlendings","Men of Dunland","easterling",4250,660,"Remnant of the people who once held the White Mountain vales, dispossessed by Gondor and Rohan and their enemies ever after. The chart derives them from the same stock as the Haladin.");
+c("c_bree","Men of Bree","Bree-landers","easterling",4410,660,"Kin of the Dunlendings, and so distantly of the Haladin, who settled around Bree-hill and lived at peace beside Hobbits.");
+c("c_drue","Drúedain","Woses · Wild Men","easterling",4580,660,"A short, broad, ancient people. Some lived with the Haladin in Brethil; in the Third Age a remnant survived in Drúadan Forest.");
+p("ghan","Ghân","easterling","m",4580,750,"Father of Ghân-buri-Ghân","Known only from his son's name.");
+p("ghanburi","Ghân-buri-Ghân","easterling","m",4580,810,"Chieftain of the Drúedain","He led the Rohirrim by a forgotten road through Drúadan Forest to the Pelennor. King Elessar gave the forest to his people for ever.");
+p("haldir_l","Haldir","nandor","m",3060,560,"Marchwarden of Lórien","He met the Fellowship on the borders of the Golden Wood and guided them to Caras Galadhon.");
+p("rumil_l","Rúmil","nandor","m",3170,560,"Elf of Lórien","Brother of Haldir, a guard on the northern border.");
+p("orophin","Orophin","nandor","m",3290,560,"Elf of Lórien","Brother of Haldir, who went ahead to warn of the Orcs following the Fellowship.");
+p("witchking","Witch-king","evil","m",1560,1380,"Lord of the Nazgûl","Once a great king of Men. He founded Angmar and destroyed the North-kingdom, took Minas Ithil, and was killed by Éowyn and Merry on the Pelennor.",{king:1,aka:"The Witch-king of Angmar",tags:["One of the Nine"]});
+p("khamul","Khamûl","evil","m",1560,1440,"The Shadow of the East","Second of the Nine and the only one named, Sauron's lieutenant at Dol Guldur. He nearly caught Frodo at Bucklebury Ferry.",{tags:["One of the Nine"]});
+p("nazgul7","Seven others","evil","",1560,1500,"The remaining Ringwraiths","Kings, sorcerers and warriors of old, three of them said to be Númenórean lords. None is named.",{tags:["One of the Nine"]});
+
+/* ================= DWARVES ================= */
+c("c_dwarves","Dwarves","Khazâd · the Naugrim","dwarf",620,1210,"Made by Aulë before the Elves awoke and laid to sleep until their time. Seven Fathers founded seven houses.");
+c("c_fathers","Six other houses","Firebeards · Broadbeams · Ironfists · Stiffbeards · Blacklocks · Stonefoots","dwarf",1010,1300,"The Fathers of the Firebeards and Broadbeams awoke in the Blue Mountains and built Nogrod and Belegost. The other four houses dwelt far in the East.");
+const DX0=620;
+p("durin1","Durin the Deathless","dwarf","m",DX0,1300,"Father of the Longbeards","Eldest of the Seven Fathers. He awoke alone at Mount Gundabad, looked into the Mirrormere, and founded Khazad-dûm. Six later kings so resembled him that they were held to be Durin returned.",{king:1});
+p("durin2","Durin II","dwarf","m",DX0,1390,"King of Khazad-dûm","The second king to bear the name.",{king:1});
+p("durin3","Durin III","dwarf","m",DX0,1480,"King of Khazad-dûm","King when the West-gate was made. He received the chief of the Seven Rings, from Celebrimbor and not from Sauron, the Dwarves say.",{king:1,tags:["Ring of Thrór"]});
+p("durin4","Durin IV","dwarf","m",DX0,1570,"King of Khazad-dûm","The fourth king to bear the name.",{king:1,tags:["Ring of Thrór"]});
+p("durin5","Durin V","dwarf","m",DX0,1660,"King of Khazad-dûm","The fifth king to bear the name.",{king:1,tags:["Ring of Thrór"]});
+p("durin6","Durin VI","dwarf","m",DX0,1750,"King of Khazad-dûm","Killed by the Balrog his miners had roused, T.A. 1980.",{king:1,tags:["Ring of Thrór"]});
+p("nain1","Náin I","dwarf","m",DX0,1806,"Last King of Khazad-dûm","Killed by the Balrog a year after his father. His people fled Moria.",{king:1,tags:["Ring of Thrór"]});
+p("thrain1","Thráin I","dwarf","m",DX0,1862,"First King under the Mountain","He founded Erebor in 1999 and there discovered the Arkenstone.",{king:1,tags:["Ring of Thrór"]});
+p("thorin1","Thorin I","dwarf","m",DX0,1918,"King of Durin's Folk","He left Erebor for the richer Grey Mountains.",{king:1,tags:["Ring of Thrór"]});
+p("gloin_k","Glóin","dwarf","m",DX0,1974,"King of Durin's Folk","Son of Thorin I, ruling in the Grey Mountains.",{king:1,tags:["Ring of Thrór"]});
+p("oin_k","Óin","dwarf","m",DX0,2030,"King of Durin's Folk","Son of Glóin, ruling in the Grey Mountains.",{king:1,tags:["Ring of Thrór"]});
+p("nain2","Náin II","dwarf","m",DX0,2086,"King of Durin's Folk","In his time dragons began to trouble the Grey Mountains.",{king:1,tags:["Ring of Thrór"]});
+p("dain1","Dáin I","dwarf","m",DX0,2160,"King of Durin's Folk","Killed at his own gate by a cold-drake in 2589.",{king:1,tags:["Ring of Thrór"]});
+p("borin","Borin","dwarf","m",380,2160,"Younger son of Náin II","Ancestor of Balin, Dwalin, Óin, Glóin and Gimli.");
+p("thror","Thrór","dwarf","m",DX0,2230,"King under the Mountain","He brought the Arkenstone back to Erebor and reigned in wealth until Smaug came. Wandering in old age, he entered Moria alone and was beheaded by Azog.",{king:1,tags:["Ring of Thrór"]});
+p("fror","Frór","dwarf","m",800,2230,"Son of Dáin I","Killed with his father by the cold-drake.");
+p("gror","Grór","dwarf","m",980,2230,"Lord of the Iron Hills","Youngest son of Dáin I, who led part of the people east to the Iron Hills.");
+p("thrain2","Thráin II","dwarf","m",DX0,2290,"King in exile","He avenged his father in the war that ended at Azanulbizar. Captured near Mirkwood, he died in Dol Guldur after Sauron took the last of the Seven.",{king:1,tags:["Ring of Thrór"]});
+p("thorin2","Thorin II","dwarf","m",DX0,2360,"Oakenshield, King under the Mountain","He won his name at Azanulbizar fighting with an oak-branch for a shield. He led the quest that reclaimed Erebor and died of his wounds after the Battle of Five Armies.",{king:1,aka:"Thorin Oakenshield"});
+p("dis","Dís","dwarf","f",740,2360,"Daughter of Thráin II","The only Dwarf-woman named in the histories, mother of Fíli and Kíli.");
+p("frerin","Frerin","dwarf","m",840,2360,"Son of Thráin II","Killed young at the Battle of Azanulbizar.");
+p("fili","Fíli","dwarf","m",700,2420,"Nephew of Thorin","He fell defending Thorin with shield and body at the Battle of Five Armies.");
+p("kili","Kíli","dwarf","m",780,2420,"Nephew of Thorin","Youngest of the company. He fell beside his brother.");
+p("nain_g","Náin","dwarf","m",980,2290,"Son of Grór","Azog broke his neck before the East-gate of Moria at Azanulbizar.");
+p("dain2","Dáin II","dwarf","m",980,2360,"Ironfoot, King under the Mountain","As a stripling he killed Azog. He succeeded Thorin and fell in old age over King Brand's body at the Battle of Dale.",{king:1,aka:"Dáin Ironfoot"});
+p("thorin3","Thorin III","dwarf","m",980,2420,"Stonehelm, King under the Mountain","He broke the siege of Erebor after Sauron's fall.",{king:1,aka:"Thorin Stonehelm"});
+p("durin7","Durin VII","dwarf","m",980,2510,"The Last","A descendant of Thorin III, foretold to lead Durin's Folk back to Khazad-dûm.",{king:1});
+p("farin","Farin","dwarf","m",380,2230,"Son of Borin","Father of Fundin and Gróin.");
+p("groin","Gróin","dwarf","m",310,2290,"Son of Farin","Father of Óin and Glóin.");
+p("fundin","Fundin","dwarf","m",460,2290,"Son of Farin","Father of Balin and Dwalin. He fell at Azanulbizar.");
+p("gloin","Glóin","dwarf","m",270,2360,"Of Thorin's company","He went on the Quest of Erebor and later brought his son to the Council of Elrond.");
+p("oin","Óin","dwarf","m",350,2360,"Of Thorin's company","He went with Balin to Moria and was taken by the Watcher in the Water.");
+p("balin","Balin","dwarf","m",430,2360,"Lord of Moria","Thorin's old companion and Bilbo's friend. He retook Moria in 2989 and was shot in Dimrill Dale five years later.");
+p("dwalin","Dwalin","dwarf","m",520,2360,"Of Thorin's company","Brother of Balin, the first to arrive at Bag End. He lived to a great age in Erebor.");
+p("gimli","Gimli","dwarf","m",270,2420,"Lord of the Glittering Caves","One of the Nine Walkers, Elf-friend and Lock-bearer. He led Dwarves to Aglarond and at last sailed West with Legolas.");
+p("bifur","Bifur","dwarf","m",330,2500,"Of Thorin's company","A descendant of the Dwarves of Moria, not of Durin's line. Cousin of Bofur and Bombur.");
+p("bofur","Bofur","dwarf","m",420,2500,"Of Thorin's company","Brother of Bombur.");
+p("bombur","Bombur","dwarf","m",520,2500,"Of Thorin's company","Fattest of the company. In old age it took six young Dwarves to carry him to table.");
+p("dori","Dori","dwarf","m",640,2500,"Of Thorin's company","Strongest of the company, a remote kinsman of Thorin. He carried Bilbo more than once.");
+p("nori","Nori","dwarf","m",730,2500,"Of Thorin's company","Brother of Dori.");
+p("ori","Ori","dwarf","m",820,2500,"Of Thorin's company","He went with Balin to Moria and wrote the last pages of the Book of Mazarbul.");
+p("azaghal","Azaghâl","dwarf","m",880,1400,"Lord of Belegost","He held the rearguard at the Nirnaeth and drove his knife into Glaurung as the dragon crushed him. He had given the Dragon-helm to Maedhros.",{king:1,tags:["First owner of the Dragon-helm"]});
+p("gamilzirak","Gamil Zirak","dwarf","m",1030,1400,"Smith of Nogrod","Called the Old. Master of Telchar.");
+p("telchar","Telchar","dwarf","m",1030,1470,"Smith of Nogrod","Maker of Narsil, the knife Angrist and the Dragon-helm of Dor-lómin.",{tags:["Maker of the Dragon-helm"]});
+p("mim","Mîm","dwarf","m",1190,1400,"The Petty-dwarf","Last of an outcast people. He sheltered Túrin's outlaws on Amon Rûdh and betrayed them to the Orcs. Húrin killed him in the ruins of Nargothrond.");
+p("ibun","Ibun","dwarf","m",1150,1470,"Son of Mîm","He survived his brother and died before his father.");
+p("khim","Khîm","dwarf","m",1235,1470,"Son of Mîm","Shot by one of Túrin's outlaws.");
+
+/* ================= HOBBITS ================= */
+c("c_hobbits","Hobbits","Halflings · Periannath","hobbit",800,2700,"A branch of Men, by their own tradition, first recorded in the vales of Anduin. The three strains mingled after they crossed into Eriador and settled the Shire in T.A. 1601.");
+c("c_stoors","Stoors","Riverside folk","hobbit",560,2790,"Broader and heavier, fond of boats and water. Some returned to the Gladden Fields, and of these came Déagol and Sméagol.");
+c("c_harfoots","Harfoots","Hill folk","hobbit",800,2790,"The smallest, brownest and most numerous, the first to cross the Misty Mountains.");
+c("c_fallo","Fallohides","Woodland folk","hobbit",1060,2790,"Taller, fairer and bolder, friendly with Elves. Their strain ran strong in the Tooks and the Masters of Buckland.");
+p("deagol","Déagol","hobbit","m",450,2880,"Finder of the Ring","He was dragged into the Anduin by a fish and came up with the One Ring. His cousin strangled him for it.",{tags:["Bearer of the One Ring"]});
+p("smeagol","Sméagol","hobbit","m",570,2880,"Gollum","He murdered for the Ring on his birthday and kept it under the Misty Mountains for nearly five hundred years. He fell with it into the Fire.",{aka:"Gollum",tags:["Bearer of the One Ring"]});
+p("bucca","Bucca of the Marish","hobbit","m",800,2880,"First Thain of the Shire","Chosen in 1979 to hold the King's authority after Arvedui was lost. Founder of the Oldbucks.",{king:1});
+p("gorhendad","Gorhendad Oldbuck","hobbit","m",800,2990,"First Master of Buckland","In 2340 he crossed the Brandywine, began Brandy Hall and changed the family name to Brandybuck.",{king:1});
+p("isumbras","Isumbras Took","hobbit","m",1060,2880,"Thirteenth Thain","Isumbras I, the first Took to hold the Thainship when the Oldbucks left for Buckland.",{king:1});
+p("gerontius","Gerontius Took","hobbit","m",1060,3080,"The Old Took","Twenty-sixth Thain, a friend of Gandalf, who lived to 130. Bilbo, Frodo, Merry and Pippin all descend from him.",{king:1,aka:"The Old Took"});
+p("bilbo","Bilbo","hobbit","m",960,3160,"Burglar and Ring-finder","Grandson of the Old Took through Belladonna. He found the Ring under the Misty Mountains, gave it up of his own will, and sailed West.",{aka:"Bilbo Baggins",tags:["Bearer of the One Ring"]});
+p("gaffer","Hamfast","hobbit","m",480,3200,"The Gaffer","Hamfast Gamgee of Bagshot Row, gardener at Bag End and authority on potatoes. Samwise was one of his six children.",{aka:"Gaffer Gamgee"});
+p("drogo","Drogo","hobbit","m",640,3200,"Father of Frodo","Drogo Baggins, drowned with his wife in a boating accident on the Brandywine.");
+p("primula","Primula","hobbit","f",760,3200,"Mother of Frodo","Primula Brandybuck, daughter of Gorbadoc and of Mirabella Took.");
+p("frodo","Frodo","hobbit","m",700,3270,"The Ring-bearer","Bilbo's heir. He carried the Ring to Mount Doom, was wounded past healing in Middle-earth, and sailed West.",{aka:"Frodo Baggins",tags:["Bearer of the One Ring"]});
+p("samwise","Samwise","hobbit","m",480,3270,"Gardener, Mayor of the Shire","Frodo's companion to the end. He bore the Ring in Mordor and gave it back. Seven times Mayor, and the last of the Ring-bearers to sail.",{aka:"Sam Gamgee",tags:["Bearer of the One Ring"]});
+p("meriadoc","Meriadoc","hobbit","m",900,3270,"Master of Buckland","Merry Brandybuck, esquire of Rohan. His blade broke the spell that guarded the Witch-king.",{aka:"Merry, Holdwine"});
+p("peregrin","Peregrin","hobbit","m",1060,3270,"Thain of the Shire","Pippin Took, Guard of the Citadel. He saved Faramir from the pyre and killed a troll-chief at the Black Gate.",{king:1,aka:"Pippin"});
+p("elanor","Elanor","hobbit","f",420,3350,"The Fair","Sam's eldest, a maid of honour to Queen Arwen. Her family kept the Red Book at Undertowers.");
+p("goldilocks","Goldilocks","hobbit","f",900,3350,"Daughter of Samwise","She married the Thain's heir.");
+p("faramir_t","Faramir","hobbit","m",1060,3350,"Faramir Took","Pippin's son, named for the Steward. Later Thain.");
+
+/* ================= ARNOR ================= */
+const AX=1760;
+p("elendur_i","Elendur","arnor","m",1400,T(0),"Eldest son of Isildur","Killed with his brothers at the Gladden Fields, having urged his father to flee with the Ring.");
+p("aratan","Aratan","arnor","m",1520,T(0),"Second son of Isildur","Mortally wounded at the Gladden Fields.");
+p("ciryon","Ciryon","arnor","m",1640,T(0),"Third son of Isildur","Killed at the Gladden Fields.");
+[[0,"valandil_k","Valandil","Third King of Arnor","Left at Rivendell as a child, he was the only son of Isildur to survive."],
+ [1,"eldacar_a","Eldacar","Fourth King of Arnor","Son of Valandil."],[2,"arantar","Arantar","Fifth King of Arnor","Son of Eldacar."],[3,"tarcil","Tarcil","Sixth King of Arnor","Son of Arantar."],
+ [4,"tarondor_a","Tarondor","Seventh King of Arnor","Son of Tarcil."],[5,"valandur","Valandur","Eighth King of Arnor","He met a violent death in 652."],
+ [6,"elendur_k","Elendur","Ninth King of Arnor","Son of Valandur."],[7,"earendur_k","Eärendur","Last King of Arnor","At his death in 861 his three sons quarrelled and the realm broke into Arthedain, Cardolan and Rhudaur."],
+ [8,"amlaith","Amlaith","First King of Arthedain","Eldest son of Eärendur, ruling from Fornost."],[9,"beleg_k","Beleg","King of Arthedain","Son of Amlaith."],
+ [10,"mallor","Mallor","King of Arthedain","Son of Beleg."],[11,"celepharn","Celepharn","King of Arthedain","Son of Mallor."],[12,"celebrindor","Celebrindor","King of Arthedain","Son of Celepharn."],
+ [13,"malvegil","Malvegil","King of Arthedain","In his reign the Witch-king founded Angmar."],[14,"argeleb1","Argeleb I","King of Arthedain","He claimed lordship over all Arnor again and was killed fighting Rhudaur and Angmar."],
+ [15,"arveleg1","Arveleg I","King of Arthedain","He died defending Weathertop in 1409, when Amon Sûl was burned."],[16,"araphor","Araphor","King of Arthedain","Still a youth, he drove Angmar back from Fornost with Círdan's help."],
+ [17,"argeleb2","Argeleb II","King of Arthedain","He granted the Shire to the Hobbits in 1601."],[18,"arvegil","Arvegil","King of Arthedain","Son of Argeleb II."],
+ [19,"arveleg2","Arveleg II","King of Arthedain","Son of Arvegil."],[20,"araval","Araval","King of Arthedain","Son of Arveleg II."],
+ [21,"araphant","Araphant","King of Arthedain","He renewed friendship with Gondor and married his heir to Ondoher's daughter."],
+ [22,"arvedui","Arvedui","Last-king","His claim to Gondor's crown was refused. When Fornost fell he fled to the Lossoth, and drowned in the Ice Bay of Forochel in 1975 with the palantíri."]
+].forEach(([i,id,name,title,bio])=>p(id,name,"arnor","m",AX,T(i),title,bio,{king:1,tags:[RB]}));
+[[23,"aranarth","Aranarth","First Chieftain of the Dúnedain","Son of Arvedui. He took no crown and gave the heirlooms of his house into Elrond's keeping."],
+ [24,"arahael","Arahael","Second Chieftain","Fostered in Rivendell, as all the heirs were after him."],[25,"aranuir","Aranuir","Third Chieftain","Son of Arahael."],[26,"aravir","Aravir","Fourth Chieftain","Son of Aranuir."],
+ [27,"aragorn1","Aragorn I","Fifth Chieftain","Killed by wolves in Eriador."],[28,"araglas","Araglas","Sixth Chieftain","Son of Aragorn I."],[29,"arahad1","Arahad I","Seventh Chieftain","In his time the Orcs seized Celebrían."],
+ [30,"aragost","Aragost","Eighth Chieftain","Son of Arahad I."],[31,"aravorn","Aravorn","Ninth Chieftain","Son of Aragost."],[32,"arahad2","Arahad II","Tenth Chieftain","Son of Aravorn."],
+ [33,"arassuil","Arassuil","Eleventh Chieftain","Orcs raided as far as the Shire in his day and were beaten at Greenfields."],[34,"arathorn1","Arathorn I","Twelfth Chieftain","He was killed by wolves."],
+ [35,"argonui","Argonui","Thirteenth Chieftain","Chieftain through the Fell Winter."],[36,"arador","Arador","Fourteenth Chieftain","Taken and killed by hill-trolls in the Coldfells."],
+ [37,"arathorn2","Arathorn II","Fifteenth Chieftain","Killed by an Orc-arrow through the eye, three years after his father, when his son was two."]
+].forEach(([i,id,name,title,bio])=>p(id,name,"arnor","m",AX,T(i),title,bio));
+c("c_cardolan","Cardolan","Second son's realm","arnor",1450,T(8),"The southern third of Arnor. Its kings are unnamed, and the line of Isildur failed there within a few centuries.");
+c("c_rhudaur","Rhudaur","Third son's realm","arnor",1600,T(8),"The eastern third of Arnor. The line of Isildur soon failed and Hillmen allied to Angmar seized it.");
+p("firiel","Fíriel","gondor","f",1900,T(22),"Daughter of Ondoher","Her marriage to Arvedui was the ground of his claim to Gondor, and joined the lines of Isildur and Anárion in the Chieftains.");
+p("gilbarad","Gilbarad","arnor","m",2030,T(35),"Of the Dúnedain","Father of Ivorwen.");
+p("dirhael","Dírhael","arnor","m",1900,T(36),"Of the Dúnedain","A descendant of Aranarth. He opposed his daughter's early marriage, foreseeing Arathorn's death.");
+p("ivorwen","Ivorwen","arnor","f",2030,T(36),"Wife of Dírhael","She foresaw that from her daughter's marriage hope might be born for their people.");
+p("gilraen","Gilraen","arnor","f",1900,T(37),"The Fair","Widowed after four years, she raised Aragorn in Rivendell under the name Estel.");
+p("aragorn","Aragorn","arnor","m",AX,4806,"King Elessar of the Reunited Kingdom","Sixteenth Chieftain and thirty-ninth heir of Isildur in the direct line. Strider of the North, Thorongil in Rohan and Gondor, captain of the West. Crowned in 3019, he reigned 122 years.",{king:1,aka:"Aragorn II, Elessar Telcontar, Strider",tags:[RB]});
+p("eldarion","Eldarion","arnor","m",1600,4876,"Second King of the Reunited Kingdom","Son of Aragorn and Arwen.",{king:1,tags:[RB]});
+p("daughters","Daughters","arnor","f",1730,4876,"Daughters of Aragorn and Arwen","Recorded but not named.");
+
+/* ================= GONDOR: KINGS ================= */
+const GX=2230, GL=2040, GR=2440;
+[[0,"meneldil","Meneldil","Third King of Gondor","Fourth son of Anárion, the last man born in Númenor."],[1,"cemendur_g","Cemendur","Fourth King of Gondor","Son of Meneldil."],
+ [2,"earendil_g","Eärendil","Fifth King of Gondor","Son of Cemendur."],[3,"anardil","Anardil","Sixth King of Gondor","Son of Eärendil."],
+ [4,"ostoher","Ostoher","Seventh King of Gondor","He rebuilt Minas Anor as a summer seat. Easterlings first attacked in his reign."],
+ [5,"romendacil1","Rómendacil I","Eighth King of Gondor","Tarostar, East-victor. He was later killed fighting a fresh horde."],[6,"turambar_g","Turambar","Ninth King of Gondor","He avenged his father and won wide lands eastward."],
+ [7,"atanatar1","Atanatar I","Tenth King of Gondor","Son of Turambar."],[8,"siriondil1","Siriondil","Eleventh King of Gondor","Son of Atanatar I."],
+ [9,"tarannon","Tarannon","Twelfth King, first of the Ship-kings","Falastur, Lord of the Coasts. He was the first childless king."],
+ [14,"calmacil","Calmacil","Eighteenth King of Gondor","He left the rule to his son Minalcar."],
+ [15,"romendacil2","Rómendacil II","Nineteenth King of Gondor","Minalcar, regent for two kings before his own reign. He built the Argonath and sent his son to live among the Northmen."],
+ [16,"valacar","Valacar","Twentieth King of Gondor","He married the daughter of the King of Rhovanion. Resentment of the mixed blood grew into rebellion in his old age."],
+ [17,"eldacar_g","Eldacar","Twenty-first King of Gondor","Born Vinitharya among the Northmen. Driven out in the Kin-strife, he returned after ten years and killed the usurper."],
+ [18,"aldamir","Aldamir","Twenty-third King of Gondor","Second son of Eldacar, killed in war with Harad and the rebels of Umbar."],[19,"hyarmendacil2","Hyarmendacil II","Twenty-fourth King of Gondor","Vinyarion. He avenged his father on Harad."],
+ [20,"minardil","Minardil","Twenty-fifth King of Gondor","Killed at Pelargir by the Corsairs under Castamir's great-grandsons."],[21,"minastan","Minastan","Son of Minardil","Second son of Minardil and father of King Tarondor."],
+ [22,"tarondor_g","Tarondor","Twenty-seventh King of Gondor","He moved the King's house to Minas Anor and planted the third White Tree. The longest reign of any King."],
+ [23,"telumehtar","Telumehtar","Twenty-eighth King of Gondor","Umbardacil. He took Umbar by storm and ended the line of Castamir."],[24,"narmacil2","Narmacil II","Twenty-ninth King of Gondor","Killed in the Battle of the Plains against the Wainriders."],
+ [25,"calimehtar_k","Calimehtar","Thirtieth King of Gondor","He defeated the Wainriders on Dagorlad and built the White Tower."],[26,"ondoher","Ondoher","Thirty-first King of Gondor","Killed with both his sons before the Morannon in 1944."]
+].forEach(([i,id,name,title,bio])=>p(id,name,"gondor","m",GX,T(i),title,bio,{king:id!=="minastan"}));
+p("beruthiel","Berúthiel","gondor","f",2410,T(9),"Queen of Tarannon","A Black Númenórean who hated the sea and all making. She set her cats to spy on Gondor until the King put her on a ship and cast her adrift.");
+[[9,"tarciryan","Tarciryan","Brother of Tarannon","Father of the next King.",0],[10,"earnil1","Eärnil I","Thirteenth King of Gondor","He took Umbar and was lost with many ships in a storm off its coast.",1],
+ [11,"ciryandil","Ciryandil","Fourteenth King of Gondor","Killed in Haradwaith defending Umbar.",1],[12,"hyarmendacil1","Hyarmendacil I","Fifteenth King of Gondor","Ciryaher, South-victor. Under him Gondor reached the height of its power.",1],
+ [13,"atanatar2","Atanatar II","Sixteenth King of Gondor","Alcarin, the Glorious. He lived in splendour and let the watch on Mordor lapse.",1],[14,"narmacil1","Narmacil I","Seventeenth King of Gondor","The second childless King, who handed the rule to his nephew Minalcar.",1],
+ [15,"calimehtar_c","Calimehtar","Younger son of Calmacil","Brother of Rómendacil II and grandfather of Castamir.",0],[17,"castamir","Castamir","The Usurper","Captain of Ships. He seized the crown in the Kin-strife, ruled ten cruel years, and was killed by Eldacar at the Crossings of Erui.",1],
+ [27,"minohtar","Minohtar","Captain of Gondor","Sister-son of Ondoher. He held the rearguard after the King fell and was killed by an arrow.",0]
+].forEach(([i,id,name,title,bio,k])=>p(id,name,"gondor","m",GL,T(i),title,bio,{king:k}));
+p("angamaite","Angamaitë","gondor","m",1950,T(19),"Corsair of Umbar","Great-grandson of Castamir. With his brother he raided Pelargir and killed King Minardil.");
+p("sangahyando","Sangahyando","gondor","m",2068,T(19),"Corsair of Umbar","Great-grandson of Castamir and leader of the raid of 1634.");
+p("vidumavi","Vidumavi","rohan","f",2420,T(16),"Queen of Gondor","Daughter of Vidugavia of Rhovanion. Her short life by Númenórean measure fed the fear that the royal blood was failing.");
+p("ornendil","Ornendil","gondor","m",2390,T(18),"Eldest son of Eldacar","Captured and put to death by Castamir.");
+p("telemnar","Telemnar","gondor","m",2390,T(21),"Twenty-sixth King of Gondor","He died with all his children in the Great Plague of 1636.",{king:1});
+[[24,"arciryas","Arciryas","Brother of Narmacil II","Ancestor of Eärnil II.",0],[25,"calimmacil","Calimmacil","Son of Arciryas","Grandfather of Eärnil II.",0],[26,"siriondil2","Siriondil","Son of Calimmacil","Father of Eärnil II.",0],
+ [27,"earnil2","Eärnil II","Thirty-second King of Gondor","The victorious captain of the southern army, chosen King a year after Ondoher fell. He sent the fleet that helped destroy Angmar.",1],
+ [28,"earnur","Eärnur","Last King of Gondor","A warrior who took no wife. He rode to Minas Morgul to answer the Witch-king's challenge in 2050 and was never seen again.",1]
+].forEach(([i,id,name,title,bio,k])=>p(id,name,"gondor","m",GR,T(i),title,bio,{king:k}));
+p("artamir","Artamir","gondor","m",2170,T(27),"Elder son of Ondoher","Killed with his father before the Morannon.");
+p("faramir_p","Faramir","gondor","m",2290,T(27),"Younger son of Ondoher","He rode to war in disguise against the law and was killed, leaving Gondor without an heir.");
+p("beregond_g","Beregond","gondor","m",2330,T(31),"Guard of the Citadel","Pippin's friend. He left his post and shed blood in the Hallows to save Faramir, and was made Captain of Faramir's guard in Ithilien.");
+p("bergil","Bergil","gondor","m",2270,T(32),"Son of Beregond","A boy of ten who stayed in the city through the siege and showed Pippin round it.");
+p("borlas","Borlas","gondor","m",2390,T(32),"Son of Beregond","The younger son, an old man of Pen-arduin in the days of Eldarion.");
+p("berelach","Berelach","gondor","m",2390,T(33),"Son of Borlas","Named in The New Shadow, Tolkien's abandoned sequel.");
+
+/* ================= GONDOR: STEWARDS ================= */
+const SX=2700, SR=2850;
+p("hurin_ea","Húrin of Emyn Arnen","gondor","m",SX,T(0),"Steward to King Minardil","Founder of the House of Húrin, from which every later Steward was chosen.");
+[[2,"pelendur","Pelendur","Steward to Ondoher","He governed for a year after the King fell and led the council that rejected Arvedui's claim."],[3,"vorondil","Vorondil","Steward, the Hunter","He hunted the wild kine of Araw and made the great horn that Boromir carried."],
+ [4,"mardil","Mardil","First Ruling Steward","Voronwë, the Steadfast. When Eärnur did not return he ruled in the King's name, until the King should come again."],
+ [5,"eradan","Eradan","Second Ruling Steward","Son of Mardil."],[6,"herion","Herion","Third Ruling Steward","Son of Eradan."],[7,"belegorn","Belegorn","Fourth Ruling Steward","Son of Herion."],
+ [8,"hurin1","Húrin I","Fifth Ruling Steward","Son of Belegorn."],[9,"turin1","Túrin I","Sixth Ruling Steward","Son of Húrin I."],[10,"hador_s","Hador","Seventh Ruling Steward","He lived 150 years, the last of Gondor to reach such an age."],
+ [11,"barahir_s","Barahir","Eighth Ruling Steward","Son of Hador."],[13,"denethor1","Denethor I","Tenth Ruling Steward","Sister-son of Dior. Uruks came out of Mordor in his last years and took Osgiliath."],
+ [14,"boromir_s","Boromir","Eleventh Ruling Steward","He drove the Uruks back from Ithilien, and took a Morgul-wound that shortened his life."],
+ [15,"cirion","Cirion","Twelfth Ruling Steward","Saved at the Field of Celebrant by Eorl's riders. He gave them Calenardhon and swore the oath of friendship on Halifirien."],
+ [16,"hallas","Hallas","Thirteenth Ruling Steward","Son of Cirion."],[17,"hurin2","Húrin II","Fourteenth Ruling Steward","Son of Hallas."],[18,"belecthor1","Belecthor I","Fifteenth Ruling Steward","Son of Húrin II."],
+ [21,"egalmoth_s","Egalmoth","Eighteenth Ruling Steward","Grandson of Morwen, sister of Orodreth."],[22,"beren_s","Beren","Nineteenth Ruling Steward","Assailed by Corsairs in the Long Winter. He gave Saruman the keys of Orthanc."],
+ [23,"beregond_s","Beregond","Twentieth Ruling Steward","The greatest captain of Gondor since Boromir."],[24,"belecthor2","Belecthor II","Twenty-first Ruling Steward","At his death the White Tree also died, and no seedling could be found."],
+ [25,"thorondir","Thorondir","Twenty-second Ruling Steward","Son of Belecthor II."],[26,"turin2","Túrin II","Twenty-third Ruling Steward","He built the refuges of Ithilien, Henneth Annûn among them, and beat the Haradrim at the Crossings of Poros."],
+ [27,"turgon_s","Turgon","Twenty-fourth Ruling Steward","In his time Sauron declared himself and Saruman took Isengard for his own."],
+ [28,"ecthelion2","Ecthelion II","Twenty-fifth Ruling Steward","A wise lord who welcomed men of worth from afar, the captain Thorongil above all."],
+ [29,"denethor2","Denethor II","Twenty-sixth Ruling Steward","Proud and far-sighted. He wrestled Sauron through the palantír until despair took him, and burned himself on a pyre during the siege."]
+].forEach(([i,id,name,title,bio])=>p(id,name,"gondor","m",SX,T(i),title,bio,{king:i>3}));
+p("rian_s","Rían","gondor","f",SX,T(12),"Daughter of Barahir","Sister of Steward Dior and mother of his successor.");
+p("dior_s","Dior","gondor","m",SR,T(12),"Ninth Ruling Steward","He died childless.",{king:1});
+p("morwen_s","Morwen","gondor","f",SX,T(19),"Daughter of Belecthor I","Sister of Orodreth. The Stewardship passed to her grandson.");
+p("orodreth_s","Orodreth","gondor","m",SR,T(19),"Sixteenth Ruling Steward","Son of Belecthor I.",{king:1});
+p("ecthelion1","Ecthelion I","gondor","m",SR,T(20),"Seventeenth Ruling Steward","He rebuilt the White Tower, called the Tower of Ecthelion after him. He died childless.",{king:1});
+p("finduilas_d","Finduilas","gondor","f",2870,T(29),"Lady of Gondor","Daughter of Adrahil of Dol Amroth. She pined in the guarded city within sight of the Shadow and died young.");
+p("boromir","Boromir","gondor","m",2630,T(30),"Captain of the White Tower","One of the Nine Walkers. He tried to take the Ring from Frodo, and died defending Merry and Pippin at Amon Hen.",{aka:"Boromir II"});
+p("faramir","Faramir","gondor","m",2760,T(30),"Last Ruling Steward, Prince of Ithilien","Captain of the Rangers of Ithilien. He let the Ring go when it was in his power. He surrendered his rod to Aragorn and received it back.",{king:1});
+p("eowyn","Éowyn","rohan","f",2890,T(30),"White Lady of Rohan","She rode to Gondor disguised as Dernhelm and, with Merry, destroyed the Witch-king. In the Houses of Healing she chose to be a healer.",{aka:"Dernhelm"});
+p("elboron","Elboron","gondor","m",2825,T(31),"Second Prince of Ithilien","Son of Faramir and Éowyn.",{king:1});
+p("barahir_i","Barahir","gondor","m",2825,T(32),"Third Prince of Ithilien","Grandson of Faramir, who wrote the Tale of Aragorn and Arwen.",{king:1});
+
+/* ================= DOL AMROTH ================= */
+const DX=3080;
+p("adrahil1","Adrahil I","gondor","m",DX,T(0),"Lord of Dol Amroth","A descendant of the Faithful of Númenor who settled in Belfalas. He fought the Wainriders in 1944.");
+p("imrazor","Imrazôr","gondor","m",DX,T(2),"The Númenórean","He sheltered the Elf Mithrellas and took her to wife. She bore him two children and then vanished by night.");
+p("galador","Galador","gondor","m",DX,T(3),"First Prince of Dol Amroth","Son of Imrazôr and Mithrellas, from whom the princes had their Elvish blood.",{king:1});
+p("gilmith","Gilmith","gondor","f",3210,T(3),"Daughter of Imrazôr","Sister of Galador.");
+p("aglahad","Aglahad","gondor","m",DX,T(26),"Nineteenth Prince of Dol Amroth","Seventeen princes between Galador and him are unnamed.",{king:1});
+p("angelimir","Angelimir","gondor","m",DX,T(27),"Twentieth Prince of Dol Amroth","Son of Aglahad.",{king:1});
+p("adrahil2","Adrahil II","gondor","m",DX,T(28),"Twenty-first Prince of Dol Amroth","Father of Imrahil and Finduilas.",{king:1});
+p("imrahil","Imrahil","gondor","m",DX,T(29),"Twenty-second Prince of Dol Amroth","He brought the swan-knights to Minas Tirith, commanded the city while Faramir lay sick, and rode to the Black Gate.",{king:1});
+p("elphir","Elphir","gondor","m",DX,T(30),"Twenty-third Prince of Dol Amroth","Eldest son of Imrahil.",{king:1});
+p("lothiriel","Lothíriel","gondor","f",3200,T(30),"Queen of Rohan","Daughter of Imrahil. She married Éomer in the last year of the Third Age.");
+p("alphros","Alphros","gondor","m",DX,T(31),"Twenty-fourth Prince of Dol Amroth","Son of Elphir.",{king:1});
+
+/* ================= NORTHMEN AND ROHAN ================= */
+const RX=3460, EX=3340, R2=3640;
+c("c_northmen","Northmen","Men of Rhovanion","rohan",RX,2940,"Descendants of the same Men as the Edain, living between Mirkwood and the Running River. From them came the Éothéod, who became the Rohirrim, and the Men of Dale.");
+[[2,"vidugavia","Vidugavia","King of Rhovanion","The most powerful of the Northern princes, ally of Rómendacil II. His daughter married the heir of Gondor.",1],
+ [5,"marhari","Marhari","Lord of the Northmen","A descendant of Vidugavia. He fell in the rearguard at the Battle of the Plains in 1856.",0],
+ [6,"marhwini","Marhwini","First Lord of the Éothéod","He gathered the survivors in the vales of Anduin and helped Gondor defeat the Wainriders.",1],
+ [7,"forthwini","Forthwini","Lord of the Éothéod","He warned King Ondoher that the Wainriders were gathering again.",1],
+ [9,"frumgar","Frumgar","Lord of the Éothéod","He led his people north to the sources of the Anduin in 1977.",1],
+ [10,"fram","Fram","Lord of the Éothéod","Slayer of the dragon Scatha. He sent the Dwarves a necklace of its teeth instead of the hoard, and they are said to have killed him for it.",1],
+ [12,"leod","Léod","Lord of the Éothéod","A tamer of wild horses, thrown and killed by the white foal his son later named Felaróf.",1],
+ [13,"eorl","Eorl","First King of Rohan","The Young. He rode from the far North to save Gondor at the Field of Celebrant in 2510 and was given Calenardhon.",1],
+ [14,"brego","Brego","Second King of Rohan","He built Meduseld and died of grief for his son Baldor.",1],
+ [15,"aldor","Aldor","Third King of Rohan","The Old. He reigned 75 years and drove the Dunlendings beyond the Isen.",1],
+ [16,"frea","Fréa","Fourth King of Rohan","Already old when he came to the throne.",1],[17,"freawine","Fréawine","Fifth King of Rohan","Son of Fréa.",1],
+ [18,"goldwine","Goldwine","Sixth King of Rohan","Son of Fréawine.",1],[19,"deor","Déor","Seventh King of Rohan","Dunlendings seized the deserted ring of Isengard in his time.",1],
+ [20,"gram","Gram","Eighth King of Rohan","Father of Helm.",1],
+ [21,"helm","Helm","Ninth King of Rohan","Hammerhand. He killed Freca with one blow of his fist. Besieged in the Hornburg through the Long Winter, he stalked the enemy camps alone and was found frozen upright on the Dike.",1]
+].forEach(([i,id,name,title,bio,k])=>p(id,name,"rohan","m",RX,T(i),title,bio,{king:k}));
+p("baldor","Baldor","rohan","m",3590,T(15),"Eldest son of Brego","He vowed at the feast in Meduseld to walk the Paths of the Dead, and did not come back.");
+p("eofor","Eofor","rohan","m",EX,T(15),"Third son of Brego","Ancestor of Éomund of Eastfold.");
+p("freca","Freca","rohan","m",3760,T(19),"Lord on the Adorn","A rich lord of mostly Dunlendish blood who claimed descent from King Fréawine. Helm struck him dead.");
+p("wulf","Wulf","rohan","m",3760,T(20),"Son of Freca","He took Edoras with a Dunlending army and sat in Meduseld as king until Fréaláf killed him.");
+p("hama","Háma","rohan","m",3410,T(22),"Younger son of Helm","Lost in the snow on a sortie from the Hornburg.");
+p("haleth_r","Haleth","rohan","m",3520,T(22),"Elder son of Helm","He died defending the doors of Meduseld against Wulf.");
+p("hild","Hild","rohan","f",R2,T(21),"Sister of Helm","Through her son the kingship passed to the second line.");
+[[22,"frealaf","Fréaláf","Tenth King, first of the second line","Hildeson. He retook Edoras with a handful of men. Saruman came with gifts to his crowning."],
+ [23,"brytta","Brytta","Eleventh King of Rohan","Called Léofa, the Beloved, for his open hand."],[24,"walda","Walda","Twelfth King of Rohan","Killed by Orcs on a mountain path after nine years."],
+ [25,"folca","Folca","Thirteenth King of Rohan","A great hunter who cleared Rohan of Orcs, then died of wounds from the boar of Everholt."],
+ [26,"folcwine","Folcwine","Fourteenth King of Rohan","He won back the west-march and sent his twin sons to Gondor's aid, where both fell."],
+ [27,"fengel","Fengel","Fifteenth King of Rohan","Greedy and quarrelsome, at odds with his marshals and his children."],
+ [28,"thengel","Thengel","Sixteenth King of Rohan","He lived long in Gondor to be away from his father, and returned unwillingly to the throne."],
+ [29,"theoden","Théoden","Seventeenth King of Rohan","Ednew, the Renewed. Freed by Gandalf from Wormtongue's counsels, he won the Hornburg and rode to the Pelennor, where he fell beneath Snowmane."]
+].forEach(([i,id,name,title,bio])=>p(id,name,"rohan","m",R2,T(i),title,bio,{king:1}));
+p("folcred","Folcred","rohan","m",3500,T(27),"Son of Folcwine","Twin of Fastred. He fell in Ithilien fighting the Haradrim for Gondor.");
+p("fastred","Fastred","rohan","m",3780,T(27),"Son of Folcwine","Twin of Folcred, killed beside him and buried in one mound by the Poros.");
+p("morwen_l","Morwen","gondor","f",3500,T(28),"Steelsheen, Queen of Rohan","Morwen of Lossarnach, tall and dark, kin to the Princes of Dol Amroth.",{aka:"Morwen Steelsheen"});
+p("theodwyn","Théodwyn","rohan","f",3500,T(29),"Sister of Théoden","His youngest and dearest sister. She sickened and died soon after her husband was killed.");
+p("elfhild","Elfhild","rohan","f",3780,T(29),"Queen of Rohan","Wife of Théoden. She died giving birth to their only child.");
+p("eomund","Éomund","rohan","m",EX,T(29),"Chief Marshal of the Mark","Lord of Eastfold, a descendant of Eofor. He pursued Orcs too hotly and was ambushed in the Emyn Muil in 3002.");
+p("theodred","Théodred","rohan","m",3710,T(30),"Second Marshal of the Mark","Théoden's only son, killed at the first Battle of the Fords of Isen.");
+p("eomer","Éomer","rohan","m",EX,T(30),"Eighteenth King, first of the third line","Éadig, the Blessed. Third Marshal who defied Wormtongue, met Aragorn on the plains, and fought beside him from Helm's Deep to the Black Gate.",{king:1,aka:"Éomer Éadig"});
+p("elfwine","Elfwine","rohan","m",3270,T(31),"Nineteenth King of Rohan","The Fair, son of Éomer and Lothíriel.",{king:1});
+p("galmod","Gálmód","rohan","m",3200,T(26),"Man of Rohan","Father of Gríma.");
+p("grima","Gríma","rohan","m",3200,T(27),"Wormtongue","Théoden's counsellor and Saruman's spy. He cut his master's throat at Bag End and was shot down by hobbit archers.",{aka:"Wormtongue"});
+p("erkenbrand","Erkenbrand","rohan","m",3930,T(29),"Lord of Westfold","Master of the Hornburg. He arrived with Gandalf at dawn to break the siege of Helm's Deep.");
+p("dunhere","Dúnhere","rohan","m",3930,T(30),"Lord of Harrowdale","Nephew of Erkenbrand, the son of his unnamed brother or sister. He fell on the Pelennor.");
+p("felarof","Felaróf","wild","m",3900,T(13),"First of the Mearas","The wild white horse that killed Léod and then bore Eorl without bit or bridle. He understood the speech of Men.");
+p("shadowfax","Shadowfax","wild","m",3900,T(27),"Chief of the Mearas","A descendant of Felaróf who would bear no rider but Gandalf, and went with him over the Sea.");
+p("girion","Girion","rohan","m",4150,T(20),"Last Lord of Dale","Killed when Smaug destroyed the town in 2770. His wife and child escaped down the river.",{king:1});
+p("bard","Bard","rohan","m",4150,T(26),"The Bowman, King of Dale","Girion's heir through four generations. He shot Smaug with the black arrow and rebuilt Dale.",{king:1});
+p("bain","Bain","rohan","m",4150,T(27),"Second King of Dale","Son of Bard.",{king:1});
+p("brand","Brand","rohan","m",4150,T(28),"Third King of Dale","He fell beside King Dáin before the gate of Erebor in March 3019.",{king:1});
+p("bard2","Bard II","rohan","m",4150,T(29),"Fourth King of Dale","He and Thorin Stonehelm broke the siege of the Mountain after Sauron's fall.",{king:1});
+p("beorn","Beorn","rohan","m",4320,T(26),"The skin-changer","A great man who took bear's shape. He sheltered Thorin's company and turned the Battle of Five Armies.");
+p("grimbeorn","Grimbeorn","rohan","m",4320,T(28),"The Old, lord of the Beornings","Son of Beorn. His people kept the High Pass and the Ford of Carrock open.");
+
+/* ================= NEW RELATIONSHIPS ================= */
+const chain=(...ids)=>{for(let i=0;i<ids.length-1;i++)F.push({p:[ids[i]],c:[ids[i+1]]})};
+M.push(["vaire","mandos"],["irmo","este"],["vana","orome"],["nessa","tulkas"],["yavanna","aule"],["manwe","varda"],["osse","uinen"],["tom","goldberry"],["fimbrethil","treebeard"],
+ ["arvedui","firiel"],["dirhael","ivorwen"],["arathorn2","gilraen"],["arwen","aragorn"],["tarannon","beruthiel"],["valacar","vidumavi"],["denethor2","finduilas_d"],["faramir","eowyn"],
+ ["lothiriel","eomer"],["morwen_l","thengel"],["eomund","theodwyn"],["theoden","elfhild"],["drogo","primula"],["goldilocks","faramir_t"]);
+F.push({p:[],c:["mandos","nienna","irmo"],bus:-600,solid:1},{p:[],c:["vana","yavanna"],bus:-622,solid:1},{p:[],c:["orome","nessa"],bus:-600,solid:1},{p:[],c:["melkor","manwe"],bus:-622,solid:1},
+ {p:[],c:["gwaihir","landroval"],bus:-283,solid:1},{p:[],c:["haldir_l","rumil_l","orophin"],bus:525,solid:1},{p:[],c:["bofur","bombur"],bus:2468,solid:1},{p:[],c:["dori","nori","ori"],bus:2468,solid:1},
+ {p:["ungoliant"],c:["shelob"]},{p:["ghan"],c:["ghanburi"]},{p:["mim"],c:["ibun","khim"]},
+ {p:["nain2"],c:["dain1","borin"],bus:2123},{p:["dain1"],c:["thror","fror","gror"],bus:2195},{p:["thrain2"],c:["thorin2","dis","frerin"],bus:2325},{p:["dis"],c:["fili","kili"],bus:2390},
+ {p:["farin"],c:["groin","fundin"],bus:2260},{p:["groin"],c:["gloin","oin"],bus:2325},{p:["fundin"],c:["balin","dwalin"],bus:2325},
+ {p:["gaffer"],c:["samwise"]},{p:["drogo","primula"],c:["frodo"]},{p:["samwise"],c:["elanor","goldilocks"],bus:3310},{p:["peregrin"],c:["faramir_t"]},
+ {p:["isildur"],c:["elendur_i","aratan","ciryon","valandil_k"],bus:2878},{p:["arvedui","firiel"],c:["aranarth"]},{p:["gilbarad"],c:["ivorwen"]},{p:["dirhael","ivorwen"],c:["gilraen"],bus:T(37)-25},
+ {p:["arathorn2","gilraen"],c:["aragorn"],bus:4781},{p:["arwen","aragorn"],c:["eldarion","daughters"],bus:4841},
+ {p:["anarion"],c:["meneldil"]},{p:["siriondil1"],c:["tarannon","tarciryan"],bus:T(9)-25},{p:["atanatar2"],c:["narmacil1","calmacil"],bus:T(14)-25},{p:["calmacil"],c:["calimehtar_c","romendacil2"],bus:T(15)-25},
+ {p:["valacar","vidumavi"],c:["eldacar_g"]},{p:["eldacar_g"],c:["aldamir","ornendil"],bus:T(18)-25},{p:["minardil"],c:["minastan","telemnar"],bus:T(21)-25},
+ {p:["telumehtar"],c:["narmacil2","arciryas"],bus:T(24)-25},{p:["ondoher"],c:["artamir","faramir_p"],bus:T(27)-25},{p:["beregond_g"],c:["bergil","borlas"],bus:T(32)-25},{p:["borlas"],c:["berelach"]},
+ {p:["barahir_s"],c:["rian_s","dior_s"],bus:T(12)-25},{p:["rian_s"],c:["denethor1"]},{p:["belecthor1"],c:["morwen_s","orodreth_s"],bus:T(19)-25},{p:["orodreth_s"],c:["ecthelion1"]},
+ {p:["denethor2","finduilas_d"],c:["boromir","faramir"],bus:T(30)-25},{p:["faramir","eowyn"],c:["elboron"]},{p:["elboron"],c:["barahir_i"]},
+ {p:["imrazor"],c:["galador","gilmith"],bus:T(3)-25},{p:["adrahil2"],c:["finduilas_d","imrahil"],bus:T(29)-25},{p:["imrahil"],c:["elphir","lothiriel"],bus:T(30)-25},{p:["elphir"],c:["alphros"]},
+ {p:["brego"],c:["eofor","aldor","baldor"],bus:T(15)-25},{p:["gram"],c:["helm","hild"],bus:T(21)-25},{p:["helm"],c:["hama","haleth_r"],bus:T(22)-25},{p:["hild"],c:["frealaf"]},
+ {p:["folcwine"],c:["folcred","fengel","fastred"],bus:T(27)-25},{p:["morwen_l","thengel"],c:["theodwyn","theoden"],bus:T(29)-25},{p:["eomund","theodwyn"],c:["eomer"],bus:T(30)-25},
+ {p:["theoden","elfhild"],c:["theodred"]},{p:["lothiriel","eomer"],c:["elfwine"]},{p:["galmod"],c:["grima"]},{p:["freca"],c:["wulf"]},{p:["beorn"],c:["grimbeorn"]});
+chain("telperion");chain("galathilion","celeborn_t","nimloth_t","wt1","wt2","wt3","wt4");
+chain("durin6","nain1","thrain1","thorin1","gloin_k","oin_k","nain2");chain("thror","thrain2");chain("gror","nain_g","dain2","thorin3");chain("borin","farin");chain("gloin","gimli");
+chain("valandil_k","eldacar_a","arantar","tarcil","tarondor_a","valandur","elendur_k","earendur_k","amlaith","beleg_k","mallor","celepharn","celebrindor","malvegil","argeleb1","arveleg1","araphor","argeleb2","arvegil","arveleg2","araval","araphant","arvedui");
+chain("aranarth","arahael","aranuir","aravir","aragorn1","araglas","arahad1","aragost","aravorn","arahad2","arassuil","arathorn1","argonui","arador","arathorn2");
+chain("meneldil","cemendur_g","earendil_g","anardil","ostoher","romendacil1","turambar_g","atanatar1","siriondil1");chain("tarciryan","earnil1","ciryandil","hyarmendacil1","atanatar2");
+chain("romendacil2","valacar");chain("aldamir","hyarmendacil2","minardil");chain("minastan","tarondor_g","telumehtar");chain("narmacil2","calimehtar_k","ondoher");chain("arciryas","calimmacil","siriondil2","earnil2","earnur");
+chain("pelendur","vorondil","mardil","eradan","herion","belegorn","hurin1","turin1","hador_s","barahir_s");chain("denethor1","boromir_s","cirion","hallas","hurin2","belecthor1");
+chain("egalmoth_s","beren_s","beregond_s","belecthor2","thorondir","turin2","turgon_s","ecthelion2","denethor2");
+chain("aglahad","angelimir","adrahil2");chain("marhari","marhwini","forthwini");chain("frumgar","fram");chain("leod","eorl","brego");chain("aldor","frea","freawine","goldwine","deor","gram");
+chain("frealaf","brytta","walda","folca","folcwine");chain("fengel","thengel");chain("bard","bain","brand","bard2");
+HID.push({p:["mithrellas"],c:["galador","gilmith"]},{p:["eomund","theodwyn"],c:["eowyn"]},{p:["ondoher"],c:["firiel"]},{p:["vidugavia"],c:["vidumavi"]});
+const HIDM=[["imrazor","mithrellas"]];
+K.push(["nienna","gandalf","tutor"],["vana","arien","tutor"],["orome","nahar","tutor"],["orome","alatar","tutor"],["orome","pallando","tutor"],["orome","tilion","tutor"],["yavanna","radagast","tutor"],
+ ["aule","saruman","tutor"],["aule","sauron","tutor"],["melkor","sauron","tutor"],["melkor","gothmog","tutor"],["melkor","balrogs","tutor"],["melkor","durinsbane","tutor"],["melkor","orcs","tutor"],
+ ["manwe","eonwe","tutor"],["manwe","thorondor","tutor"],["varda","ilmare","tutor"],["ulmo","salmar","tutor"],["ulmo","osse","tutor"],["ulmo","uinen","tutor"],
+ ["yavanna","treebeard","create"],["melkor","glaurung","create"],["sauron","fellbeasts","create"],
+ ["draugluin","carcharoth","origin"],["glaurung","ancalagon","origin"],["glaurung","scatha","origin"],["glaurung","smaug","origin"],["orcs","urukhai","origin"],
+ ["thorondor","greateagle","origin"],["thorondor","gwaihir","origin"],["thorondor","landroval","origin"],["thorondor","meneldor","origin"],["telperion","galathilion","create"],
+ ["c_men","c_edain","origin"],["c_men","c_middle","origin"],["c_men","c_harad","origin"],["c_men","c_lossoth","origin"],["c_men","c_dunland","origin"],["c_men","c_bree","origin"],["c_men","c_drue","origin"],["c_drue","ghan","origin"],
+ ["c_dwarves","durin1","origin"],["c_dwarves","c_fathers","origin"],["c_fathers","azaghal","origin"],["c_fathers","gamilzirak","origin"],["c_fathers","mim","origin"],["gamilzirak","telchar","tutor"],
+ ["durin1","durin2","origin"],["durin2","durin3","origin"],["durin3","durin4","origin"],["durin4","durin5","origin"],["durin5","durin6","origin"],["thorin3","durin7","origin"],
+ ["c_hobbits","c_stoors","origin"],["c_hobbits","c_harfoots","origin"],["c_hobbits","c_fallo","origin"],["c_stoors","deagol","origin"],["c_stoors","smeagol","origin"],["c_harfoots","bucca","origin"],["c_fallo","isumbras","origin"],
+ ["bucca","gorhendad","origin"],["isumbras","gerontius","origin"],["gorhendad","primula","origin"],["gorhendad","meriadoc","origin"],["gerontius","bilbo","origin"],["gerontius","meriadoc","origin"],["gerontius","peregrin","origin"],
+ ["earendur_k","c_cardolan","origin"],["earendur_k","c_rhudaur","origin"],["aranarth","dirhael","descR"],
+ ["calimehtar_c","castamir","origin"],["castamir","angamaite","origin"],["castamir","sangahyando","origin"],["calimehtar_k","minohtar","desc"],
+ ["hurin_ea","pelendur","origin"],["morwen_s","egalmoth_s","origin"],["adrahil1","imrazor","origin"],["galador","aglahad","origin"],
+ ["c_northmen","vidugavia","origin"],["c_northmen","girion","origin"],["vidugavia","marhari","origin"],["forthwini","frumgar","origin"],["fram","leod","origin"],["eofor","eomund","origin"],["freawine","freca","descR"],
+ ["girion","bard","origin"],["felarof","shadowfax","origin"],["erkenbrand","dunhere","origin"]);
+FAR.push(["gerontius","frodo"],["nahar","felarof"]);
+J.push(["mithrellas","down","imrazor","to Imrazôr of Dol Amroth"],["imrazor","right","mithrellas","wed Mithrellas"],["eomund+theodwyn","down","eowyn","to Éowyn"],["eowyn","right","theodwyn","from Éomund"],
+ ["ondoher","left","firiel","to Fíriel"],["firiel","up","ondoher","from Ondoher"],["vidumavi","right","vidugavia","from Vidugavia"],["vidugavia","left","vidumavi","to Vidumavi"],
+ ["telperion","up","yavanna","sung by Yavanna"],["c_dwarves","up","aule","made by Aulë"],["aule","up","durin1","made the Dwarves"],["witchking","up","sauron","enslaved by Sauron"],
+ ["felarof","up","nahar","of Nahar's line"],["nahar","down","felarof","to Felaróf"],["eru","left","c_men","the Followers: Men"],["eru","right","tata","the Firstborn: Elves"],["melian","up","vana","served Vána and Estë"],["mahtan","up","aule","pupil of Aulë"],
+ ["wt1","right","isildur","planted by Isildur"],["nimloth_t","right","tarpalantir","the tree of the Kings"]);
+NOTES.push([820,-640,"Valar",""],[3660,-500,"Maiar",""],[2560,-180,"Dragons","small"],[3000,-205,"Great Eagles","small"],[1540,-275,"Ents","small"],[200,-490,"The Two Trees",""],
+ [1560,1556,"Nazgûl",""],[430,1300,"Durin's Folk",""],[632,1345,"reborn or descended, generations unknown","small"],[812,2940,"ten generations","small"],[1072,2985,"twelve generations","small"],[1072,3180,"three generations","small"],
+ [470,3354,"and eleven more children","small"],[500,3166,"one of six children","small"],
+ [1560,3060,"Kings of Arnor",""],[1560,3560,"Kings of Arthedain",""],[1560,4320,"Chieftains of the Dúnedain",""],[1560,4940,"The Reunited Kingdom",""],
+ [2450,3130,"Kings of Gondor",""],[2052,3736,"grandson","small"],[2052,3830,"great-grandsons","small"],[2890,3380,"Ruling Stewards",""],[2712,3940,"grandson","small"],
+ [3092,3600,"seventeen princes unnamed","small"],[3210,3400,"Princes of Dol Amroth",""],[2825,4560,"Princes of Ithilien",""],
+ [3600,3180,"Lords of the Éothéod",""],[3730,3640,"Kings of Rohan",""],[4270,4100,"Kings of Dale",""],[4162,4060,"four generations","small"],[4430,4260,"Skin-changers",""],[3960,3950,"Mearas",""]);
+"maedhros fingon".split(" ").forEach(id=>{(ID[id].tags=ID[id].tags||[]).push("Bore the Dragon-helm")});
+Object.assign(ID.feanor,{sil:[[0,1],[1,1],[2,1]]});ID.beren.sil=[[1,3],[1,6]];ID.elwe.sil=[[1,5]];ID.luthien.sil=[[1,7]];ID.dior.sil=[[1,8]];ID.elwing.sil=[[1,9]];ID.earendil.sil=[[1,10]];ID.maedhros.sil=[[0,4]];ID.maglor.sil=[[2,4]];
+("eru vaire mandos nienna irmo este vana orome nessa tulkas yavanna aule manwe varda ulmo gandalf arien tilion alatar pallando radagast eonwe ilmare salmar osse uinen thorondor greateagle gwaihir landroval meneldor tom goldberry quickbeam skinbark leaflock treebeard "+
+ "tata tatie imin iminye enel enelye ingwe ingwion indis amarie miriel mahtan nerdanel findis irime finarfin finrod galadriel glorfindel idril tuor gildor rumil quennar pengolodh olwe earwen elmo galadhon melian celeborn galathil cirdan thranduil legolas celebrian ithilbor elwing earendil elrond elladan elrohir arwen haldir_l rumil_l orophin "+
+ "aragorn beregond_g borlas bergil faramir eowyn imrahil elphir lothiriel alphros eomer erkenbrand grimbeorn bard2 gloin gimli dwalin bifur bofur bombur nori dori dis thorin3 ghanburi bilbo frodo samwise meriadoc peregrin gaffer").split(" ").forEach(id=>ID[id].fate="a");
+"saruman sauron beechbone fellbeasts durinsbane denethor2 boromir grima theoden theodred dunhere brand dain2 smeagol".split(" ").forEach(id=>ID[id].fate="d");
+
+/* ================= DATES =================
+   "born died [reign]" · Y = Years of the Trees, F/S/T/Q = First to Fourth Age · "-" = not recorded · "~" = approximate, used only to place someone on the timeline */
+const DT={
+ finwe:"- Y1495",miriel:"- Y1170",feanor:"Y1169 Y1497",fingolfin:"Y1190 F456 F5-F456",finarfin:"Y1230 -",fingon:"- F472 F456-F472",turgon:"Y1300 F510 F472-F510",aredhel:"Y1362 F400",argon:"- Y1500",elenwe:"- Y1500",
+ maeglin:"F320 F510",eol:"- F400",finrod:"Y1300 F465",angrod:"- F455",aegnor:"- F455",galadriel:"Y1362 -",orodreth:"- F495 F465-F495",finduilas:"- F495",gilgalad:"- S3441 F510-S3441",gwindor:"- F495",gelmir:"- F472",
+ celebrimbor:"- S1697",maedhros:"- F587",celegorm:"- F506",caranthir:"- F506",curufin:"- F506",amrod:"- F538",amras:"- F538",glorfindel:"- F510",ecthelion:"- F510",rog:"- F510",penlod:"- F510",duilin:"- F510",egalmoth:"- F538",
+ elwe:"- F502",luthien:"Y1200 F503",dior:"F470 F506 F503-F506",nimloth:"- F506",elwing:"F503 -",elured:"F500 F506",elurin:"F500 F506",earendil:"F503 -",elrond:"F532 -",elros:"F532 S442 S32-S442",
+ elladan:"T130 -",elrohir:"T130 -",arwen:"T241 Q121",celebrian:"~S300 -",mablung:"- F503",beleg:"- F489",saeros:"- F484",denethor:"- Y1497",oropher:"- S3434",amdir:"- S3434",amroth:"- T1981",nimrodel:"- T1981",
+ thranduil:"~F400 -",legolas:"~T100 -",haldir_l:"~T500 -",rumil_l:"~T500 -",orophin:"~T500 -",gildor:"~F100 -",mithrellas:"~T1000 -",idril:"~Y1479 -",voronwe:"~F350 -",
+ /* Edain */
+ beor:"F262 F355",baran:"F289 F380",belen:"F292 -",boron:"F315 F408",boromir_b:"F338 F432",bregor:"F359 F448",andreth:"F361 ~F455",bregolas:"F393 F455",barahir:"F400 F460",baragund:"F420 F460",belegund:"F422 F460",
+ morwen:"F443 ~F501",rian:"F450 F472",beren:"F432 F503",emeldir:"F406 -",
+ marach:"F282 F376",malach:"F307 F398",magor:"F341 F432",hathol:"F365 F446",hador:"F390 F455",galdor:"F417 F462",gloredhel:"F415 F472",hurin:"F441 ~F502",huor:"F444 F472",turin:"F464 F499",lalaith:"F466 F469",nienor:"F473 F499",tuor:"F472 -",
+ haldad:"F315 F375",haldar:"F341 F375",haleth:"F341 F420",haldan:"F366 F451",halmir:"F390 F471",haldir:"F414 F472",hundar:"F418 F472",handir:"F441 F495",brandir:"F465 F499",hunthor:"F467 F499",manthor:"F469 F501",hardang:"F470 F501",
+ dorlas:"- F499",brodda:"- F496",uldor:"- F472",ulfast:"- F472",ulwarth:"- F472",borlach:"- F472",borlad:"- F472",borthand:"- F472",ulfang:"~F410 ~F470",bor:"~F410 -",
+ /* Númenor */
+ vardamir:"S61 S471",tindomiel:"S81 -",manwendil:"S99 -",atanalcar:"S123 -",taramandil:"S192 S603 S442-S590",vardilme:"S203 -",aulendil:"S213 -",nolondil:"S222 -",tarelendil:"S350 S751 S590-S740",earendur_p:"S361 -",mairen:"S377 -",
+ silmarien:"S521 -",isilme:"S532 -",tarmeneldur:"S543 S942 S740-S883",valandil_a:"S630 -",taraldarion:"S700 S1098 S883-S1075",ailinel:"S712 -",almiel:"S729 -",erendis:"S771 S985",soronto:"S799 -",
+ tarancalime:"S873 S1285 S1075-S1280",hallacar:"- S1211",taranarion:"S1003 S1404 S1280-S1394",tarsurion:"S1174 S1574 S1394-S1556",tartelperien:"S1320 S1731 S1556-S1731",tarminastir:"S1474 S1873 S1731-S1869",
+ tarciryatan:"S1634 S2035 S1869-S2029",taratanamir:"S1800 S2221 S2029-S2221",tarancalimon:"S1986 S2386 S2221-S2386",tartelemmaite:"S2136 S2526 S2386-S2526",tarvanimelde:"S2277 S2637 S2526-S2637",herucalmo:"S2286 S2657 S2637-S2657",
+ taralcarin:"S2406 S2737 S2657-S2737",tarcalmacil:"S2516 S2825 S2737-S2825",tarardamin:"S2618 S2899 S2825-S2899",aradunakhor:"S2709 S2962 S2899-S2962",arzimrathon:"S2798 S3033 S2962-S3033",arsakalthor:"S2876 S3102 S3033-S3102",
+ argimilzor:"S2960 S3177 S3102-S3177",tarpalantir:"S3035 S3255 S3177-S3255",gimilkhad:"S3044 S3243",tarmiriel:"S3117 S3319",arpharazon:"S3118 S3319 S3255-S3319",amandil:"- S3316",ciryatur:"~S1640 -",herumor:"~S3300 -",fuinur:"~S3300 -",
+ elendil:"S3119 S3441 S3320-S3441",isildur:"S3209 T2 S3441-T2",anarion:"S3219 S3440",
+ /* Arnor */
+ elendur_i:"S3299 T2",aratan:"S3339 T2",ciryon:"S3379 T2",valandil_k:"S3430 T249",eldacar_a:"T87 T339",arantar:"T185 T435",tarcil:"T280 T515",tarondor_a:"T372 T602",valandur:"T462 T652",elendur_k:"T552 T777",earendur_k:"T640 T861",
+ amlaith:"T726 T946",beleg_k:"T811 T1029",mallor:"T895 T1110",celepharn:"T979 T1191",celebrindor:"T1062 T1272",malvegil:"T1144 T1349",argeleb1:"T1226 T1356",arveleg1:"T1309 T1409",araphor:"T1391 T1589",argeleb2:"T1473 T1670",
+ arvegil:"T1553 T1743",arveleg2:"T1633 T1813",araval:"T1711 T1891",araphant:"T1789 T1964",arvedui:"T1864 T1975",firiel:"T1896 -",aranarth:"T1938 T2106",arahael:"T2012 T2177",aranuir:"T2084 T2247",aravir:"T2156 T2319",
+ aragorn1:"T2227 T2327",araglas:"T2296 T2455",arahad1:"T2365 T2523",aragost:"T2431 T2588",aravorn:"T2497 T2654",arahad2:"T2563 T2719",arassuil:"T2628 T2784",arathorn1:"T2693 T2848",argonui:"T2757 T2912",arador:"T2820 T2930",
+ arathorn2:"T2873 T2933",gilraen:"T2907 T3007",aragorn:"T2931 Q120 T3019-Q120",eldarion:"~Q1 - Q120-",
+ /* Gondor */
+ meneldil:"S3318 T158",cemendur_g:"S3399 T238",earendil_g:"T48 T324",anardil:"T136 T411",ostoher:"T222 T492",romendacil1:"T310 T541",turambar_g:"T397 T667",atanatar1:"T480 T748",siriondil1:"T570 T830",tarannon:"T654 T913",
+ earnil1:"T736 T936",ciryandil:"T820 T1015",hyarmendacil1:"T899 T1149",atanatar2:"T977 T1226",narmacil1:"T1049 T1294",calmacil:"T1058 T1304",romendacil2:"T1126 T1366",valacar:"T1194 T1432",vidumavi:"- T1344",
+ eldacar_g:"T1255 T1490 T1432-T1490",castamir:"T1259 T1447 T1437-T1447",ornendil:"- T1437",aldamir:"T1330 T1540",hyarmendacil2:"T1391 T1621",minardil:"T1454 T1634",telemnar:"T1516 T1636",tarondor_g:"T1577 T1798",
+ telumehtar:"T1632 T1850",narmacil2:"T1684 T1856",calimehtar_k:"T1736 T1936",ondoher:"T1787 T1944",artamir:"- T1944",faramir_p:"- T1944",minohtar:"- T1944",earnil2:"T1883 T2043 T1945-T2043",earnur:"T1928 T2050",
+ angamaite:"~T1570 -",sangahyando:"~T1570 -",
+ pelendur:"T1879 T1998",vorondil:"T1919 T2029",mardil:"T1960 T2080 T2050-T2080",eradan:"T1999 T2116",herion:"T2037 T2148",belegorn:"T2074 T2204",hurin1:"T2124 T2244",turin1:"T2165 T2278",hador_s:"T2245 T2395",barahir_s:"T2290 T2412",
+ dior_s:"T2328 T2435",denethor1:"T2375 T2477",boromir_s:"T2410 T2489",cirion:"T2449 T2567",hallas:"T2480 T2605",hurin2:"T2515 T2628",belecthor1:"T2545 T2655",orodreth_s:"T2576 T2685",ecthelion1:"T2600 T2698",egalmoth_s:"T2626 T2743",
+ beren_s:"T2655 T2763",beregond_s:"T2700 T2811",belecthor2:"T2752 T2872",thorondir:"T2782 T2882",turin2:"T2815 T2914",turgon_s:"T2855 T2953",ecthelion2:"T2886 T2984",denethor2:"T2930 T3019",finduilas_d:"T2950 T2988",
+ boromir:"T2978 T3019",faramir:"T2983 Q82 T3019-Q82",eowyn:"T2995 -",bergil:"T3009 -",beregond_g:"~T2975 -",hurin_ea:"~T1550 -",
+ imrazor:"T1950 T2076",galador:"T2004 T2129",aglahad:"T2827 T2932",angelimir:"T2866 T2977",adrahil2:"T2917 T3010",imrahil:"T2955 Q34",elphir:"T2987 Q67",alphros:"T3017 Q95",lothiriel:"T2999 -",adrahil1:"~T1900 -",
+ /* Northmen and Rohan */
+ vidugavia:"~T1200 -",marhari:"- T1856",marhwini:"~T1830 -",forthwini:"~T1880 -",frumgar:"~T1930 -",fram:"~T1970 -",leod:"T2459 T2501",eorl:"T2485 T2545 T2510-T2545",brego:"T2512 T2570",aldor:"T2544 T2645",baldor:"- T2569",
+ frea:"T2570 T2659",freawine:"T2594 T2680",goldwine:"T2619 T2699",deor:"T2644 T2718",gram:"T2668 T2741",helm:"T2691 T2759",freca:"- T2754",wulf:"- T2759",hama:"- T2759",haleth_r:"- T2758",
+ frealaf:"T2726 T2798 T2759-T2798",brytta:"T2752 T2842",walda:"T2780 T2851",folca:"T2804 T2864",folcwine:"T2830 T2903",folcred:"T2858 T2885",fastred:"T2858 T2885",fengel:"T2870 T2953",thengel:"T2905 T2980",
+ morwen_l:"T2922 -",theoden:"T2948 T3019",elfhild:"- T2978",theodwyn:"T2963 T3002",eomund:"- T3002",theodred:"T2978 T3019",eomer:"T2991 Q63 T3019-Q63",grima:"- T3019",dunhere:"- T3019",erkenbrand:"~T2960 -",
+ felarof:"- T2545",shadowfax:"~T2990 -",girion:"- T2770",bard:"- T2977 T2944-T2977",bain:"- T3007",brand:"- T3019",bard2:"~T2990 -",beorn:"~T2850 -",grimbeorn:"~T2950 -",ghan:"~T2900 -",ghanburi:"~T2950 -",
+ /* Dwarves */
+ durin6:"T1731 T1980",nain1:"T1832 T1981",thrain1:"T1934 T2190",thorin1:"T2035 T2289",gloin_k:"T2136 T2385",oin_k:"T2238 T2488",nain2:"T2338 T2585",dain1:"T2440 T2589",borin:"T2450 T2711",thror:"T2542 T2790",fror:"T2552 T2589",
+ gror:"T2563 T2805",thrain2:"T2644 T2850",thorin2:"T2746 T2941",frerin:"T2751 T2799",dis:"T2760 -",fili:"T2859 T2941",kili:"T2864 T2941",nain_g:"T2665 T2799",dain2:"T2767 T3019",thorin3:"T2866 -",farin:"T2560 T2803",
+ fundin:"T2662 T2799",groin:"T2671 T2923",balin:"T2763 T2994",dwalin:"T2772 Q91",oin:"T2774 T2994",gloin:"T2783 Q15",gimli:"T2879 -",ori:"- T2994",bifur:"~T2780 -",bofur:"~T2780 -",bombur:"~T2780 -",dori:"~T2780 -",nori:"~T2780 -",
+ azaghal:"- F472",mim:"- F502",khim:"- F487",ibun:"~F300 ~F495",telchar:"~F100 -",gamilzirak:"~F50 -",durin1:"~Y1100 -",durin2:"~F300 -",durin3:"~S1500 -",durin4:"~S3300 -",durin5:"~T900 -",durin7:"~Q200 -",
+ /* Hobbits */
+ deagol:"- T2463",smeagol:"~T2430 T3019",bucca:"~T1940 -",gorhendad:"~T2300 -",isumbras:"~T2290 -",gerontius:"T2790 T2920",bilbo:"T2890 -",drogo:"T2908 T2980",primula:"T2920 T2980",gaffer:"T2926 Q7",
+ frodo:"T2968 -",samwise:"T2980 -",meriadoc:"T2982 -",peregrin:"T2990 -",elanor:"T3021 -",faramir_t:"Q9 -",goldilocks:"Q10 -",
+ /* Powers, creatures and trees */
+ saruman:"- T3019",sauron:"- T3019",durinsbane:"- T3019",gothmog:"- F510",draugluin:"- F465",carcharoth:"- F466",glaurung:"~F260 F499",ancalagon:"~F500 F587",scatha:"~T1900 ~T2000",smaug:"~T2500 T2941",melkor:"- F587",
+ balrogs:"- F587",thuringwethil:"- F465",ungoliant:"- ~F100",shelob:"~F500 -",urukhai:"~T2475 -",fellbeasts:"~T3000 T3019",witchking:"~S1800 T3019",khamul:"~S1800 T3019",nazgul7:"~S1800 T3019",beechbone:"- T3019",
+ telperion:"- Y1495",laurelin:"- Y1495",galathilion:"~Y1140 -",celeborn_t:"~Y1200 -",nimloth_t:"~S600 S3280",wt1:"S3320 S3429",wt2:"T2 T1636",wt3:"T1640 T2872",wt4:"T3019 -",tom:"- -",
+ gandalf:"- -",radagast:"- -",alatar:"- -",pallando:"- -"
+};
+const ERA={Y:["Y.T.","Years of the Trees"],F:["F.A.","First Age"],S:["S.A.","Second Age"],T:["T.A.","Third Age"],Q:["Fo.A.","Fourth Age"]};
+const ABS=t=>{const y=+t.slice(1);return t[0]==="Y"?(y-1500)*2:t[0]==="F"?y:t[0]==="S"?590+y:t[0]==="T"?4031+y:7052+y};
+const yr=t=>ERA[t[0]][0]+" "+t.slice(1);
+/* rulers whose reign simply runs from the previous ruler's death to their own */
+[["T2",["meneldil","cemendur_g","earendil_g","anardil","ostoher","romendacil1","turambar_g","atanatar1","siriondil1","tarannon","earnil1","ciryandil","hyarmendacil1","atanatar2","narmacil1","calmacil","romendacil2","valacar"]],
+ ["T1490",["aldamir","hyarmendacil2","minardil","telemnar","tarondor_g","telumehtar","narmacil2","calimehtar_k","ondoher"]],["T2043",["earnur"]],
+ ["T10",["valandil_k","eldacar_a","arantar","tarcil","tarondor_a","valandur","elendur_k","earendur_k","amlaith","beleg_k","mallor","celepharn","celebrindor","malvegil","argeleb1","arveleg1","araphor","argeleb2","arvegil","arveleg2","araval","araphant","arvedui"]],
+ ["T1975",["aranarth","arahael","aranuir","aravir","aragorn1","araglas","arahad1","aragost","aravorn","arahad2","arassuil","arathorn1","argonui","arador","arathorn2"]],
+ ["T2080",["eradan","herion","belegorn","hurin1","turin1","hador_s","barahir_s","dior_s","denethor1","boromir_s","cirion","hallas","hurin2","belecthor1","orodreth_s","ecthelion1","egalmoth_s","beren_s","beregond_s","belecthor2","thorondir","turin2","turgon_s","ecthelion2","denethor2"]],
+ ["T2545",["brego","aldor","frea","freawine","goldwine","deor","gram","helm"]],["T2798",["brytta","walda","folca","folcwine","fengel","thengel","theoden"]],
+ ["T1980",["nain1","thrain1","thorin1","gloin_k","oin_k","nain2","dain1","thror","thrain2","thorin2","dain2"]],["T2977",["bain","brand"]],
+ ["T2129",[]]
+].forEach(([start,ids])=>{let prev=start;ids.forEach(id=>{const d=DT[id].split(" ")[1];DT[id]+=" "+prev+"-"+d;prev=d})});
+N.forEach(n=>{const s=DT[n.id];n.born=n.died=null;if(!s)return;const [b,d,r]=s.split(" ");const txt=[];
+  if(b&&b!=="-"){n.born=ABS(b.replace("~",""));if(b[0]!=="~")txt.push("Born "+yr(b))}
+  if(d&&d!=="-"){n.died=ABS(d.replace("~",""));if(d[0]!=="~"||n.id==="andreth"||n.id==="morwen"||n.id==="hurin")txt.push((n.g==="wild"&&n.sex===""?"Destroyed ":["melkor","sauron"].includes(n.id)?"Overthrown ":"Died ")+(d[0]==="~"?"c. ":"")+yr(d.replace("~","")))}
+  if(r){const [a,z]=r.split("-");txt.push((n.g==="gondor"&&/Steward/.test(n.title)?"Ruled ":"Reigned ")+yr(a)+(z?(z[0]===a[0]?"–"+z.slice(1):" – "+yr(z)):" onward"))}
+  if(txt.length)n.dates=txt.join(" · ")});
+
+const parents={}, kids={}, spouses={}, betrothed={}, fore={}, heirs={};
+N.forEach(n=>{parents[n.id]=[];kids[n.id]=[];spouses[n.id]=[];betrothed[n.id]=[];fore[n.id]=[];heirs[n.id]=[]});
+F.concat(HID).forEach(f=>f.c.forEach(ch=>f.p.forEach(pa=>{parents[ch].push(pa);kids[pa].push(ch)})));
+M.concat(HIDM).forEach(([a,b,t])=>{const m=t==="bet"?betrothed:spouses;m[a].push(b);m[b].push(a)});
+K.forEach(([a,b,t])=>{if((t==="origin"||t==="desc"||t==="descR")&&ID[a]&&ID[a].kind==="person"&&ID[b].kind==="person"){fore[b].push(a);heirs[a].push(b)}});
+FAR.forEach(([a,b])=>{fore[b].push(a);heirs[a].push(b)});
+function siblings(id){const s=new Set();F.concat(HID).forEach(f=>{if(f.c.includes(id))f.c.forEach(x=>x!==id&&s.add(x))});return [...s]}
+
+/* ================= DRAWING ================= */
+const NS="http://www.w3.org/2000/svg";
+const $=s=>document.querySelector(s);
+const svg=$("#svg"), world=$("#world"), gB=$("#blobs"), gE=$("#edges"), gN=$("#nodes"), stage=$("#stage"), card=$("#card");
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+const top_=n=>n.y-n.h/2, bot=n=>n.y+n.h/2;
+function edge(d,cls,ids){const e=el("path",{d,class:"e "+(cls||"")},gE);e._ids=ids;return e}
+const jumps=[];
+const MARK={"Ring of Barahir":"barahir","Ring of Thrór":"thror","Bearer of Vilya":"vilya","Bearer of Nenya":"nenya","Bearer of Narya":"narya","Bearer of the One Ring":"one","One of the Nine":"nine","Bore the Dragon-helm":"helm","Maker of the Dragon-helm":"helm"};
+const FATE={a:"Alive after the War of the Ring",d:"Died during the War of the Ring"};
+const ORD=n=>n+(n%10===1&&n!==11?"st":n%10===2&&n!==12?"nd":n%10===3&&n!==13?"rd":"th");
+
+M.forEach(([a,b,t])=>{let A=ID[a],B=ID[b];if(A.x>B.x)[A,B]=[B,A];
+  const d=t==="under"?`M${A.x},${bot(A)}v12H${B.x}v-12`:`M${A.x+A.w/2},${A.y}H${B.x-B.w/2}`;
+  if(t==="bet")edge(d,"bet",[a,b]);else{edge(d,"m1",[a,b]);edge(d,"m2",[a,b])}});
+F.forEach(f=>{
+  const ps=f.p.map(i=>ID[i]), cs=f.c.map(i=>ID[i]);
+  const bus=f.bus??Math.min(...cs.map(top_))-30;f._bus=bus;
+  if(!ps.length){const xs=cs.map(n=>n.x),cl=f.solid?"":"dot";edge(`M${Math.min(...xs)},${bus}H${Math.max(...xs)}`,cl,f.c);
+    cs.forEach(ch=>edge(`M${ch.x},${bus}V${top_(ch)}`,cl,[ch.id]));return}
+  const sx=ps.length>1?(ps[0].x+ps[1].x)/2:ps[0].x, sy=ps.length>1?ps[0].y:bot(ps[0]);
+  cs.forEach(ch=>{
+    let d;
+    if(f.via)d=`M${sx},${sy}V${f.via[1]}H${f.via[0]}V${bus}H${ch.x}V${top_(ch)}`;
+    else d=Math.abs(ch.x-sx)<1?`M${sx},${sy}V${top_(ch)}`:`M${sx},${sy}V${bus}H${ch.x}V${top_(ch)}`;
+    const e=edge(d,"",null);e._fam=[f.p,ch.id]});
+});
+K.forEach(([a,b,t])=>{
+  const B=ID[b];let x1,y1,ids;
+  if(a.includes("+")){const [u,v]=a.split("+").map(i=>ID[i]);x1=(u.x+v.x)/2;y1=u.y;ids=[u.id,v.id,b]}
+  else{const A=ID[a];x1=A.x;y1=bot(A);ids=[a,b]}
+  let d;
+  if(t==="kin"){const A=ID[a];d=`M${A.x},${top_(A)}V${B.y}H${B.x-B.w/2}`}
+  else if(t==="desc"){const A=ID[a];d=`M${A.x-A.w/2},${A.y}H${B.x}V${top_(B)}`}
+  else if(t==="descR"){const A=ID[a];d=`M${A.x+A.w/2},${A.y}H${B.x}V${top_(B)}`}
+  else if(a==="mahtan"){const x2=B.x-B.w/4,y2=top_(B);d=`M${x1},${y1}C${x1+10},${y1+60} ${x2-70},${y2-60} ${x2},${y2}`}
+  else if(t==="tutor"||t==="create"){const y2=top_(B),ym=(y1+y2)/2;d=`M${x1},${y1}C${x1},${ym} ${B.x},${ym} ${B.x},${y2}`}
+  else{const y2=top_(B),ym=y1+18;d=Math.abs(x1-B.x)<1?`M${x1},${y1}V${y2}`:`M${x1},${y1}V${ym}H${B.x}V${y2}`}
+  edge(d,t==="tutor"?"tutor":t==="create"?"create":"dot",ids);
+});
+N.forEach(n=>{
+  if(n.kind==="person")el("rect",{x:n.x-n.w/2-46,y:n.y-n.h/2-34,width:n.w+92,height:n.h+68,rx:40,class:"blob",style:`--c:var(--g-${n.g})`},gB);
+  const g=el("g",{class:"node "+(n.kind==="clan"?"clan":n.sex)+(n.king?" king":""),tabindex:0,role:"button","aria-label":n.name,style:`--c:var(--g-${n.g})`,"data-id":n.id},gN);
+  el("rect",{x:n.x-n.w/2,y:n.y-n.h/2,width:n.w,height:n.h,rx:n.kind==="clan"?3:5},g);
+  if(n.kind==="clan"){el("text",{x:n.x,y:n.y-2},g).textContent=n.name;el("text",{x:n.x,y:n.y+13,class:"sub"},g).textContent=n.sub}
+  else el("text",{x:n.x,y:n.y+4},g).textContent=n.name.toUpperCase();
+  if(n.fate){const cx=n.x-n.w/2,cy=top_(n),q=7,s_=2;el("path",{class:"fate "+n.fate,d:`M${cx},${cy-q}L${cx+s_},${cy-s_} ${cx+q},${cy} ${cx+s_},${cy+s_} ${cx},${cy+q} ${cx-s_},${cy+s_} ${cx-q},${cy} ${cx-s_},${cy-s_}Z`},g)}
+  (n.tags||[]).map(t=>MARK[t]).filter(Boolean).forEach((m,i)=>el("circle",{cx:n.x+n.w/2-6-11*i,cy:top_(n),r:4.5,class:"mk mk-"+m},g));
+  (n.sil||[]).forEach(([j,o],i)=>{const cx=n.x+n.w/2-7-15*i,cy=bot(n);el("circle",{cx,cy,r:7,class:"sil sil-"+j},g);el("text",{x:cx,y:cy+3,class:"siln"},g).textContent=o});
+  n.el=g;
+});
+J.forEach(([src,dir,to,text])=>{
+  let x,y0,ids,pair=src.includes("+");
+  if(pair){const [u,v]=src.split("+").map(i=>ID[i]);x=(u.x+v.x)/2;y0=u.y;ids=[u.id,v.id]}
+  else{const A=ID[src];x=A.x;y0=dir==="up"?top_(A):bot(A);ids=[src]}
+  let d,tx_,ty_,anchor="middle";
+  if(dir==="down"){const y1=y0+(pair?29:14);d=`M${x},${y0}V${y1}`;tx_=x;ty_=y1+12}
+  else if(dir==="up"){d=`M${x},${y0}V${y0-14}`;tx_=x;ty_=y0-19}
+  else if(dir==="left"){const A=ID[src];d=`M${A.x-A.w/2},${A.y}h-14`;tx_=A.x-A.w/2-18;ty_=A.y+4;anchor="end"}
+  else{const A=ID[src];d=`M${A.x+A.w/2},${A.y}h14`;tx_=A.x+A.w/2+18;ty_=A.y+4;anchor="start"}
+  edge(d,"dot",ids);
+  const t=el("text",{x:tx_,y:ty_,class:"jump","text-anchor":anchor,"data-go":to,tabindex:0,role:"link"},gN);t.textContent=text;t._ids=ids;jumps.push(t);
+});
+NOTES.forEach(([x,y,text,cls])=>{el("text",{x,y,class:"note "+cls,"text-anchor":cls?"start":"middle"},gN).textContent=text});
+
+/* ================= PAN AND ZOOM ================= */
+let tx=0,ty=0,k=1;
+function bbox(list){return {x0:Math.min(...list.map(n=>n.x-n.w/2))-70,x1:Math.max(...list.map(n=>n.x+n.w/2))+70,y0:Math.min(...list.map(top_))-60,y1:Math.max(...list.map(bot))+60}}
+const box=bbox(N);
+function apply(){world.setAttribute("transform",`translate(${tx} ${ty}) scale(${k})`);if(selected&&card.classList.contains("pin"))place(ID[selected]);if(typeof drawMini==="function")drawMini()}
+function fitBox(b,maxK){const W=stage.clientWidth,H=stage.clientHeight;k=Math.min(maxK||3,W/(b.x1-b.x0),H/(b.y1-b.y0));tx=(W-(b.x1+b.x0)*k)/2;ty=(H-(b.y1+b.y0)*k)/2;apply()}
+function home(){const W=stage.clientWidth;if(W<700){k=0.55;tx=W/2-1105*k}else{k=Math.min(0.62,Math.max(0.4,W/3300));tx=W/2-1800*k}ty=40-box.y0*k;apply()}
+function centre(n){k=Math.max(k,0.95);tx=stage.clientWidth/2-n.x*k;ty=stage.clientHeight*0.42-n.y*k;apply()}
+function zoomAt(f,cx,cy){const nk=Math.min(3,Math.max(0.06,k*f));f=nk/k;tx=cx-(cx-tx)*f;ty=cy-(cy-ty)*f;k=nk;apply()}
+const pts=new Map();let dragged=false,pinch=0;
+svg.addEventListener("pointerdown",e=>{pts.set(e.pointerId,{x:e.clientX,y:e.clientY});dragged=false;if(pts.size===2){const [a,b]=[...pts.values()];pinch=Math.hypot(a.x-b.x,a.y-b.y)}});
+window.addEventListener("pointermove",e=>{const p0=pts.get(e.pointerId);if(!p0)return;const dx=e.clientX-p0.x,dy=e.clientY-p0.y;
+  if(pts.size===1){if(!dragged&&Math.hypot(dx,dy)<5)return;dragged=true;svg.classList.add("drag");tx+=dx;ty+=dy;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});hideHover();apply()}
+  else if(pts.size===2){pts.set(e.pointerId,{x:e.clientX,y:e.clientY});const [a,b]=[...pts.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);const r=stage.getBoundingClientRect();
+    if(pinch)zoomAt(d/pinch,(a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top);pinch=d;dragged=true}});
+function up(e){pts.delete(e.pointerId);svg.classList.remove("drag");if(pts.size<2)pinch=0}
+window.addEventListener("pointerup",up);window.addEventListener("pointercancel",up);
+svg.addEventListener("wheel",e=>{e.preventDefault();const r=stage.getBoundingClientRect();zoomAt(Math.exp(-e.deltaY*0.0016),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+$("#zin").onclick=()=>zoomAt(1.3,stage.clientWidth/2,stage.clientHeight/2);
+$("#zout").onclick=()=>zoomAt(1/1.3,stage.clientWidth/2,stage.clientHeight/2);
+$("#zfit").onclick=()=>fitBox(box);
+
+/* ================= CARD ================= */
+let selected=null,groupFocus=null;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function rel(label,ids){if(!ids.length)return"";return `<dt>${label}</dt><dd>${ids.map(i=>`<button type="button" data-go="${i}">${esc(ID[i].name)}</button>`).join("")}</dd>`}
+function fill(n,pinned){
+  card.style.setProperty("--c",`var(--g-${n.g})`);
+  let h=`<button class="x" type="button" aria-label="Close">×</button><h2>${esc(n.name)}</h2>`;
+  if(n.aka)h+=`<p class="aka">${esc(n.aka)}</p>`;
+  h+=`<div class="meta"><span>${esc(GROUPS[n.g][0])}</span>`;
+  if(n.kind==="clan")h+=`<span class="tag">${esc(n.sub)}</span>`;
+  (n.tags||[]).forEach(t=>h+=`<span class="tag">${esc(t)}</span>`);
+  if(n.sil)h+=`<span class="tag">Silmaril: ${[...new Set(n.sil.map(x=>ORD(x[1])))].join(" and ")} to hold it</span>`;
+  if(n.fate)h+=`<span class="tag">${FATE[n.fate]}</span>`;
+  h+=`</div>`;
+  if(n.title)h+=`<p><strong>${esc(n.title)}</strong></p>`;
+  if(n.dates)h+=`<p class="dates">${esc(n.dates)}</p>`;
+  h+=`<p>${esc(n.bio)}</p>`;
+  if(n.kind==="person"){const r_=rel("Parents",parents[n.id])+rel("Forebear",fore[n.id])+rel("Spouse",spouses[n.id])+rel("Beloved",betrothed[n.id])+rel("Siblings",siblings(n.id))+rel("Children",kids[n.id])+rel("Later heirs",heirs[n.id]);
+    if(r_)h+=`<dl>${r_}</dl>`;
+    if(pinned)h+=`<p class="acts"><button type="button" data-rel="${n.id}">How is ${esc(n.name)} related to…?</button></p>`;
+    if(!pinned)h+=`<p class="hint">Select to trace ancestors and descendants.</p>`}
+  card.innerHTML=h;card.classList.remove("rel");card.classList.toggle("pin",!!pinned);card.hidden=false;place(n);
+}
+function place(n){const r_=n.el.getBoundingClientRect(),s=stage.getBoundingClientRect();const cw=card.offsetWidth,ch=card.offsetHeight;
+  let left=r_.right-s.left+14;if(left+cw>s.width-8)left=r_.left-s.left-cw-14;if(left<8)left=Math.max(8,Math.min(s.width-cw-8,r_.left-s.left));
+  let top=Math.max(8,Math.min(s.height-ch-8,r_.top-s.top-12));
+  if(left<r_.right-s.left&&left+cw>r_.left-s.left){top=r_.bottom-s.top+10;if(top+ch>s.height-8)top=Math.max(8,r_.top-s.top-ch-10)}
+  card.style.left=left+"px";card.style.top=top+"px"}
+function hideHover(){if(selected)fill(ID[selected],true);else if(relSet&&relHTML){card.style.setProperty("--c","var(--accent)");card.innerHTML=relHTML;card.classList.add("pin","rel");card.style.left="12px";card.style.top="12px";card.hidden=false}else card.hidden=true}
+function lineage(id){const set=new Set([id]);
+  (function upw(i){parents[i].concat(fore[i]).forEach(p=>{if(!set.has(p)){set.add(p);upw(p)}})})(id);
+  (function down(i){kids[i].concat(heirs[i]).forEach(c=>{if(!set.has(c)){set.add(c);down(c)}})})(id);
+  spouses[id].forEach(s=>set.add(s));betrothed[id].forEach(s=>set.add(s));return set}
+let stubs=[];
+function paint(){
+  let set=null;
+  if(!relSet&&typeof relOver!=="undefined"&&relOver.length){relOver.forEach(e=>e.remove());relOver=[]}
+  if(relSet)set=relSet;
+  else if(selected&&ID[selected].kind==="person")set=lineage(selected);
+  else if(groupFocus)set=new Set(N.filter(n=>n.g===groupFocus).map(n=>n.id));
+  world.classList.toggle("focus",!!set);
+  N.forEach(n=>{n.el.classList.toggle("on",!!set&&set.has(n.id));n.el.classList.toggle("sel",n.id===selected)});
+  gE.querySelectorAll(".e").forEach(e=>{let on=false;if(set){if(e._fam)on=set.has(e._fam[1])&&e._fam[0].some(p=>set.has(p));else if(e._ids)on=e._ids.every(i=>set.has(i))}e.classList.toggle("on",on)});
+  stubs.forEach(e=>e.remove());stubs=[];const seen={};
+  gE.querySelectorAll(".e.on").forEach(e=>{gE.appendChild(e);
+    if(e._fam&&e._fam[0].length===2){const ins=e._fam[0].filter(p=>set.has(p));if(ins.length===1&&!seen[e._fam[0].join()]){seen[e._fam[0].join()]=1;
+      const P=ID[ins[0]],Q=ID[e._fam[0].find(p=>p!==ins[0])],mid=(P.x+Q.x)/2;stubs.push(el("path",{d:`M${P.x+(Q.x>P.x?1:-1)*P.w/2},${P.y}H${mid}`,class:"e on stub"},gE))}}});
+  jumps.forEach(t=>t.classList.toggle("on",!!set&&t._ids.every(i=>set.has(i))));
+  document.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.g===groupFocus&&!selected)));
+}
+function select(id,move){
+  if(relFrom&&id&&id!==relFrom&&ID[id].kind==="person"){const a=relFrom;relFrom=null;showRelation(a,id);setHash(null);return}
+  relSet=null;relHTML="";selected=id;if(id){if(move)centre(ID[id]);fill(ID[id],true)}else card.hidden=true;paint();setHash(id)}
+gN.addEventListener("pointerover",e=>{const g=e.target.closest(".node");if(!g||e.pointerType==="touch"||pts.size)return;fill(ID[g.dataset.id],g.dataset.id===selected)});
+gN.addEventListener("pointerout",e=>{if(e.target.closest(".node")&&e.pointerType!=="touch")hideHover()});
+gN.addEventListener("focusin",e=>{const g=e.target.closest(".node");if(g&&!pts.size)fill(ID[g.dataset.id],g.dataset.id===selected)});
+gN.addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;const j=e.target.closest(".jump"),g=e.target.closest(".node");
+  if(j){e.preventDefault();select(j.dataset.go,true)}else if(g){e.preventDefault();select(g.dataset.id)}});
+svg.addEventListener("click",e=>{if(dragged)return;const j=e.target.closest(".jump");if(j){select(j.dataset.go,true);return}
+  const g=e.target.closest(".node");select(g?(g.dataset.id===selected?null:g.dataset.id):null)});
+card.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.rel)startRelate(b.dataset.rel);else if(b.dataset.go)select(b.dataset.go,true);else select(null)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){relFrom=null;hint.hidden=true;select(null);$("#hits").hidden=true}});
+
+/* ================= KEY AND SEARCH ================= */
+const chips=$("#chips");
+GORDER.forEach(g=>{const b=document.createElement("button");b.type="button";b.className="chip";b.dataset.g=g;b.style.setProperty("--c",`var(--g-${g})`);
+  b.textContent=GROUPS[g][0];b.title=GROUPS[g][1];b.setAttribute("aria-pressed","false");
+  b.onclick=()=>{const off=groupFocus===g&&!selected&&!relSet;groupFocus=off?null:g;selected=null;relSet=null;relHTML="";card.hidden=true;paint();setHash(null);
+    if(!off)fitBox(bbox(N.filter(n=>n.g===g&&n.kind==="person")),1)};chips.appendChild(b)});
+const q=$("#q"),hits=$("#hits");
+const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+function search(){const v=norm(q.value.trim());if(!v){hits.hidden=true;return[]}
+  const res=N.filter(n=>norm(n.name+" "+(n.aka||"")).includes(v)).sort((a,b)=>norm(a.name).indexOf(v)-norm(b.name).indexOf(v)||a.name.length-b.name.length).slice(0,8);
+  hits.innerHTML=res.length?res.map(n=>`<li><button type="button" data-go="${n.id}">${esc(n.name)} <small>${esc(n.title||n.sub||"")}</small></button></li>`).join(""):`<li><button type="button" disabled>No one by that name here</button></li>`;
+  hits.hidden=false;return res}
+q.addEventListener("input",search);
+q.addEventListener("keydown",e=>{if(e.key==="Enter"){const res=search();if(res[0]){select(res[0].id,true);hits.hidden=true;q.blur()}}});
+hits.addEventListener("click",e=>{const b=e.target.closest("button[data-go]");if(b){select(b.dataset.go,true);hits.hidden=true;q.value=""}});
+document.addEventListener("pointerdown",e=>{if(!e.target.closest(".find"))hits.hidden=true});
+
+
+/* ================= TIMELINE ================= */
+const GEN={beor:28,hador:28,haladin:28,easterling:28,numenor:90,arnor:75,gondor:65,rohan:28,hobbit:35,dwarf:100,halfelven:40};
+const LIFE={beor:70,hador:70,haladin:70,easterling:70,numenor:300,arnor:150,gondor:100,rohan:72,hobbit:95,dwarf:250};
+const DEF={valar:-1e6,maia:-1e6,evil:-1e6,wild:-1e6,noldor:-640,vanyar:-700,teleri:-700,sindar:-640,nandor:-600,avari:-900,halfelven:500,beor:420,hador:420,haladin:420,easterling:430,numenor:590+1500,arnor:4031+1500,gondor:4031+1500,rohan:4031+2700,hobbit:4031+2900,dwarf:4031+2700};
+"tata tatie imin iminye enel enelye".split(" ").forEach(id=>ID[id].born=-900);
+(function spans(){
+  const P=N.filter(n=>n.kind==="person");
+  P.forEach(n=>n.t0=n.born);
+  for(let pass=0;pass<40;pass++){let ch=false;P.forEach(n=>{if(n.t0!=null)return;const g=GEN[n.g]||60;
+    const kb=kids[n.id].concat(heirs[n.id]).map(i=>ID[i].t0).filter(v=>v!=null&&v>-1e5);
+    const pb=parents[n.id].map(i=>ID[i].t0).filter(v=>v!=null&&v>-1e5);
+    const sb=spouses[n.id].map(i=>ID[i].t0).filter(v=>v!=null&&v>-1e5);
+    let v=null;if(pb.length)v=Math.max(...pb)+g;else if(kb.length)v=Math.min(...kb)-g;else if(sb.length)v=sb[0];
+    if(v!=null){n.t0=v;ch=true}});if(!ch)break}
+  P.forEach(n=>{if(n.t0==null)n.t0=DEF[n.g];
+    const back=(n.tags||[]).some(t=>t==="Re-embodied");
+    if(n.died!=null&&!back)n.t1=n.died;else if(LIFE[n.g]&&n.fate!=="a")n.t1=n.t0+LIFE[n.g];else if(LIFE[n.g]&&n.fate==="a")n.t1=Math.max(7052+30,n.t0+LIFE[n.g]);else n.t1=Infinity;
+    if(n.t1<n.t0)n.t1=n.t0+1});
+})();
+const TMIN=-900,TMAX=7052+130;
+const tl=$("#tl"),tlab=$("#tlab"),tbar=$("#timebar");let timeOn=false;
+tl.min=TMIN;tl.max=TMAX;tl.value=ABS("T3019");
+function absLabel(a){a=Math.round(a);if(a<1)return "Years of the Trees "+Math.round(1500+a/2);if(a<=590)return "First Age "+a;if(a<=4031)return "Second Age "+(a-590);if(a<=7052)return "Third Age "+(a-4031);return "Fourth Age "+(a-7052)}
+function paintTime(){
+  world.classList.toggle("time",timeOn);const t=+tl.value;let alive=0;
+  N.forEach(n=>{const gone=timeOn&&n.kind==="person"&&(n.t0>t||n.t1<t);n.gone=gone;n.el.classList.toggle("gone",gone);if(timeOn&&n.kind==="person"&&!gone)alive++});
+  gE.querySelectorAll(".e").forEach(e=>{let g=false;if(timeOn){if(e._fam)g=ID[e._fam[1]].gone;else if(e._ids)g=e._ids.some(i=>ID[i]&&ID[i].gone)}e.classList.toggle("gone",g)});
+  tlab.textContent=timeOn?absLabel(t)+" · "+alive+" shown":"";drawMini();
+}
+$("#tbtn").onclick=()=>{timeOn=!timeOn;tbar.hidden=!timeOn;$("#tbtn").setAttribute("aria-pressed",String(timeOn));paintTime()};
+tl.addEventListener("input",paintTime);
+tbar.addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(b){tl.value=ABS(b.dataset.t);paintTime()}});
+
+/* ================= MINI-MAP ================= */
+const mini=$("#mini"),mctx=mini.getContext("2d");let miniQueued=false;
+function drawMini(){if(miniQueued)return;miniQueued=true;requestAnimationFrame(()=>{miniQueued=false;
+  const W=mini.clientWidth,H=mini.clientHeight;if(!W)return;const dpr=window.devicePixelRatio||1;
+  if(mini.width!==Math.round(W*dpr)){mini.width=Math.round(W*dpr);mini.height=Math.round(H*dpr)}
+  mctx.setTransform(dpr,0,0,dpr,0,0);mctx.clearRect(0,0,W,H);
+  const s=Math.min(W/(box.x1-box.x0),H/(box.y1-box.y0)),ox=(W-(box.x1-box.x0)*s)/2-box.x0*s,oy=(H-(box.y1-box.y0)*s)/2-box.y0*s;
+  mini._s=s;mini._ox=ox;mini._oy=oy;
+  const cs=getComputedStyle(document.documentElement),col={};
+  N.forEach(n=>{if(n.kind!=="person")return;col[n.g]=col[n.g]||cs.getPropertyValue("--g-"+n.g).trim();mctx.globalAlpha=n.gone?.15:.9;mctx.fillStyle=col[n.g];
+    mctx.fillRect(n.x*s+ox-Math.max(1.2,n.w*s/2),n.y*s+oy-1.2,Math.max(2.4,n.w*s),2.4)});
+  mctx.globalAlpha=1;mctx.strokeStyle=cs.getPropertyValue("--ink").trim();mctx.lineWidth=1.2;
+  const vx=(-tx/k)*s+ox,vy=(-ty/k)*s+oy,vw=stage.clientWidth/k*s,vh=stage.clientHeight/k*s;
+  mctx.strokeRect(Math.max(.6,vx),Math.max(.6,vy),Math.min(W-1.2,vw),Math.min(H-1.2,vh))})}
+function miniGo(e){const r_=mini.getBoundingClientRect();const wx=(e.clientX-r_.left-mini._ox)/mini._s,wy=(e.clientY-r_.top-mini._oy)/mini._s;
+  tx=stage.clientWidth/2-wx*k;ty=stage.clientHeight/2-wy*k;apply()}
+let miniDown=false;
+mini.addEventListener("pointerdown",e=>{miniDown=true;mini.setPointerCapture(e.pointerId);if(k<0.3)k=0.5;miniGo(e)});
+mini.addEventListener("pointermove",e=>{if(miniDown)miniGo(e)});
+mini.addEventListener("pointerup",()=>miniDown=false);mini.addEventListener("pointercancel",()=>miniDown=false);
+window.addEventListener("resize",drawMini);
+if(window.matchMedia)window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",drawMini);
+
+/* ================= HOW ARE THEY RELATED ================= */
+let relFrom=null,relSet=null,relHTML="",relOver=[];const hint=$("#hint");
+function climb(id){const d=new Map([[id,{n:0,via:null,vague:false}]]),q=[id];
+  while(q.length){const x=q.shift(),dx=d.get(x);
+    parents[x].forEach(p=>{if(!d.has(p)){d.set(p,{n:dx.n+1,via:x,vague:dx.vague});q.push(p)}});
+    fore[x].forEach(p=>{if(!d.has(p)){d.set(p,{n:dx.n+1,via:x,vague:true});q.push(p)}})}
+  return d}
+function blood(a,b){const A=climb(a),B=climb(b);let best=null;
+  A.forEach((va,key)=>{const vb=B.get(key);if(vb){const s=va.n+vb.n;if(!best||s<best.s)best={top:key,s,u:va.n,d:vb.n,vague:va.vague||vb.vague}}});
+  if(!best)return null;
+  const down=(m)=>{const out=[];let x=best.top;while(x!=null){out.push(x);x=m.get(x).via}return out};
+  best.path=down(A).reverse().concat(down(B).slice(1));return best}
+function anyPath(a,b){const prev=new Map([[a,null]]),q=[a];
+  while(q.length){const x=q.shift();if(x===b)break;
+    [].concat(spouses[x],betrothed[x],parents[x],kids[x],fore[x],heirs[x]).forEach(y=>{if(!prev.has(y)){prev.set(y,x);q.push(y)}})}
+  if(!prev.has(b))return null;const out=[];let x=b;while(x!=null){out.push(x);x=prev.get(x)}return out.reverse()}
+const greats=n=>n<=0?"":n<=2?"great-".repeat(n):n+"× great-";
+function kinTerm(u,d,sex,a,b){const mf=(m,f,x)=>sex==="m"?m:sex==="f"?f:x;
+  if(u===0&&d===0)return "the same person as";
+  if(u===0)return d===1?mf("father","mother","parent"):greats(d-2)+mf("grandfather","grandmother","grandparent");
+  if(d===0)return u===1?mf("son","daughter","child"):greats(u-2)+mf("grandson","granddaughter","grandchild");
+  if(u===1&&d===1){const pa=parents[a],pb=parents[b];const half=pa.length>1&&pb.length>1&&pa.filter(p=>pb.includes(p)).length===1;return (half?"half-":"")+mf("brother","sister","sibling")}
+  if(u===1)return greats(d-2)+mf("uncle","aunt","uncle or aunt");
+  if(d===1)return greats(u-2)+mf("nephew","niece","nephew or niece");
+  const deg=Math.min(u,d)-1,rem=Math.abs(u-d);
+  return ORD(deg)+" cousin"+(rem?(rem===1?" once":rem===2?" twice":" "+rem+" times")+" removed":"")}
+function step(x,y){return parents[x].includes(y)?"child of":kids[x].includes(y)?"parent of":spouses[x].includes(y)?"married to":betrothed[x].includes(y)?"beloved of":fore[x].includes(y)?"descendant of":"forebear of"}
+function stepG(x,y){const sx=ID[x].sex,mf=(m,f,n)=>sx==="m"?m:sx==="f"?f:n,t=step(x,y);
+  return t==="child of"?mf("son","daughter","child")+" of":t==="parent of"?mf("father","mother","parent")+" of":t==="married to"?mf("husband","wife","spouse")+" of":t}
+function chainRows(path){const rows=[];
+  for(let i=0;i<path.length;i++){const a=path[i-1],t=path[i],b=path[i+1];
+    if(i>0&&b&&parents[a].includes(t)&&kids[t].includes(b)){const pa=parents[a],pb=parents[b],half=pa.length>1&&pb.length>1&&pa.filter(p=>pb.includes(p)).length===1,sx=ID[a].sex;
+      rows.push([(half?"half-":"")+(sx==="m"?"brother":sx==="f"?"sister":"sibling")+" of",b]);i++;continue}
+    rows.push([i?stepG(a,t):"",t])}
+  return rows}
+const pbtn=i=>`<button type="button" data-go="${i}">${esc(ID[i].name)}</button>`;
+function showRelation(a,b){
+  const A=ID[a],B=ID[b],bl=blood(a,b),any=anyPath(a,b);let h=`<button class="x" type="button" aria-label="Close">×</button><h2>${esc(A.name)} and ${esc(B.name)}</h2>`,path=null;
+  const bloodLine=()=>{if(bl.vague)return bl.u===0?`${esc(A.name)} is a distant forebear of ${esc(B.name)}, through generations the records do not name.`:bl.d===0?`${esc(A.name)} is a distant descendant of ${esc(B.name)}, through generations the records do not name.`:`They are distant kin: both descend from ${esc(ID[bl.top].name)}, through generations the records do not all name.`;
+    return `${esc(A.name)} is ${esc(B.name)}'s ${kinTerm(bl.u,bl.d,A.sex,a,b)}.`};
+  if(any&&any.length===2&&!parents[a].includes(b)&&!kids[a].includes(b)&&!(bl&&bl.s===1)){path=any;
+    h+=`<p><strong>${esc(A.name)} is ${step(a,b)==="married to"?(A.sex==="f"?"the wife of":"the husband of"):step(a,b)} ${esc(B.name)}.</strong></p>`;
+    if(bl)h+=`<p>They are also blood relatives. ${bloodLine()}</p>`}
+  else if(bl&&(!any||bl.u===0||bl.d===0||bl.path.length<=any.length+2)){path=bl.path;h+=`<p><strong>${bloodLine()}</strong></p>`;
+    if(bl.u>0&&bl.d>0)h+=`<p>Nearest shared ancestor: ${pbtn(bl.top)}</p>`}
+  else if(any){path=any;h+=`<p><strong>They are connected through ${any.length-1} steps, by marriage as well as blood.</strong></p>`;
+    if(bl)h+=`<p>They also share an ancestor far back: ${pbtn(bl.top)}.</p>`}
+  else h+=`<p><strong>No family connection is recorded between them.</strong></p><p>They belong to separate trees on the chart.</p>`;
+  if(path){h+=`<ol class="chain">`+chainRows(path).map(([t,x])=>`<li>${t?`<span>${t}</span> `:""}${pbtn(x)}</li>`).join("")+`</ol>`}
+  h+=`<p class="hint">Select any name to leave this comparison.</p>`;
+  selected=null;relOver.forEach(e=>e.remove());relOver=[];relSet=path?new Set(path):new Set([a,b]);
+  if(path)for(let i=1;i<path.length-1;i++){const x=path[i-1],t=path[i],y=path[i+1];if(!(parents[x].includes(t)&&kids[t].includes(y)))continue;
+    const fam=F.find(f=>f._bus!=null&&f.p.length&&f.c.includes(x)&&f.c.includes(y));if(!fam)continue;
+    relSet.delete(t);const X=ID[x],Y=ID[y];const e=edge(`M${X.x},${top_(X)}V${fam._bus}H${Y.x}V${top_(Y)}`,"on",[x,y]);relOver.push(e)}relHTML=h;card.style.setProperty("--c","var(--accent)");card.innerHTML=h;card.classList.add("pin","rel");card.hidden=false;
+  card.style.left="12px";card.style.top="12px";hint.hidden=true;paint();
+  if(path){fitBox(bbox(path.map(i=>ID[i])),1);const W=stage.clientWidth;if(W>820){const pad=card.offsetWidth+24;zoomAt((W-pad)/W,W/2,stage.clientHeight/2);tx+=pad/2;apply()}}}
+function startRelate(id){relFrom=id;relSet=null;relHTML="";hint.innerHTML=`Now select a second person to compare with <strong>${esc(ID[id].name)}</strong> <button type="button" id="hx">Cancel</button>`;hint.hidden=false}
+hint.addEventListener("click",e=>{if(e.target.id==="hx"){relFrom=null;hint.hidden=true}});
+
+/* ================= LINKS TO A PERSON ================= */
+const slug=id=>id.replace(/_/g,"-");
+function setHash(id){try{const want=id?"#"+slug(id):"";if(location.hash!==want&&(want||location.hash))history.replaceState(null,"",want||location.pathname+location.search)}catch(e){try{location.hash=id?slug(id):""}catch(e2){}}}
+function readHash(){const h=decodeURIComponent((location.hash||"").slice(1)).replace(/-/g,"_");const n=ID[h]||ID[h.replace(/_/g,"-")];
+  if(n&&n.id!==selected){selected=n.id;relSet=null;k=Math.max(k,0.95);centre(n);fill(n,true);paint()}}
+window.addEventListener("hashchange",readHash);
+
+home();paint();paintTime();readHash();
+</script>
+
+</body>
+</html>

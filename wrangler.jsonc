@@ -1,0 +1,7 @@
+{
+  // Static site served by Cloudflare Workers static assets. No Worker code yet.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tolkien-legendarium",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./public" }
+}
