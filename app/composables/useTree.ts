@@ -54,6 +54,9 @@ const cardView = computed<
 >(() => {
   const h = state.hover && !state.dragging ? tree.byId[state.hover] : null;
   if (h) return { kind: "person", node: h, pinned: h.id === state.selected };
+  // While "How is X related to…?" waits for its second person, the pinned card steps aside so it cannot cover the
+  // people nearby; the hint bar says what to do. It comes back if the comparison is cancelled.
+  if (state.relFrom) return null;
   if (state.selected) return { kind: "person", node: tree.byId[state.selected]!, pinned: true };
   if (relation.value) return { kind: "relation", relation: relation.value };
   return null;

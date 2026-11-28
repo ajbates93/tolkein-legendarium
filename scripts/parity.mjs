@@ -132,6 +132,11 @@ for (const theme of ["light", "dark"]) {
   for (const p of pp) await p.page.locator("#card .acts button").click();
   [ta, tb] = await both(pp, (p) => p.page.locator("#hint").innerText());
   check(t("comparison hint"), ta.replace(/\s+/g, " ").trim() === tb.replace(/\s+/g, " ").trim(), `${ta} | ${tb}`);
+  // The rebuild moves the pinned card out of the way while the second person is chosen (the legacy page kept it).
+  check(t("card steps aside while choosing the second person"), (await cardText(R)) === null);
+  await R.page.click("#hint button");
+  check(t("Cancel brings the card back"), /Celebrían/.test((await cardText(R)) ?? ""));
+  await R.page.locator("#card .acts button").click();
   for (const p of pp) await p.page.evaluate(([legacy]) => legacy ? null : null, [p.legacy]);
   // Pick the second person through the search box, as a visitor would when they are far apart.
   for (const p of pp) {
