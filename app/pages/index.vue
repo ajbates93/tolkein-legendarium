@@ -42,21 +42,35 @@ const cardColour = computed(() => {
   return v?.kind === "person" ? `var(--g-${v.node.g})` : "var(--accent)";
 });
 
+/** The box as the legacy page measured it: its SVG group, so the fate star and markers count. Stage pixels. */
+function nodeRect(id: string) {
+  const g = T.glyphs.get(id)!, { k, tx, ty } = state.view;
+  let x0 = g.box.x, y0 = g.box.y, x1 = g.box.x + g.box.w, y1 = g.box.y + g.box.h;
+  const grow = (cx: number, cy: number, r: number) => {
+    x0 = Math.min(x0, cx - r); y0 = Math.min(y0, cy - r); x1 = Math.max(x1, cx + r); y1 = Math.max(y1, cy + r);
+  };
+  if (g.fate) grow(g.box.x, g.box.y, 7);
+  for (const m of g.marks) grow(m.cx, m.cy, m.r);
+  for (const s of g.sils) grow(s.cx, s.cy, s.r);
+  return { left: x0 * k + tx, right: x1 * k + tx, top: y0 * k + ty, bottom: y1 * k + ty };
+}
+
 /** Beside the box if there is room, else the other side, else below or above it. Ported from place(). */
 function place() {
   const v = T.cardView.value, el = card.value;
   if (!el || !v) return;
   if (v.kind === "relation") { cardPos.value = { left: 12, top: 12 }; return; }
-  const n = v.node, { k, tx, ty } = state.view, S = state.stage;
-  const r = { left: (n.x - n.w / 2) * k + tx, right: (n.x + n.w / 2) * k + tx, top: (n.y - n.h / 2) * k + ty, bottom: (n.y + n.h / 2) * k + ty };
+  // The legacy page measured the stage's outer box here (borders included), unlike everywhere else.
+  const S = document.getElementById("stage")!.getBoundingClientRect();
+  const r = nodeRect(v.node.id);
   const cw = el.offsetWidth, ch = el.offsetHeight;
   let left = r.right + 14;
-  if (left + cw > S.w - 8) left = r.left - cw - 14;
-  if (left < 8) left = Math.max(8, Math.min(S.w - cw - 8, r.left));
-  let top = Math.max(8, Math.min(S.h - ch - 8, r.top - 12));
+  if (left + cw > S.width - 8) left = r.left - cw - 14;
+  if (left < 8) left = Math.max(8, Math.min(S.width - cw - 8, r.left));
+  let top = Math.max(8, Math.min(S.height - ch - 8, r.top - 12));
   if (left < r.right && left + cw > r.left) {
     top = r.bottom + 10;
-    if (top + ch > S.h - 8) top = Math.max(8, r.top - ch - 10);
+    if (top + ch > S.height - 8) top = Math.max(8, r.top - ch - 10);
   }
   cardPos.value = { left, top };
 }

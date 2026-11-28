@@ -7,8 +7,10 @@ import { useTree } from "../composables/useTree";
 import { buildGlow, draw, hitTest, prepareScene, readTheme, type Glow, type Hit, type Theme } from "../utils/render";
 import { toWorld } from "../utils/viewport";
 import { idFromHash } from "../utils/hash";
+import { useRouter } from "#imports";
 
 const T = useTree();
+const router = useRouter();
 const { state, tree } = T;
 const canvas = ref<HTMLCanvasElement | null>(null);
 const host = ref<HTMLDivElement | null>(null);
@@ -64,13 +66,14 @@ function resize() {
   state.stage = { w, h };
   if (first) {
     T.home();
-    readHash();
+    // During start-up Nuxt briefly rewrites the URL without its #hash, so take the first one from the router.
+    void router.isReady().then(() => readHash(router.currentRoute.value.hash));
   }
   redraw();
 }
 
-function readHash() {
-  const id = idFromHash(location.hash, (i) => i in tree.byId);
+function readHash(hash: string | Event = location.hash) {
+  const id = idFromHash(typeof hash === "string" ? hash : location.hash, (i) => i in tree.byId);
   if (id && id !== state.selected) {
     T.select(id);
     T.centre(id);
