@@ -20,7 +20,18 @@ const pick = (name: string) => process.env[name] ?? vars[name] ?? "";
 export default defineNuxtConfig({
   compatibilityDate: "2026-11-01",
   devtools: { enabled: false },
-  css: ["~/assets/css/main.css"],
+  // Fonts are served from this site (Fontsource packages of the same Google fonts), not fonts.googleapis.com.
+  // The same weights the legacy page loaded: Inter 400/500/600 upright and italic, Marcellus 400.
+  css: [
+    "@fontsource/inter/400.css",
+    "@fontsource/inter/400-italic.css",
+    "@fontsource/inter/500.css",
+    "@fontsource/inter/500-italic.css",
+    "@fontsource/inter/600.css",
+    "@fontsource/inter/600-italic.css",
+    "@fontsource/marcellus/400.css",
+    "~/assets/css/main.css",
+  ],
   app: {
     head: {
       htmlAttrs: { lang: "en" },
@@ -33,12 +44,6 @@ export default defineNuxtConfig({
             "An interactive family tree of every people in Tolkien's legendarium: hover for biographies, trace bloodlines, and ask how any two people are related.",
         },
         { name: "color-scheme", content: "light dark" },
-      ],
-      link: [
-        {
-          rel: "stylesheet",
-          href: "https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap",
-        },
       ],
     },
   },
