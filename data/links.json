@@ -1,0 +1,3698 @@
+{
+ "marriages": [
+  [
+   "tata",
+   "tatie"
+  ],
+  [
+   "imin",
+   "iminye"
+  ],
+  [
+   "enel",
+   "enelye"
+  ],
+  [
+   "miriel",
+   "finwe"
+  ],
+  [
+   "finwe",
+   "indis"
+  ],
+  [
+   "nerdanel",
+   "feanor"
+  ],
+  [
+   "fingolfin",
+   "anaire"
+  ],
+  [
+   "finarfin",
+   "earwen"
+  ],
+  [
+   "eol",
+   "aredhel"
+  ],
+  [
+   "turgon",
+   "elenwe"
+  ],
+  [
+   "amarie",
+   "finrod",
+   "bet"
+  ],
+  [
+   "galadriel",
+   "celeborn"
+  ],
+  [
+   "elwe",
+   "melian"
+  ],
+  [
+   "luthien",
+   "beren"
+  ],
+  [
+   "idril",
+   "tuor"
+  ],
+  [
+   "nimloth",
+   "dior"
+  ],
+  [
+   "earendil",
+   "elwing"
+  ],
+  [
+   "elrond",
+   "celebrian"
+  ],
+  [
+   "gwindor",
+   "finduilas",
+   "bet"
+  ],
+  [
+   "amroth",
+   "nimrodel",
+   "bet"
+  ],
+  [
+   "belemir",
+   "adanel"
+  ],
+  [
+   "emeldir",
+   "barahir"
+  ],
+  [
+   "zimrahin",
+   "malach"
+  ],
+  [
+   "gildis",
+   "hador"
+  ],
+  [
+   "galdor",
+   "hareth"
+  ],
+  [
+   "gloredhel",
+   "haldir"
+  ],
+  [
+   "rian",
+   "huor"
+  ],
+  [
+   "hurin",
+   "morwen"
+  ],
+  [
+   "handir",
+   "beldis"
+  ],
+  [
+   "turin",
+   "nienor",
+   "under"
+  ],
+  [
+   "aerin",
+   "brodda"
+  ],
+  [
+   "elatan",
+   "silmarien"
+  ],
+  [
+   "tarmeneldur",
+   "almarian"
+  ],
+  [
+   "orchaldor",
+   "ailinel"
+  ],
+  [
+   "taraldarion",
+   "erendis"
+  ],
+  [
+   "tarancalime",
+   "hallacar"
+  ],
+  [
+   "herucalmo",
+   "tarvanimelde"
+  ],
+  [
+   "inzilbeth",
+   "argimilzor"
+  ],
+  [
+   "arpharazon",
+   "tarmiriel"
+  ],
+  [
+   "vaire",
+   "mandos"
+  ],
+  [
+   "irmo",
+   "este"
+  ],
+  [
+   "vana",
+   "orome"
+  ],
+  [
+   "nessa",
+   "tulkas"
+  ],
+  [
+   "yavanna",
+   "aule"
+  ],
+  [
+   "manwe",
+   "varda"
+  ],
+  [
+   "osse",
+   "uinen"
+  ],
+  [
+   "tom",
+   "goldberry"
+  ],
+  [
+   "fimbrethil",
+   "treebeard"
+  ],
+  [
+   "arvedui",
+   "firiel"
+  ],
+  [
+   "dirhael",
+   "ivorwen"
+  ],
+  [
+   "arathorn2",
+   "gilraen"
+  ],
+  [
+   "arwen",
+   "aragorn"
+  ],
+  [
+   "tarannon",
+   "beruthiel"
+  ],
+  [
+   "valacar",
+   "vidumavi"
+  ],
+  [
+   "denethor2",
+   "finduilas_d"
+  ],
+  [
+   "faramir",
+   "eowyn"
+  ],
+  [
+   "lothiriel",
+   "eomer"
+  ],
+  [
+   "morwen_l",
+   "thengel"
+  ],
+  [
+   "eomund",
+   "theodwyn"
+  ],
+  [
+   "theoden",
+   "elfhild"
+  ],
+  [
+   "drogo",
+   "primula"
+  ],
+  [
+   "goldilocks",
+   "faramir_t"
+  ]
+ ],
+ "families": [
+  {
+   "p": [
+    "finwe",
+    "miriel"
+   ],
+   "c": [
+    "feanor"
+   ]
+  },
+  {
+   "p": [
+    "finwe",
+    "indis"
+   ],
+   "c": [
+    "fingolfin",
+    "findis",
+    "irime",
+    "finarfin"
+   ],
+   "bus": 360
+  },
+  {
+   "p": [
+    "mahtan"
+   ],
+   "c": [
+    "nerdanel"
+   ]
+  },
+  {
+   "p": [
+    "feanor",
+    "nerdanel"
+   ],
+   "c": [
+    "amras",
+    "amrod",
+    "curufin",
+    "caranthir",
+    "celegorm",
+    "maglor",
+    "maedhros"
+   ],
+   "bus": 480
+  },
+  {
+   "p": [
+    "curufin"
+   ],
+   "c": [
+    "celebrimbor"
+   ]
+  },
+  {
+   "p": [
+    "fingolfin",
+    "anaire"
+   ],
+   "c": [
+    "aredhel",
+    "argon",
+    "fingon",
+    "turgon"
+   ],
+   "bus": 590
+  },
+  {
+   "p": [
+    "eol",
+    "aredhel"
+   ],
+   "c": [
+    "maeglin"
+   ]
+  },
+  {
+   "p": [
+    "turgon",
+    "elenwe"
+   ],
+   "c": [
+    "idril"
+   ]
+  },
+  {
+   "p": [
+    "finarfin",
+    "earwen"
+   ],
+   "c": [
+    "finrod",
+    "angrod",
+    "aegnor",
+    "galadriel"
+   ],
+   "bus": 590
+  },
+  {
+   "p": [
+    "angrod"
+   ],
+   "c": [
+    "orodreth"
+   ]
+  },
+  {
+   "p": [
+    "orodreth"
+   ],
+   "c": [
+    "finduilas",
+    "gilgalad"
+   ],
+   "bus": 820
+  },
+  {
+   "p": [
+    "guilin"
+   ],
+   "c": [
+    "gelmir",
+    "gwindor"
+   ],
+   "bus": 820
+  },
+  {
+   "p": [
+    "aranwe"
+   ],
+   "c": [
+    "voronwe"
+   ]
+  },
+  {
+   "p": [
+    "ingwe"
+   ],
+   "c": [
+    "ingwion"
+   ]
+  },
+  {
+   "p": [
+    "olwe"
+   ],
+   "c": [
+    "earwen"
+   ]
+  },
+  {
+   "p": [],
+   "c": [
+    "olwe",
+    "elmo",
+    "elwe"
+   ],
+   "bus": 255
+  },
+  {
+   "p": [
+    "elmo"
+   ],
+   "c": [
+    "galadhon"
+   ]
+  },
+  {
+   "p": [
+    "galadhon"
+   ],
+   "c": [
+    "celeborn",
+    "galathil"
+   ],
+   "bus": 590
+  },
+  {
+   "p": [
+    "galathil"
+   ],
+   "c": [
+    "nimloth"
+   ]
+  },
+  {
+   "p": [
+    "elwe",
+    "melian"
+   ],
+   "c": [
+    "luthien"
+   ]
+  },
+  {
+   "p": [
+    "luthien",
+    "beren"
+   ],
+   "c": [
+    "dior"
+   ],
+   "bus": 820
+  },
+  {
+   "p": [
+    "dior",
+    "nimloth"
+   ],
+   "c": [
+    "elurin",
+    "elured",
+    "elwing"
+   ],
+   "bus": 940
+  },
+  {
+   "p": [
+    "earendil",
+    "elwing"
+   ],
+   "c": [
+    "elrond",
+    "elros"
+   ],
+   "bus": 1060
+  },
+  {
+   "p": [
+    "galadriel",
+    "celeborn"
+   ],
+   "c": [
+    "celebrian"
+   ],
+   "bus": 1085
+  },
+  {
+   "p": [
+    "elrond",
+    "celebrian"
+   ],
+   "c": [
+    "elladan",
+    "elrohir",
+    "arwen"
+   ],
+   "via": [
+    1300,
+    1200
+   ],
+   "bus": 4770
+  },
+  {
+   "p": [
+    "oropher"
+   ],
+   "c": [
+    "thranduil"
+   ]
+  },
+  {
+   "p": [
+    "thranduil"
+   ],
+   "c": [
+    "legolas"
+   ]
+  },
+  {
+   "p": [
+    "amdir"
+   ],
+   "c": [
+    "amroth"
+   ]
+  },
+  {
+   "p": [
+    "lenwe"
+   ],
+   "c": [
+    "denethor"
+   ]
+  },
+  {
+   "p": [
+    "ithilbor"
+   ],
+   "c": [
+    "saeros"
+   ]
+  },
+  {
+   "p": [
+    "beor"
+   ],
+   "c": [
+    "belen",
+    "baran"
+   ],
+   "bus": 881
+  },
+  {
+   "p": [
+    "baran"
+   ],
+   "c": [
+    "boron",
+    "baranor"
+   ],
+   "bus": 943
+  },
+  {
+   "p": [
+    "belen"
+   ],
+   "c": [
+    "beldir"
+   ]
+  },
+  {
+   "p": [
+    "beldir"
+   ],
+   "c": [
+    "belemir"
+   ]
+  },
+  {
+   "p": [
+    "boron"
+   ],
+   "c": [
+    "boromir_b",
+    "belegor"
+   ],
+   "bus": 1005
+  },
+  {
+   "p": [
+    "baranor"
+   ],
+   "c": [
+    "bereg"
+   ]
+  },
+  {
+   "p": [
+    "belemir",
+    "adanel"
+   ],
+   "c": [
+    "beren1"
+   ]
+  },
+  {
+   "p": [
+    "boromir_b"
+   ],
+   "c": [
+    "bregor",
+    "andreth",
+    "beril"
+   ],
+   "bus": 1067
+  },
+  {
+   "p": [
+    "beren1"
+   ],
+   "c": [
+    "emeldir"
+   ]
+  },
+  {
+   "p": [
+    "bregor"
+   ],
+   "c": [
+    "barahir",
+    "bregolas",
+    "hirwen",
+    "gilwen",
+    "bregil"
+   ],
+   "bus": 1129
+  },
+  {
+   "p": [
+    "bregolas"
+   ],
+   "c": [
+    "baragund",
+    "belegund",
+    "beleth"
+   ],
+   "bus": 1191
+  },
+  {
+   "p": [
+    "marach"
+   ],
+   "c": [
+    "malach",
+    "imlach"
+   ],
+   "bus": 881
+  },
+  {
+   "p": [
+    "malach",
+    "zimrahin"
+   ],
+   "c": [
+    "magor"
+   ],
+   "bus": 943
+  },
+  {
+   "p": [
+    "imlach"
+   ],
+   "c": [
+    "amlach"
+   ]
+  },
+  {
+   "p": [
+    "magor"
+   ],
+   "c": [
+    "hathol"
+   ]
+  },
+  {
+   "p": [
+    "hathol"
+   ],
+   "c": [
+    "hador"
+   ]
+  },
+  {
+   "p": [
+    "hador",
+    "gildis"
+   ],
+   "c": [
+    "galdor",
+    "gloredhel"
+   ],
+   "bus": 1118
+  },
+  {
+   "p": [
+    "galdor",
+    "hareth"
+   ],
+   "c": [
+    "huor",
+    "hurin"
+   ],
+   "bus": 1191
+  },
+  {
+   "p": [
+    "hurin",
+    "morwen"
+   ],
+   "c": [
+    "turin",
+    "lalaith",
+    "nienor"
+   ],
+   "bus": 1253
+  },
+  {
+   "p": [
+    "indor"
+   ],
+   "c": [
+    "aerin"
+   ]
+  },
+  {
+   "p": [
+    "haldad"
+   ],
+   "c": [
+    "haldar",
+    "haleth"
+   ],
+   "bus": 943
+  },
+  {
+   "p": [
+    "haldar"
+   ],
+   "c": [
+    "haldan"
+   ]
+  },
+  {
+   "p": [
+    "haldan"
+   ],
+   "c": [
+    "halmir"
+   ]
+  },
+  {
+   "p": [
+    "halmir"
+   ],
+   "c": [
+    "hareth",
+    "haldir",
+    "hiril",
+    "hundar"
+   ],
+   "bus": 1134
+  },
+  {
+   "p": [
+    "haldir",
+    "gloredhel"
+   ],
+   "c": [
+    "handir"
+   ],
+   "bus": 1191
+  },
+  {
+   "p": [
+    "handir",
+    "beldis"
+   ],
+   "c": [
+    "brandir"
+   ]
+  },
+  {
+   "p": [
+    "hiril"
+   ],
+   "c": [
+    "meleth"
+   ]
+  },
+  {
+   "p": [
+    "meleth"
+   ],
+   "c": [
+    "hunthor",
+    "manthor"
+   ],
+   "bus": 1253
+  },
+  {
+   "p": [
+    "hundar"
+   ],
+   "c": [
+    "hundad"
+   ]
+  },
+  {
+   "p": [
+    "hundad"
+   ],
+   "c": [
+    "hardang"
+   ]
+  },
+  {
+   "p": [
+    "dorlas"
+   ],
+   "c": [
+    "avranc"
+   ]
+  },
+  {
+   "p": [
+    "ulfang"
+   ],
+   "c": [
+    "uldor",
+    "ulfast",
+    "ulwarth"
+   ],
+   "bus": 1055
+  },
+  {
+   "p": [
+    "bor"
+   ],
+   "c": [
+    "borlach",
+    "borlad",
+    "borthand"
+   ],
+   "bus": 1055
+  },
+  {
+   "p": [
+    "elros"
+   ],
+   "c": [
+    "vardamir",
+    "tindomiel",
+    "manwendil",
+    "atanalcar"
+   ],
+   "bus": 1410
+  },
+  {
+   "p": [
+    "vardamir"
+   ],
+   "c": [
+    "taramandil",
+    "vardilme",
+    "aulendil",
+    "nolondil"
+   ],
+   "bus": 1478
+  },
+  {
+   "p": [
+    "taramandil"
+   ],
+   "c": [
+    "tarelendil",
+    "mairen",
+    "earendur_p"
+   ],
+   "bus": 1534
+  },
+  {
+   "p": [
+    "earendur_p"
+   ],
+   "c": [
+    "caliondo"
+   ]
+  },
+  {
+   "p": [
+    "caliondo"
+   ],
+   "c": [
+    "malantur"
+   ]
+  },
+  {
+   "p": [
+    "nolondil"
+   ],
+   "c": [
+    "yavien",
+    "oromendil",
+    "axantur"
+   ],
+   "bus": 1534
+  },
+  {
+   "p": [
+    "axantur"
+   ],
+   "c": [
+    "lindisse",
+    "ardamir",
+    "cemendur"
+   ],
+   "bus": 1590
+  },
+  {
+   "p": [
+    "cemendur"
+   ],
+   "c": [
+    "irilde",
+    "hallatan"
+   ],
+   "bus": 1646
+  },
+  {
+   "p": [
+    "hallatan"
+   ],
+   "c": [
+    "hallacar",
+    "nessanie"
+   ],
+   "bus": 1702
+  },
+  {
+   "p": [
+    "tarelendil"
+   ],
+   "c": [
+    "silmarien",
+    "isilme",
+    "tarmeneldur"
+   ],
+   "bus": 1590
+  },
+  {
+   "p": [
+    "elatan",
+    "silmarien"
+   ],
+   "c": [
+    "valandil_a"
+   ]
+  },
+  {
+   "p": [
+    "veantur"
+   ],
+   "c": [
+    "almarian"
+   ]
+  },
+  {
+   "p": [
+    "hatholdir"
+   ],
+   "c": [
+    "orchaldor"
+   ]
+  },
+  {
+   "p": [
+    "tarmeneldur",
+    "almarian"
+   ],
+   "c": [
+    "ailinel",
+    "almiel",
+    "taraldarion"
+   ],
+   "bus": 1646
+  },
+  {
+   "p": [
+    "orchaldor",
+    "ailinel"
+   ],
+   "c": [
+    "soronto"
+   ]
+  },
+  {
+   "p": [
+    "beregar"
+   ],
+   "c": [
+    "erendis"
+   ],
+   "bus": 1646
+  },
+  {
+   "p": [
+    "taraldarion",
+    "erendis"
+   ],
+   "c": [
+    "tarancalime"
+   ],
+   "bus": 1702
+  },
+  {
+   "p": [
+    "tarancalime",
+    "hallacar"
+   ],
+   "c": [
+    "taranarion"
+   ],
+   "bus": 1758
+  },
+  {
+   "p": [
+    "taranarion"
+   ],
+   "c": [
+    "tarsurion"
+   ]
+  },
+  {
+   "p": [
+    "tarsurion"
+   ],
+   "c": [
+    "tartelperien",
+    "isilmo"
+   ],
+   "bus": 1870
+  },
+  {
+   "p": [
+    "isilmo"
+   ],
+   "c": [
+    "tarminastir"
+   ]
+  },
+  {
+   "p": [
+    "tarminastir"
+   ],
+   "c": [
+    "tarciryatan"
+   ]
+  },
+  {
+   "p": [
+    "tarciryatan"
+   ],
+   "c": [
+    "taratanamir"
+   ]
+  },
+  {
+   "p": [
+    "taratanamir"
+   ],
+   "c": [
+    "tarancalimon"
+   ]
+  },
+  {
+   "p": [
+    "tarancalimon"
+   ],
+   "c": [
+    "tartelemmaite"
+   ]
+  },
+  {
+   "p": [
+    "tartelemmaite"
+   ],
+   "c": [
+    "tarvanimelde"
+   ]
+  },
+  {
+   "p": [
+    "herucalmo",
+    "tarvanimelde"
+   ],
+   "c": [
+    "taralcarin"
+   ],
+   "bus": 2262
+  },
+  {
+   "p": [
+    "taralcarin"
+   ],
+   "c": [
+    "tarcalmacil"
+   ]
+  },
+  {
+   "p": [
+    "tarcalmacil"
+   ],
+   "c": [
+    "tarardamin",
+    "gimilzagar"
+   ],
+   "bus": 2374
+  },
+  {
+   "p": [
+    "tarardamin"
+   ],
+   "c": [
+    "aradunakhor"
+   ]
+  },
+  {
+   "p": [
+    "aradunakhor"
+   ],
+   "c": [
+    "arzimrathon"
+   ]
+  },
+  {
+   "p": [
+    "arzimrathon"
+   ],
+   "c": [
+    "arsakalthor"
+   ]
+  },
+  {
+   "p": [
+    "arsakalthor"
+   ],
+   "c": [
+    "argimilzor"
+   ]
+  },
+  {
+   "p": [
+    "lindorie"
+   ],
+   "c": [
+    "inzilbeth"
+   ],
+   "bus": 2598
+  },
+  {
+   "p": [
+    "inzilbeth",
+    "argimilzor"
+   ],
+   "c": [
+    "gimilkhad",
+    "tarpalantir"
+   ],
+   "bus": 2654
+  },
+  {
+   "p": [
+    "tarpalantir"
+   ],
+   "c": [
+    "tarmiriel"
+   ]
+  },
+  {
+   "p": [
+    "gimilkhad"
+   ],
+   "c": [
+    "arpharazon"
+   ]
+  },
+  {
+   "p": [],
+   "c": [
+    "earendur_l",
+    "lindorie"
+   ],
+   "bus": 2535
+  },
+  {
+   "p": [
+    "numendil"
+   ],
+   "c": [
+    "amandil"
+   ]
+  },
+  {
+   "p": [
+    "amandil"
+   ],
+   "c": [
+    "elendil"
+   ]
+  },
+  {
+   "p": [
+    "elendil"
+   ],
+   "c": [
+    "isildur",
+    "anarion"
+   ],
+   "bus": 2822
+  },
+  {
+   "p": [],
+   "c": [
+    "mandos",
+    "nienna",
+    "irmo"
+   ],
+   "bus": -600,
+   "solid": 1
+  },
+  {
+   "p": [],
+   "c": [
+    "vana",
+    "yavanna"
+   ],
+   "bus": -622,
+   "solid": 1
+  },
+  {
+   "p": [],
+   "c": [
+    "orome",
+    "nessa"
+   ],
+   "bus": -600,
+   "solid": 1
+  },
+  {
+   "p": [],
+   "c": [
+    "melkor",
+    "manwe"
+   ],
+   "bus": -622,
+   "solid": 1
+  },
+  {
+   "p": [],
+   "c": [
+    "gwaihir",
+    "landroval"
+   ],
+   "bus": -283,
+   "solid": 1
+  },
+  {
+   "p": [],
+   "c": [
+    "haldir_l",
+    "rumil_l",
+    "orophin"
+   ],
+   "bus": 525,
+   "solid": 1
+  },
+  {
+   "p": [],
+   "c": [
+    "bofur",
+    "bombur"
+   ],
+   "bus": 2468,
+   "solid": 1
+  },
+  {
+   "p": [],
+   "c": [
+    "dori",
+    "nori",
+    "ori"
+   ],
+   "bus": 2468,
+   "solid": 1
+  },
+  {
+   "p": [
+    "ungoliant"
+   ],
+   "c": [
+    "shelob"
+   ]
+  },
+  {
+   "p": [
+    "ghan"
+   ],
+   "c": [
+    "ghanburi"
+   ]
+  },
+  {
+   "p": [
+    "mim"
+   ],
+   "c": [
+    "ibun",
+    "khim"
+   ]
+  },
+  {
+   "p": [
+    "nain2"
+   ],
+   "c": [
+    "dain1",
+    "borin"
+   ],
+   "bus": 2123
+  },
+  {
+   "p": [
+    "dain1"
+   ],
+   "c": [
+    "thror",
+    "fror",
+    "gror"
+   ],
+   "bus": 2195
+  },
+  {
+   "p": [
+    "thrain2"
+   ],
+   "c": [
+    "thorin2",
+    "dis",
+    "frerin"
+   ],
+   "bus": 2325
+  },
+  {
+   "p": [
+    "dis"
+   ],
+   "c": [
+    "fili",
+    "kili"
+   ],
+   "bus": 2390
+  },
+  {
+   "p": [
+    "farin"
+   ],
+   "c": [
+    "groin",
+    "fundin"
+   ],
+   "bus": 2260
+  },
+  {
+   "p": [
+    "groin"
+   ],
+   "c": [
+    "gloin",
+    "oin"
+   ],
+   "bus": 2325
+  },
+  {
+   "p": [
+    "fundin"
+   ],
+   "c": [
+    "balin",
+    "dwalin"
+   ],
+   "bus": 2325
+  },
+  {
+   "p": [
+    "gaffer"
+   ],
+   "c": [
+    "samwise"
+   ]
+  },
+  {
+   "p": [
+    "drogo",
+    "primula"
+   ],
+   "c": [
+    "frodo"
+   ]
+  },
+  {
+   "p": [
+    "samwise"
+   ],
+   "c": [
+    "elanor",
+    "goldilocks"
+   ],
+   "bus": 3310
+  },
+  {
+   "p": [
+    "peregrin"
+   ],
+   "c": [
+    "faramir_t"
+   ]
+  },
+  {
+   "p": [
+    "isildur"
+   ],
+   "c": [
+    "elendur_i",
+    "aratan",
+    "ciryon",
+    "valandil_k"
+   ],
+   "bus": 2878
+  },
+  {
+   "p": [
+    "arvedui",
+    "firiel"
+   ],
+   "c": [
+    "aranarth"
+   ]
+  },
+  {
+   "p": [
+    "gilbarad"
+   ],
+   "c": [
+    "ivorwen"
+   ]
+  },
+  {
+   "p": [
+    "dirhael",
+    "ivorwen"
+   ],
+   "c": [
+    "gilraen"
+   ],
+   "bus": 4731
+  },
+  {
+   "p": [
+    "arathorn2",
+    "gilraen"
+   ],
+   "c": [
+    "aragorn"
+   ],
+   "bus": 4781
+  },
+  {
+   "p": [
+    "arwen",
+    "aragorn"
+   ],
+   "c": [
+    "eldarion",
+    "daughters"
+   ],
+   "bus": 4841
+  },
+  {
+   "p": [
+    "anarion"
+   ],
+   "c": [
+    "meneldil"
+   ]
+  },
+  {
+   "p": [
+    "siriondil1"
+   ],
+   "c": [
+    "tarannon",
+    "tarciryan"
+   ],
+   "bus": 3331
+  },
+  {
+   "p": [
+    "atanatar2"
+   ],
+   "c": [
+    "narmacil1",
+    "calmacil"
+   ],
+   "bus": 3581
+  },
+  {
+   "p": [
+    "calmacil"
+   ],
+   "c": [
+    "calimehtar_c",
+    "romendacil2"
+   ],
+   "bus": 3631
+  },
+  {
+   "p": [
+    "valacar",
+    "vidumavi"
+   ],
+   "c": [
+    "eldacar_g"
+   ]
+  },
+  {
+   "p": [
+    "eldacar_g"
+   ],
+   "c": [
+    "aldamir",
+    "ornendil"
+   ],
+   "bus": 3781
+  },
+  {
+   "p": [
+    "minardil"
+   ],
+   "c": [
+    "minastan",
+    "telemnar"
+   ],
+   "bus": 3931
+  },
+  {
+   "p": [
+    "telumehtar"
+   ],
+   "c": [
+    "narmacil2",
+    "arciryas"
+   ],
+   "bus": 4081
+  },
+  {
+   "p": [
+    "ondoher"
+   ],
+   "c": [
+    "artamir",
+    "faramir_p"
+   ],
+   "bus": 4231
+  },
+  {
+   "p": [
+    "beregond_g"
+   ],
+   "c": [
+    "bergil",
+    "borlas"
+   ],
+   "bus": 4481
+  },
+  {
+   "p": [
+    "borlas"
+   ],
+   "c": [
+    "berelach"
+   ]
+  },
+  {
+   "p": [
+    "barahir_s"
+   ],
+   "c": [
+    "rian_s",
+    "dior_s"
+   ],
+   "bus": 3481
+  },
+  {
+   "p": [
+    "rian_s"
+   ],
+   "c": [
+    "denethor1"
+   ]
+  },
+  {
+   "p": [
+    "belecthor1"
+   ],
+   "c": [
+    "morwen_s",
+    "orodreth_s"
+   ],
+   "bus": 3831
+  },
+  {
+   "p": [
+    "orodreth_s"
+   ],
+   "c": [
+    "ecthelion1"
+   ]
+  },
+  {
+   "p": [
+    "denethor2",
+    "finduilas_d"
+   ],
+   "c": [
+    "boromir",
+    "faramir"
+   ],
+   "bus": 4381
+  },
+  {
+   "p": [
+    "faramir",
+    "eowyn"
+   ],
+   "c": [
+    "elboron"
+   ]
+  },
+  {
+   "p": [
+    "elboron"
+   ],
+   "c": [
+    "barahir_i"
+   ]
+  },
+  {
+   "p": [
+    "imrazor"
+   ],
+   "c": [
+    "galador",
+    "gilmith"
+   ],
+   "bus": 3031
+  },
+  {
+   "p": [
+    "adrahil2"
+   ],
+   "c": [
+    "finduilas_d",
+    "imrahil"
+   ],
+   "bus": 4331
+  },
+  {
+   "p": [
+    "imrahil"
+   ],
+   "c": [
+    "elphir",
+    "lothiriel"
+   ],
+   "bus": 4381
+  },
+  {
+   "p": [
+    "elphir"
+   ],
+   "c": [
+    "alphros"
+   ]
+  },
+  {
+   "p": [
+    "brego"
+   ],
+   "c": [
+    "eofor",
+    "aldor",
+    "baldor"
+   ],
+   "bus": 3631
+  },
+  {
+   "p": [
+    "gram"
+   ],
+   "c": [
+    "helm",
+    "hild"
+   ],
+   "bus": 3931
+  },
+  {
+   "p": [
+    "helm"
+   ],
+   "c": [
+    "hama",
+    "haleth_r"
+   ],
+   "bus": 3981
+  },
+  {
+   "p": [
+    "hild"
+   ],
+   "c": [
+    "frealaf"
+   ]
+  },
+  {
+   "p": [
+    "folcwine"
+   ],
+   "c": [
+    "folcred",
+    "fengel",
+    "fastred"
+   ],
+   "bus": 4231
+  },
+  {
+   "p": [
+    "morwen_l",
+    "thengel"
+   ],
+   "c": [
+    "theodwyn",
+    "theoden"
+   ],
+   "bus": 4331
+  },
+  {
+   "p": [
+    "eomund",
+    "theodwyn"
+   ],
+   "c": [
+    "eomer"
+   ],
+   "bus": 4381
+  },
+  {
+   "p": [
+    "theoden",
+    "elfhild"
+   ],
+   "c": [
+    "theodred"
+   ]
+  },
+  {
+   "p": [
+    "lothiriel",
+    "eomer"
+   ],
+   "c": [
+    "elfwine"
+   ]
+  },
+  {
+   "p": [
+    "galmod"
+   ],
+   "c": [
+    "grima"
+   ]
+  },
+  {
+   "p": [
+    "freca"
+   ],
+   "c": [
+    "wulf"
+   ]
+  },
+  {
+   "p": [
+    "beorn"
+   ],
+   "c": [
+    "grimbeorn"
+   ]
+  },
+  {
+   "p": [
+    "galathilion"
+   ],
+   "c": [
+    "celeborn_t"
+   ]
+  },
+  {
+   "p": [
+    "celeborn_t"
+   ],
+   "c": [
+    "nimloth_t"
+   ]
+  },
+  {
+   "p": [
+    "nimloth_t"
+   ],
+   "c": [
+    "wt1"
+   ]
+  },
+  {
+   "p": [
+    "wt1"
+   ],
+   "c": [
+    "wt2"
+   ]
+  },
+  {
+   "p": [
+    "wt2"
+   ],
+   "c": [
+    "wt3"
+   ]
+  },
+  {
+   "p": [
+    "wt3"
+   ],
+   "c": [
+    "wt4"
+   ]
+  },
+  {
+   "p": [
+    "durin6"
+   ],
+   "c": [
+    "nain1"
+   ]
+  },
+  {
+   "p": [
+    "nain1"
+   ],
+   "c": [
+    "thrain1"
+   ]
+  },
+  {
+   "p": [
+    "thrain1"
+   ],
+   "c": [
+    "thorin1"
+   ]
+  },
+  {
+   "p": [
+    "thorin1"
+   ],
+   "c": [
+    "gloin_k"
+   ]
+  },
+  {
+   "p": [
+    "gloin_k"
+   ],
+   "c": [
+    "oin_k"
+   ]
+  },
+  {
+   "p": [
+    "oin_k"
+   ],
+   "c": [
+    "nain2"
+   ]
+  },
+  {
+   "p": [
+    "thror"
+   ],
+   "c": [
+    "thrain2"
+   ]
+  },
+  {
+   "p": [
+    "gror"
+   ],
+   "c": [
+    "nain_g"
+   ]
+  },
+  {
+   "p": [
+    "nain_g"
+   ],
+   "c": [
+    "dain2"
+   ]
+  },
+  {
+   "p": [
+    "dain2"
+   ],
+   "c": [
+    "thorin3"
+   ]
+  },
+  {
+   "p": [
+    "borin"
+   ],
+   "c": [
+    "farin"
+   ]
+  },
+  {
+   "p": [
+    "gloin"
+   ],
+   "c": [
+    "gimli"
+   ]
+  },
+  {
+   "p": [
+    "valandil_k"
+   ],
+   "c": [
+    "eldacar_a"
+   ]
+  },
+  {
+   "p": [
+    "eldacar_a"
+   ],
+   "c": [
+    "arantar"
+   ]
+  },
+  {
+   "p": [
+    "arantar"
+   ],
+   "c": [
+    "tarcil"
+   ]
+  },
+  {
+   "p": [
+    "tarcil"
+   ],
+   "c": [
+    "tarondor_a"
+   ]
+  },
+  {
+   "p": [
+    "tarondor_a"
+   ],
+   "c": [
+    "valandur"
+   ]
+  },
+  {
+   "p": [
+    "valandur"
+   ],
+   "c": [
+    "elendur_k"
+   ]
+  },
+  {
+   "p": [
+    "elendur_k"
+   ],
+   "c": [
+    "earendur_k"
+   ]
+  },
+  {
+   "p": [
+    "earendur_k"
+   ],
+   "c": [
+    "amlaith"
+   ]
+  },
+  {
+   "p": [
+    "amlaith"
+   ],
+   "c": [
+    "beleg_k"
+   ]
+  },
+  {
+   "p": [
+    "beleg_k"
+   ],
+   "c": [
+    "mallor"
+   ]
+  },
+  {
+   "p": [
+    "mallor"
+   ],
+   "c": [
+    "celepharn"
+   ]
+  },
+  {
+   "p": [
+    "celepharn"
+   ],
+   "c": [
+    "celebrindor"
+   ]
+  },
+  {
+   "p": [
+    "celebrindor"
+   ],
+   "c": [
+    "malvegil"
+   ]
+  },
+  {
+   "p": [
+    "malvegil"
+   ],
+   "c": [
+    "argeleb1"
+   ]
+  },
+  {
+   "p": [
+    "argeleb1"
+   ],
+   "c": [
+    "arveleg1"
+   ]
+  },
+  {
+   "p": [
+    "arveleg1"
+   ],
+   "c": [
+    "araphor"
+   ]
+  },
+  {
+   "p": [
+    "araphor"
+   ],
+   "c": [
+    "argeleb2"
+   ]
+  },
+  {
+   "p": [
+    "argeleb2"
+   ],
+   "c": [
+    "arvegil"
+   ]
+  },
+  {
+   "p": [
+    "arvegil"
+   ],
+   "c": [
+    "arveleg2"
+   ]
+  },
+  {
+   "p": [
+    "arveleg2"
+   ],
+   "c": [
+    "araval"
+   ]
+  },
+  {
+   "p": [
+    "araval"
+   ],
+   "c": [
+    "araphant"
+   ]
+  },
+  {
+   "p": [
+    "araphant"
+   ],
+   "c": [
+    "arvedui"
+   ]
+  },
+  {
+   "p": [
+    "aranarth"
+   ],
+   "c": [
+    "arahael"
+   ]
+  },
+  {
+   "p": [
+    "arahael"
+   ],
+   "c": [
+    "aranuir"
+   ]
+  },
+  {
+   "p": [
+    "aranuir"
+   ],
+   "c": [
+    "aravir"
+   ]
+  },
+  {
+   "p": [
+    "aravir"
+   ],
+   "c": [
+    "aragorn1"
+   ]
+  },
+  {
+   "p": [
+    "aragorn1"
+   ],
+   "c": [
+    "araglas"
+   ]
+  },
+  {
+   "p": [
+    "araglas"
+   ],
+   "c": [
+    "arahad1"
+   ]
+  },
+  {
+   "p": [
+    "arahad1"
+   ],
+   "c": [
+    "aragost"
+   ]
+  },
+  {
+   "p": [
+    "aragost"
+   ],
+   "c": [
+    "aravorn"
+   ]
+  },
+  {
+   "p": [
+    "aravorn"
+   ],
+   "c": [
+    "arahad2"
+   ]
+  },
+  {
+   "p": [
+    "arahad2"
+   ],
+   "c": [
+    "arassuil"
+   ]
+  },
+  {
+   "p": [
+    "arassuil"
+   ],
+   "c": [
+    "arathorn1"
+   ]
+  },
+  {
+   "p": [
+    "arathorn1"
+   ],
+   "c": [
+    "argonui"
+   ]
+  },
+  {
+   "p": [
+    "argonui"
+   ],
+   "c": [
+    "arador"
+   ]
+  },
+  {
+   "p": [
+    "arador"
+   ],
+   "c": [
+    "arathorn2"
+   ]
+  },
+  {
+   "p": [
+    "meneldil"
+   ],
+   "c": [
+    "cemendur_g"
+   ]
+  },
+  {
+   "p": [
+    "cemendur_g"
+   ],
+   "c": [
+    "earendil_g"
+   ]
+  },
+  {
+   "p": [
+    "earendil_g"
+   ],
+   "c": [
+    "anardil"
+   ]
+  },
+  {
+   "p": [
+    "anardil"
+   ],
+   "c": [
+    "ostoher"
+   ]
+  },
+  {
+   "p": [
+    "ostoher"
+   ],
+   "c": [
+    "romendacil1"
+   ]
+  },
+  {
+   "p": [
+    "romendacil1"
+   ],
+   "c": [
+    "turambar_g"
+   ]
+  },
+  {
+   "p": [
+    "turambar_g"
+   ],
+   "c": [
+    "atanatar1"
+   ]
+  },
+  {
+   "p": [
+    "atanatar1"
+   ],
+   "c": [
+    "siriondil1"
+   ]
+  },
+  {
+   "p": [
+    "tarciryan"
+   ],
+   "c": [
+    "earnil1"
+   ]
+  },
+  {
+   "p": [
+    "earnil1"
+   ],
+   "c": [
+    "ciryandil"
+   ]
+  },
+  {
+   "p": [
+    "ciryandil"
+   ],
+   "c": [
+    "hyarmendacil1"
+   ]
+  },
+  {
+   "p": [
+    "hyarmendacil1"
+   ],
+   "c": [
+    "atanatar2"
+   ]
+  },
+  {
+   "p": [
+    "romendacil2"
+   ],
+   "c": [
+    "valacar"
+   ]
+  },
+  {
+   "p": [
+    "aldamir"
+   ],
+   "c": [
+    "hyarmendacil2"
+   ]
+  },
+  {
+   "p": [
+    "hyarmendacil2"
+   ],
+   "c": [
+    "minardil"
+   ]
+  },
+  {
+   "p": [
+    "minastan"
+   ],
+   "c": [
+    "tarondor_g"
+   ]
+  },
+  {
+   "p": [
+    "tarondor_g"
+   ],
+   "c": [
+    "telumehtar"
+   ]
+  },
+  {
+   "p": [
+    "narmacil2"
+   ],
+   "c": [
+    "calimehtar_k"
+   ]
+  },
+  {
+   "p": [
+    "calimehtar_k"
+   ],
+   "c": [
+    "ondoher"
+   ]
+  },
+  {
+   "p": [
+    "arciryas"
+   ],
+   "c": [
+    "calimmacil"
+   ]
+  },
+  {
+   "p": [
+    "calimmacil"
+   ],
+   "c": [
+    "siriondil2"
+   ]
+  },
+  {
+   "p": [
+    "siriondil2"
+   ],
+   "c": [
+    "earnil2"
+   ]
+  },
+  {
+   "p": [
+    "earnil2"
+   ],
+   "c": [
+    "earnur"
+   ]
+  },
+  {
+   "p": [
+    "pelendur"
+   ],
+   "c": [
+    "vorondil"
+   ]
+  },
+  {
+   "p": [
+    "vorondil"
+   ],
+   "c": [
+    "mardil"
+   ]
+  },
+  {
+   "p": [
+    "mardil"
+   ],
+   "c": [
+    "eradan"
+   ]
+  },
+  {
+   "p": [
+    "eradan"
+   ],
+   "c": [
+    "herion"
+   ]
+  },
+  {
+   "p": [
+    "herion"
+   ],
+   "c": [
+    "belegorn"
+   ]
+  },
+  {
+   "p": [
+    "belegorn"
+   ],
+   "c": [
+    "hurin1"
+   ]
+  },
+  {
+   "p": [
+    "hurin1"
+   ],
+   "c": [
+    "turin1"
+   ]
+  },
+  {
+   "p": [
+    "turin1"
+   ],
+   "c": [
+    "hador_s"
+   ]
+  },
+  {
+   "p": [
+    "hador_s"
+   ],
+   "c": [
+    "barahir_s"
+   ]
+  },
+  {
+   "p": [
+    "denethor1"
+   ],
+   "c": [
+    "boromir_s"
+   ]
+  },
+  {
+   "p": [
+    "boromir_s"
+   ],
+   "c": [
+    "cirion"
+   ]
+  },
+  {
+   "p": [
+    "cirion"
+   ],
+   "c": [
+    "hallas"
+   ]
+  },
+  {
+   "p": [
+    "hallas"
+   ],
+   "c": [
+    "hurin2"
+   ]
+  },
+  {
+   "p": [
+    "hurin2"
+   ],
+   "c": [
+    "belecthor1"
+   ]
+  },
+  {
+   "p": [
+    "egalmoth_s"
+   ],
+   "c": [
+    "beren_s"
+   ]
+  },
+  {
+   "p": [
+    "beren_s"
+   ],
+   "c": [
+    "beregond_s"
+   ]
+  },
+  {
+   "p": [
+    "beregond_s"
+   ],
+   "c": [
+    "belecthor2"
+   ]
+  },
+  {
+   "p": [
+    "belecthor2"
+   ],
+   "c": [
+    "thorondir"
+   ]
+  },
+  {
+   "p": [
+    "thorondir"
+   ],
+   "c": [
+    "turin2"
+   ]
+  },
+  {
+   "p": [
+    "turin2"
+   ],
+   "c": [
+    "turgon_s"
+   ]
+  },
+  {
+   "p": [
+    "turgon_s"
+   ],
+   "c": [
+    "ecthelion2"
+   ]
+  },
+  {
+   "p": [
+    "ecthelion2"
+   ],
+   "c": [
+    "denethor2"
+   ]
+  },
+  {
+   "p": [
+    "aglahad"
+   ],
+   "c": [
+    "angelimir"
+   ]
+  },
+  {
+   "p": [
+    "angelimir"
+   ],
+   "c": [
+    "adrahil2"
+   ]
+  },
+  {
+   "p": [
+    "marhari"
+   ],
+   "c": [
+    "marhwini"
+   ]
+  },
+  {
+   "p": [
+    "marhwini"
+   ],
+   "c": [
+    "forthwini"
+   ]
+  },
+  {
+   "p": [
+    "frumgar"
+   ],
+   "c": [
+    "fram"
+   ]
+  },
+  {
+   "p": [
+    "leod"
+   ],
+   "c": [
+    "eorl"
+   ]
+  },
+  {
+   "p": [
+    "eorl"
+   ],
+   "c": [
+    "brego"
+   ]
+  },
+  {
+   "p": [
+    "aldor"
+   ],
+   "c": [
+    "frea"
+   ]
+  },
+  {
+   "p": [
+    "frea"
+   ],
+   "c": [
+    "freawine"
+   ]
+  },
+  {
+   "p": [
+    "freawine"
+   ],
+   "c": [
+    "goldwine"
+   ]
+  },
+  {
+   "p": [
+    "goldwine"
+   ],
+   "c": [
+    "deor"
+   ]
+  },
+  {
+   "p": [
+    "deor"
+   ],
+   "c": [
+    "gram"
+   ]
+  },
+  {
+   "p": [
+    "frealaf"
+   ],
+   "c": [
+    "brytta"
+   ]
+  },
+  {
+   "p": [
+    "brytta"
+   ],
+   "c": [
+    "walda"
+   ]
+  },
+  {
+   "p": [
+    "walda"
+   ],
+   "c": [
+    "folca"
+   ]
+  },
+  {
+   "p": [
+    "folca"
+   ],
+   "c": [
+    "folcwine"
+   ]
+  },
+  {
+   "p": [
+    "fengel"
+   ],
+   "c": [
+    "thengel"
+   ]
+  },
+  {
+   "p": [
+    "bard"
+   ],
+   "c": [
+    "bain"
+   ]
+  },
+  {
+   "p": [
+    "bain"
+   ],
+   "c": [
+    "brand"
+   ]
+  },
+  {
+   "p": [
+    "brand"
+   ],
+   "c": [
+    "bard2"
+   ]
+  }
+ ],
+ "hiddenFamilies": [
+  {
+   "p": [
+    "huor",
+    "rian"
+   ],
+   "c": [
+    "tuor"
+   ]
+  },
+  {
+   "p": [
+    "tuor",
+    "idril"
+   ],
+   "c": [
+    "earendil"
+   ]
+  },
+  {
+   "p": [
+    "barahir",
+    "emeldir"
+   ],
+   "c": [
+    "beren"
+   ]
+  },
+  {
+   "p": [
+    "baragund"
+   ],
+   "c": [
+    "morwen"
+   ]
+  },
+  {
+   "p": [
+    "belegund"
+   ],
+   "c": [
+    "rian"
+   ]
+  },
+  {
+   "p": [
+    "malach",
+    "zimrahin"
+   ],
+   "c": [
+    "adanel"
+   ]
+  },
+  {
+   "p": [
+    "bregil"
+   ],
+   "c": [
+    "beldis"
+   ]
+  },
+  {
+   "p": [
+    "mithrellas"
+   ],
+   "c": [
+    "galador",
+    "gilmith"
+   ]
+  },
+  {
+   "p": [
+    "eomund",
+    "theodwyn"
+   ],
+   "c": [
+    "eowyn"
+   ]
+  },
+  {
+   "p": [
+    "ondoher"
+   ],
+   "c": [
+    "firiel"
+   ]
+  },
+  {
+   "p": [
+    "vidugavia"
+   ],
+   "c": [
+    "vidumavi"
+   ]
+  }
+ ],
+ "hiddenMarriages": [
+  [
+   "imrazor",
+   "mithrellas"
+  ]
+ ],
+ "links": [
+  [
+   "tata+tatie",
+   "c_noldor",
+   "origin"
+  ],
+  [
+   "imin+iminye",
+   "c_vanyar",
+   "origin"
+  ],
+  [
+   "enel+enelye",
+   "c_teleri",
+   "origin"
+  ],
+  [
+   "c_noldor",
+   "finwe",
+   "origin"
+  ],
+  [
+   "c_vanyar",
+   "ingwe",
+   "origin"
+  ],
+  [
+   "c_teleri",
+   "c_falmari",
+   "origin"
+  ],
+  [
+   "c_teleri",
+   "c_sindar",
+   "origin"
+  ],
+  [
+   "c_teleri",
+   "c_nandor",
+   "origin"
+  ],
+  [
+   "c_falmari",
+   "olwe",
+   "origin"
+  ],
+  [
+   "c_sindar",
+   "elwe",
+   "origin"
+  ],
+  [
+   "c_sindar",
+   "c_falathrim",
+   "origin"
+  ],
+  [
+   "c_falathrim",
+   "cirdan",
+   "origin"
+  ],
+  [
+   "c_nandor",
+   "c_laiquendi",
+   "origin"
+  ],
+  [
+   "c_nandor",
+   "c_silvan",
+   "origin"
+  ],
+  [
+   "c_laiquendi",
+   "lenwe",
+   "origin"
+  ],
+  [
+   "c_avari",
+   "nurwe",
+   "origin"
+  ],
+  [
+   "c_avari",
+   "morwe",
+   "origin"
+  ],
+  [
+   "indis",
+   "ingwe",
+   "kin"
+  ],
+  [
+   "mahtan",
+   "feanor",
+   "tutor"
+  ],
+  [
+   "c_edain",
+   "beor",
+   "origin"
+  ],
+  [
+   "c_edain",
+   "marach",
+   "origin"
+  ],
+  [
+   "c_edain",
+   "haldad",
+   "origin"
+  ],
+  [
+   "c_east",
+   "ulfang",
+   "origin"
+  ],
+  [
+   "c_east",
+   "bor",
+   "origin"
+  ],
+  [
+   "valandil_a",
+   "earendur_l",
+   "origin"
+  ],
+  [
+   "earendur_l",
+   "numendil",
+   "origin"
+  ],
+  [
+   "gimilzagar",
+   "inzilbeth",
+   "origin"
+  ],
+  [
+   "taratanamir",
+   "herucalmo",
+   "desc"
+  ],
+  [
+   "nienna",
+   "gandalf",
+   "tutor"
+  ],
+  [
+   "vana",
+   "arien",
+   "tutor"
+  ],
+  [
+   "orome",
+   "nahar",
+   "tutor"
+  ],
+  [
+   "orome",
+   "alatar",
+   "tutor"
+  ],
+  [
+   "orome",
+   "pallando",
+   "tutor"
+  ],
+  [
+   "orome",
+   "tilion",
+   "tutor"
+  ],
+  [
+   "yavanna",
+   "radagast",
+   "tutor"
+  ],
+  [
+   "aule",
+   "saruman",
+   "tutor"
+  ],
+  [
+   "aule",
+   "sauron",
+   "tutor"
+  ],
+  [
+   "melkor",
+   "sauron",
+   "tutor"
+  ],
+  [
+   "melkor",
+   "gothmog",
+   "tutor"
+  ],
+  [
+   "melkor",
+   "balrogs",
+   "tutor"
+  ],
+  [
+   "melkor",
+   "durinsbane",
+   "tutor"
+  ],
+  [
+   "melkor",
+   "orcs",
+   "tutor"
+  ],
+  [
+   "manwe",
+   "eonwe",
+   "tutor"
+  ],
+  [
+   "manwe",
+   "thorondor",
+   "tutor"
+  ],
+  [
+   "varda",
+   "ilmare",
+   "tutor"
+  ],
+  [
+   "ulmo",
+   "salmar",
+   "tutor"
+  ],
+  [
+   "ulmo",
+   "osse",
+   "tutor"
+  ],
+  [
+   "ulmo",
+   "uinen",
+   "tutor"
+  ],
+  [
+   "yavanna",
+   "treebeard",
+   "create"
+  ],
+  [
+   "melkor",
+   "glaurung",
+   "create"
+  ],
+  [
+   "sauron",
+   "fellbeasts",
+   "create"
+  ],
+  [
+   "draugluin",
+   "carcharoth",
+   "origin"
+  ],
+  [
+   "glaurung",
+   "ancalagon",
+   "origin"
+  ],
+  [
+   "glaurung",
+   "scatha",
+   "origin"
+  ],
+  [
+   "glaurung",
+   "smaug",
+   "origin"
+  ],
+  [
+   "orcs",
+   "urukhai",
+   "origin"
+  ],
+  [
+   "thorondor",
+   "greateagle",
+   "origin"
+  ],
+  [
+   "thorondor",
+   "gwaihir",
+   "origin"
+  ],
+  [
+   "thorondor",
+   "landroval",
+   "origin"
+  ],
+  [
+   "thorondor",
+   "meneldor",
+   "origin"
+  ],
+  [
+   "telperion",
+   "galathilion",
+   "create"
+  ],
+  [
+   "c_men",
+   "c_edain",
+   "origin"
+  ],
+  [
+   "c_men",
+   "c_middle",
+   "origin"
+  ],
+  [
+   "c_men",
+   "c_harad",
+   "origin"
+  ],
+  [
+   "c_men",
+   "c_lossoth",
+   "origin"
+  ],
+  [
+   "c_men",
+   "c_dunland",
+   "origin"
+  ],
+  [
+   "c_men",
+   "c_bree",
+   "origin"
+  ],
+  [
+   "c_men",
+   "c_drue",
+   "origin"
+  ],
+  [
+   "c_drue",
+   "ghan",
+   "origin"
+  ],
+  [
+   "c_dwarves",
+   "durin1",
+   "origin"
+  ],
+  [
+   "c_dwarves",
+   "c_fathers",
+   "origin"
+  ],
+  [
+   "c_fathers",
+   "azaghal",
+   "origin"
+  ],
+  [
+   "c_fathers",
+   "gamilzirak",
+   "origin"
+  ],
+  [
+   "c_fathers",
+   "mim",
+   "origin"
+  ],
+  [
+   "gamilzirak",
+   "telchar",
+   "tutor"
+  ],
+  [
+   "durin1",
+   "durin2",
+   "origin"
+  ],
+  [
+   "durin2",
+   "durin3",
+   "origin"
+  ],
+  [
+   "durin3",
+   "durin4",
+   "origin"
+  ],
+  [
+   "durin4",
+   "durin5",
+   "origin"
+  ],
+  [
+   "durin5",
+   "durin6",
+   "origin"
+  ],
+  [
+   "thorin3",
+   "durin7",
+   "origin"
+  ],
+  [
+   "c_hobbits",
+   "c_stoors",
+   "origin"
+  ],
+  [
+   "c_hobbits",
+   "c_harfoots",
+   "origin"
+  ],
+  [
+   "c_hobbits",
+   "c_fallo",
+   "origin"
+  ],
+  [
+   "c_stoors",
+   "deagol",
+   "origin"
+  ],
+  [
+   "c_stoors",
+   "smeagol",
+   "origin"
+  ],
+  [
+   "c_harfoots",
+   "bucca",
+   "origin"
+  ],
+  [
+   "c_fallo",
+   "isumbras",
+   "origin"
+  ],
+  [
+   "bucca",
+   "gorhendad",
+   "origin"
+  ],
+  [
+   "isumbras",
+   "gerontius",
+   "origin"
+  ],
+  [
+   "gorhendad",
+   "primula",
+   "origin"
+  ],
+  [
+   "gorhendad",
+   "meriadoc",
+   "origin"
+  ],
+  [
+   "gerontius",
+   "bilbo",
+   "origin"
+  ],
+  [
+   "gerontius",
+   "meriadoc",
+   "origin"
+  ],
+  [
+   "gerontius",
+   "peregrin",
+   "origin"
+  ],
+  [
+   "earendur_k",
+   "c_cardolan",
+   "origin"
+  ],
+  [
+   "earendur_k",
+   "c_rhudaur",
+   "origin"
+  ],
+  [
+   "aranarth",
+   "dirhael",
+   "descR"
+  ],
+  [
+   "calimehtar_c",
+   "castamir",
+   "origin"
+  ],
+  [
+   "castamir",
+   "angamaite",
+   "origin"
+  ],
+  [
+   "castamir",
+   "sangahyando",
+   "origin"
+  ],
+  [
+   "calimehtar_k",
+   "minohtar",
+   "desc"
+  ],
+  [
+   "hurin_ea",
+   "pelendur",
+   "origin"
+  ],
+  [
+   "morwen_s",
+   "egalmoth_s",
+   "origin"
+  ],
+  [
+   "adrahil1",
+   "imrazor",
+   "origin"
+  ],
+  [
+   "galador",
+   "aglahad",
+   "origin"
+  ],
+  [
+   "c_northmen",
+   "vidugavia",
+   "origin"
+  ],
+  [
+   "c_northmen",
+   "girion",
+   "origin"
+  ],
+  [
+   "vidugavia",
+   "marhari",
+   "origin"
+  ],
+  [
+   "forthwini",
+   "frumgar",
+   "origin"
+  ],
+  [
+   "fram",
+   "leod",
+   "origin"
+  ],
+  [
+   "eofor",
+   "eomund",
+   "origin"
+  ],
+  [
+   "freawine",
+   "freca",
+   "descR"
+  ],
+  [
+   "girion",
+   "bard",
+   "origin"
+  ],
+  [
+   "felarof",
+   "shadowfax",
+   "origin"
+  ],
+  [
+   "erkenbrand",
+   "dunhere",
+   "origin"
+  ]
+ ],
+ "far": [
+  [
+   "beleth",
+   "beregar"
+  ],
+  [
+   "valandil_a",
+   "lindorie"
+  ],
+  [
+   "gerontius",
+   "frodo"
+  ],
+  [
+   "nahar",
+   "felarof"
+  ]
+ ],
+ "jumps": [
+  [
+   "tuor",
+   "up",
+   "huor",
+   "from Huor & Rían"
+  ],
+  [
+   "huor+rian",
+   "down",
+   "tuor",
+   "to Tuor"
+  ],
+  [
+   "idril+tuor",
+   "down",
+   "earendil",
+   "to Eärendil"
+  ],
+  [
+   "earendil",
+   "up",
+   "tuor",
+   "from Tuor & Idril"
+  ],
+  [
+   "emeldir+barahir",
+   "down",
+   "beren",
+   "to Beren"
+  ],
+  [
+   "beren",
+   "up",
+   "barahir",
+   "from Barahir & Emeldir"
+  ],
+  [
+   "baragund",
+   "down",
+   "morwen",
+   "to Morwen"
+  ],
+  [
+   "morwen",
+   "up",
+   "baragund",
+   "from Baragund"
+  ],
+  [
+   "belegund",
+   "down",
+   "rian",
+   "to Rían"
+  ],
+  [
+   "rian",
+   "up",
+   "belegund",
+   "from Belegund"
+  ],
+  [
+   "zimrahin",
+   "down",
+   "adanel",
+   "to Adanel"
+  ],
+  [
+   "adanel",
+   "up",
+   "malach",
+   "from Malach & Zimrahin"
+  ],
+  [
+   "bregil",
+   "down",
+   "beldis",
+   "to Beldis"
+  ],
+  [
+   "beldis",
+   "up",
+   "bregil",
+   "from Bregil"
+  ],
+  [
+   "beleth",
+   "down",
+   "beregar",
+   "to Beregar"
+  ],
+  [
+   "beregar",
+   "right",
+   "beleth",
+   "from Beleth"
+  ],
+  [
+   "mithrellas",
+   "down",
+   "imrazor",
+   "to Imrazôr of Dol Amroth"
+  ],
+  [
+   "imrazor",
+   "right",
+   "mithrellas",
+   "wed Mithrellas"
+  ],
+  [
+   "eomund+theodwyn",
+   "down",
+   "eowyn",
+   "to Éowyn"
+  ],
+  [
+   "eowyn",
+   "right",
+   "theodwyn",
+   "from Éomund"
+  ],
+  [
+   "ondoher",
+   "left",
+   "firiel",
+   "to Fíriel"
+  ],
+  [
+   "firiel",
+   "up",
+   "ondoher",
+   "from Ondoher"
+  ],
+  [
+   "vidumavi",
+   "right",
+   "vidugavia",
+   "from Vidugavia"
+  ],
+  [
+   "vidugavia",
+   "left",
+   "vidumavi",
+   "to Vidumavi"
+  ],
+  [
+   "telperion",
+   "up",
+   "yavanna",
+   "sung by Yavanna"
+  ],
+  [
+   "c_dwarves",
+   "up",
+   "aule",
+   "made by Aulë"
+  ],
+  [
+   "aule",
+   "up",
+   "durin1",
+   "made the Dwarves"
+  ],
+  [
+   "witchking",
+   "up",
+   "sauron",
+   "enslaved by Sauron"
+  ],
+  [
+   "felarof",
+   "up",
+   "nahar",
+   "of Nahar's line"
+  ],
+  [
+   "nahar",
+   "down",
+   "felarof",
+   "to Felaróf"
+  ],
+  [
+   "eru",
+   "left",
+   "c_men",
+   "the Followers: Men"
+  ],
+  [
+   "eru",
+   "right",
+   "tata",
+   "the Firstborn: Elves"
+  ],
+  [
+   "melian",
+   "up",
+   "vana",
+   "served Vána and Estë"
+  ],
+  [
+   "mahtan",
+   "up",
+   "aule",
+   "pupil of Aulë"
+  ],
+  [
+   "wt1",
+   "right",
+   "isildur",
+   "planted by Isildur"
+  ],
+  [
+   "nimloth_t",
+   "right",
+   "tarpalantir",
+   "the tree of the Kings"
+  ]
+ ]
+}

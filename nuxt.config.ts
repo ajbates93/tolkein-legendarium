@@ -1,5 +1,7 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import { readFileSync } from "node:fs";
+import { validateDataset } from "./shared/data";
+import { dataset } from "./shared/dataset";
 
 // wrangler.jsonc is the single place the public flags are set. The index page is prerendered, so its public
 // runtime config is fixed at build time; read the same values here so the page and the Worker always agree.
@@ -57,5 +59,12 @@ export default defineNuxtConfig({
   },
   typescript: {
     strict: true,
+  },
+  hooks: {
+    // Refuse to build if data/*.json does not match the types in shared/data.ts.
+    "build:before"() {
+      const errs = validateDataset(dataset);
+      if (errs.length) throw new Error("data/*.json is invalid:\n" + errs.slice(0, 20).join("\n"));
+    },
   },
 });

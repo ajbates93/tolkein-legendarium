@@ -1,0 +1,111 @@
+{
+ "groups": {
+  "noldor": [
+   "Noldor",
+   "Deep Elves"
+  ],
+  "vanyar": [
+   "Vanyar",
+   "Fair Elves"
+  ],
+  "teleri": [
+   "Falmari",
+   "Sea-elves of the Teleri"
+  ],
+  "sindar": [
+   "Sindar",
+   "Grey Elves"
+  ],
+  "nandor": [
+   "Nandor & Silvan",
+   "Green and Wood Elves"
+  ],
+  "avari": [
+   "Avari",
+   "The Unwilling"
+  ],
+  "maia": [
+   "Maiar",
+   "Spirits of the Ainur"
+  ],
+  "halfelven": [
+   "Peredhil",
+   "Half-elven"
+  ],
+  "beor": [
+   "House of Bëor",
+   "First House of the Edain"
+  ],
+  "hador": [
+   "House of Hador",
+   "Third House of the Edain"
+  ],
+  "haladin": [
+   "Haladin",
+   "Second House of the Edain"
+  ],
+  "easterling": [
+   "Easterlings & Wild Men",
+   "Easterlings, Haradrim, Drúedain and others"
+  ],
+  "numenor": [
+   "Númenóreans",
+   "Men of Westernesse"
+  ],
+  "arnor": [
+   "Arnor & the Dúnedain",
+   "The northern line of Isildur"
+  ],
+  "gondor": [
+   "Gondor",
+   "Kings, Stewards and Princes"
+  ],
+  "rohan": [
+   "Rohan & Northmen",
+   "Éothéod, Rohan, Dale and the Beornings"
+  ],
+  "dwarf": [
+   "Dwarves",
+   "Durin's Folk and the other houses"
+  ],
+  "hobbit": [
+   "Hobbits",
+   "Halflings of the Shire"
+  ],
+  "valar": [
+   "Valar",
+   "The Powers of Arda"
+  ],
+  "evil": [
+   "Servants of the Enemy",
+   "Creatures of Morgoth and Sauron"
+  ],
+  "wild": [
+   "Trees, Ents & beasts",
+   "Olvar and kelvar, and things unexplained"
+  ]
+ },
+ "order": [
+  "valar",
+  "maia",
+  "evil",
+  "wild",
+  "noldor",
+  "vanyar",
+  "teleri",
+  "sindar",
+  "nandor",
+  "avari",
+  "halfelven",
+  "dwarf",
+  "beor",
+  "hador",
+  "haladin",
+  "easterling",
+  "numenor",
+  "arnor",
+  "gondor",
+  "rohan",
+  "hobbit"
+ ]
+}
