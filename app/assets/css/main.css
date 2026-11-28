@@ -225,3 +225,9 @@ header.top .find input,header.top .find.wide input{width:100%}
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .theme-btn .sun{display:block} :root:not([data-theme="light"]) .theme-btn .moon{display:none} }
 :root[data-theme="light"]{color-scheme:light}
 @media (max-width:640px){ .menu-btn.icon{width:30px} }
+/* Phone card: never past the stage, content scrolls, and the comparison action stays pinned and visible at the
+   bottom above the safe area, so it is never clipped. */
+@media (max-width:640px){
+  #card{max-height:min(55%,calc(100% - 16px));padding-bottom:calc(14px + env(safe-area-inset-bottom,0px));overscroll-behavior:contain}
+  #card .acts{position:sticky;bottom:calc(-14px - env(safe-area-inset-bottom,0px));margin:12px -18px calc(-14px - env(safe-area-inset-bottom,0px));padding:10px 18px calc(10px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--faint)}
+}
