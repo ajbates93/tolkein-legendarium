@@ -127,16 +127,17 @@ footer.bar{padding-block:8px;color:var(--muted);font-size:.76rem;display:flex;fl
 #tree{display:block;width:100%;height:100%;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 #__nuxt{height:100%}
-/* Natural-language search (phase 6). Matches the name search's look. */
-.ask{position:relative;display:flex;flex-wrap:wrap;gap:6px;align-items:center;flex:1 1 100%;min-width:0}
-.ask input{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--faint);border-radius:6px;padding:7px 10px;flex:1 1 260px;min-width:0;max-width:520px}
-.ask>button{font:inherit;font-weight:600;color:var(--surface);background:var(--accent);border:1px solid var(--accent);border-radius:6px;height:34px;padding:0 14px;cursor:pointer}
-.ask>button:disabled{opacity:.55;cursor:default}
+/* The search box with natural-language questions on. Wider, and a popover for the question flow. */
+.find.wide input{width:min(360px,100%)}
+#hits .ask-row button{color:var(--accent);font-weight:600}
+#hits .ask-row q{font-weight:400;color:var(--ink)}
+#hits .ask-row small{float:right;font-weight:400}
+.ask-pop{position:absolute;z-index:31;top:calc(100% + 4px);left:0;width:min(420px,calc(100vw - 32px));padding:10px 12px;background:var(--surface);border:1px solid var(--faint);border-radius:6px;box-shadow:0 8px 24px rgb(0 0 0 / .18);visibility:hidden;pointer-events:none}
+.ask-pop.shown{visibility:visible;pointer-events:auto}
 .ask-widget:empty{display:none}
-.ask-msg{flex:1 1 100%;margin:0;color:var(--muted);font-size:.82rem}
-.ask-choice{position:absolute;z-index:30;top:calc(100% + 4px);left:0;width:min(420px,100%);padding:10px;background:var(--surface);border:1px solid var(--faint);border-radius:6px;box-shadow:0 8px 24px rgb(0 0 0 / .18)}
-.ask-choice p{margin:0 0 6px;font-size:.84rem;color:var(--muted)}
-.ask-choice ul{list-style:none;margin:0;padding:0}
+.ask-widget{margin:6px 0}
+.ask-msg{margin:0;color:var(--muted);font-size:.84rem}
+.ask-choice ul{list-style:none;margin:6px 0 0;padding:0}
 .ask-choice li button{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:none;border:0;padding:6px 8px;border-radius:4px;cursor:pointer}
 .ask-choice li button:hover,.ask-choice li button:focus-visible{background:color-mix(in srgb,var(--accent) 16%,transparent);outline:none}
 .ask-choice small{color:var(--muted)}

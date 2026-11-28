@@ -1,38 +1,10 @@
 <script setup lang="ts">
 // The page shell. Markup and ids follow the legacy page so its CSS applies unchanged.
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { computed, nextTick, ref, watch } from "vue";
 import { useTree } from "../composables/useTree";
-import { searchNames } from "../utils/search";
-import type { TreeNode } from "../utils/tree";
 
 const T = useTree();
 const { state, tree } = T;
-const config = useRuntimeConfig();
-const searchOn = computed(() => config.public.searchEnabled === true);
-
-// ---------- name search ----------
-const q = ref("");
-const hitsOpen = ref(false);
-const hits = computed(() => searchNames(tree.nodes, q.value));
-function onSearch() { hitsOpen.value = !!q.value.trim(); }
-function onSearchKey(e: KeyboardEvent) {
-  if (e.key !== "Enter") return;
-  onSearch();
-  const first = hits.value[0];
-  if (first) {
-    T.select(first.id, true);
-    hitsOpen.value = false;
-    (e.target as HTMLInputElement).blur();
-  }
-}
-function pickHit(id: string) {
-  T.select(id, true);
-  hitsOpen.value = false;
-  q.value = "";
-}
-const sub = (n: TreeNode) => (n.kind === "person" ? n.title ?? "" : n.sub);
-function onDocDown(e: PointerEvent) { if (!(e.target as Element).closest?.(".find")) hitsOpen.value = false; }
-function onDocKey(e: KeyboardEvent) { if (e.key === "Escape") hitsOpen.value = false; }
 
 // ---------- card ----------
 const card = ref<HTMLElement | null>(null);
@@ -88,14 +60,6 @@ function cancelRelate() { state.relFrom = null; }
 
 function toggleTime() { state.timeOn = !state.timeOn; }
 
-onMounted(() => {
-  document.addEventListener("pointerdown", onDocDown);
-  document.addEventListener("keydown", onDocKey);
-});
-onBeforeUnmount(() => {
-  document.removeEventListener("pointerdown", onDocDown);
-  document.removeEventListener("keydown", onDocKey);
-});
 </script>
 
 <template>
@@ -104,15 +68,7 @@ onBeforeUnmount(() => {
       <h1>Peoples of Middle-earth</h1>
       <p class="lede">From the Music of the Ainur to the Fourth Age. Hover a name for its story; select it to trace the bloodline. Select a people to jump to it.</p>
       <div class="tools">
-        <div class="find">
-          <input id="q" v-model="q" type="search" placeholder="Find a name…" autocomplete="off" aria-label="Find a name" @input="onSearch" @keydown="onSearchKey">
-          <ul v-if="hitsOpen" id="hits">
-            <li v-for="n in hits" :key="n.id">
-              <button type="button" @click="pickHit(n.id)">{{ n.name }} <small>{{ sub(n) }}</small></button>
-            </li>
-            <li v-if="!hits.length"><button type="button" disabled>No one by that name here</button></li>
-          </ul>
-        </div>
+        <SearchBox />
         <div class="zoom">
           <button id="zout" type="button" aria-label="Zoom out" @click="T.zoomBy(1 / 1.3)">−</button>
           <button id="zin" type="button" aria-label="Zoom in" @click="T.zoomBy(1.3)">+</button>
@@ -120,7 +76,6 @@ onBeforeUnmount(() => {
           <button id="tbtn" type="button" :aria-pressed="state.timeOn" @click="toggleTime">Timeline</button>
         </div>
       </div>
-      <AskBox v-if="searchOn" />
     </header>
     <div class="bar key">
       <div id="chips" class="chiprow">
