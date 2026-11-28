@@ -10,6 +10,9 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const url = process.argv[2] ?? "http://localhost:8787/";
 const fpsOnly = process.argv.includes("--fps-only");
+// Device pixel ratio for the frame-rate test; phones and most laptops are 2 or 3.
+const dprArg = process.argv.indexOf("--dpr");
+const fpsDpr = dprArg > 0 ? +process.argv[dprArg + 1] : 1;
 const outDir = resolve(root, "tests/screenshots/out");
 const legacyUrl = pathToFileURL(resolve(root, "legacy/index.html")).href;
 
@@ -23,8 +26,8 @@ const REGIONS = {
 
 const browser = await chromium.launch();
 
-async function open(theme, target) {
-  const ctx = await browser.newContext({ viewport: { width: 1400, height: 900 }, colorScheme: theme, deviceScaleFactor: 1 });
+async function open(theme, target, dpr = 1) {
+  const ctx = await browser.newContext({ viewport: { width: 1400, height: 900 }, colorScheme: theme, deviceScaleFactor: dpr });
   const page = await ctx.newPage();
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e)));
@@ -47,7 +50,7 @@ async function fps(page, legacy) {
       else { const v = window.__tree.state.view; window.__tree.setView({ ...v, tx: v.tx + dx, ty: v.ty + dy }); }
     };
     // Fit the whole tree first: the heaviest case, everything on screen.
-    if (legacy) fitBox(box); else window.__tree.fitAll();
+    if (legacy) fitBox(box); else { window.__tree.fitAll(); window.__tree.state.dragging = true; }
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
     const start = performance.now();
     let last = start, i = 0;
@@ -59,6 +62,7 @@ async function fps(page, legacy) {
       };
       requestAnimationFrame(step);
     });
+    if (!legacy) window.__tree.state.dragging = false;
     frames.shift();
     const sorted = [...frames].sort((a, b) => a - b);
     return { fps: frames.length / ((last - start) / 1000), p95: sorted[Math.floor(sorted.length * 0.95)] };
@@ -69,8 +73,8 @@ async function fps(page, legacy) {
 
 const report = [];
 for (const theme of fpsOnly ? ["light"] : ["light", "dark"]) {
-  const L = await open(theme, legacyUrl);
-  const R = await open(theme, url);
+  const L = await open(theme, legacyUrl, fpsOnly ? fpsDpr : 1);
+  const R = await open(theme, url, fpsOnly ? fpsDpr : 1);
   if (R.errors.length) console.error("Rebuild page errors:", R.errors);
   const sizes = await Promise.all([
     L.page.evaluate(() => [stage.clientWidth, stage.clientHeight]),
@@ -80,7 +84,7 @@ for (const theme of fpsOnly ? ["light"] : ["light", "dark"]) {
 
   if (theme === "light") {
     const fl = await fps(L.page, true), fr = await fps(R.page, false);
-    console.log(`Panning the whole tree, CPU throttled 4x: legacy ${fl.fps.toFixed(1)} fps (p95 frame ${fl.p95.toFixed(1)} ms), rebuild ${fr.fps.toFixed(1)} fps (p95 frame ${fr.p95.toFixed(1)} ms)`);
+    console.log(`Panning the whole tree at ${fpsOnly ? fpsDpr : 1}x pixel density, CPU throttled 4x: legacy ${fl.fps.toFixed(1)} fps (p95 frame ${fl.p95.toFixed(1)} ms), rebuild ${fr.fps.toFixed(1)} fps (p95 frame ${fr.p95.toFixed(1)} ms)`);
   }
   if (fpsOnly) continue;
 

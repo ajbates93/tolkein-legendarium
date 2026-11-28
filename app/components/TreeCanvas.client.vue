@@ -30,9 +30,13 @@ function redraw() {
   requestAnimationFrame(() => {
     queued = false;
     if (!ctx || !theme || !state.stage.w) return;
+    // While the tree is moving, draw at 1x density: on high-density screens painting every device pixel is the main
+    // cost, and nobody reads text mid-drag. The sharp frame is drawn as soon as the gesture ends.
+    const scale = state.dragging ? Math.min(dpr, 1) : dpr;
+    sizeBacking(scale);
     const rel = T.relation.value;
     draw(ctx, scene, theme, glow, {
-      view: state.view, w: state.stage.w, h: state.stage.h, dpr,
+      view: state.view, w: state.stage.w, h: state.stage.h, dpr: scale,
       lit: T.litState.value, overlays: rel ? overlayPaths.value : [], gone: T.gone.value,
       selected: state.selected, hover: state.dragging ? null : state.hover, hoverJump: hoverJump.value,
     });
@@ -54,6 +58,11 @@ watch(
 );
 
 // ---------- size ----------
+/** Size the canvas's backing store for a pixel density, only when it changes. */
+function sizeBacking(scale: number) {
+  const c = canvas.value!, W = Math.round(state.stage.w * scale), H = Math.round(state.stage.h * scale);
+  if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
+}
 function resize() {
   const el = host.value!, c = canvas.value!;
   const w = el.clientWidth, h = el.clientHeight;
@@ -129,6 +138,7 @@ function onMove(e: PointerEvent) {
     }
     pinch = d;
     dragged = true;
+    state.dragging = true;
   }
 }
 function onUp(e: PointerEvent) {
