@@ -9,6 +9,8 @@
   "main": ".output/server/index.mjs",
   "assets": { "directory": ".output/public", "binding": "ASSETS" },
   "observability": { "enabled": true },
+  // Served at the custom domain; the workers.dev address and version previews keep working too.
+  "routes": [{ "pattern": "thelegendarium.app", "custom_domain": true }],
   "vars": {
     // Kill switch for the natural-language search. "false" hides the box and makes /api/ask return 404.
     // nuxt.config.ts reads these at build time too, so a change needs a rebuild and redeploy: npm run deploy.

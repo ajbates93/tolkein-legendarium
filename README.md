@@ -6,7 +6,7 @@ Hover a name for a short biography and dates. Select it to trace ancestors and d
 
 ## How it is built
 
-The site is a Nuxt 4 app deployed as one Cloudflare Worker. The page is prerendered and served as a static asset; the same Worker runs the one API route, `/api/ask`, behind the natural-language search box.
+The site is a Nuxt 4 app deployed as one Cloudflare Worker, live at https://thelegendarium.app (custom domain, set in `wrangler.jsonc`; the workers.dev address still works). The page is prerendered and served as a static asset; the same Worker runs the one API route, `/api/ask`, behind the natural-language search box.
 
 The tree is drawn on a single `<canvas>`. Everything it draws, and every answer it gives, comes from pure functions in `app/utils/` that were ported from the original single-file page and are tested against a recording of that page's behaviour. The data lives in `data/*.json` with hand-placed coordinates; `shared/data.ts` holds its types and a validator that runs before every build.
 

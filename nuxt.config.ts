@@ -18,7 +18,7 @@ const vars = wranglerVars();
 const pick = (name: string) => process.env[name] ?? vars[name] ?? "";
 
 // Social cards need absolute URLs. Change this if the site moves to a custom domain.
-const SITE_URL = "https://tolkien-legendarium.ajbates93.workers.dev";
+const SITE_URL = "https://thelegendarium.app";
 const OG_DESCRIPTION = "An interactive family tree of every people in Tolkien's legendarium. Trace bloodlines and ask how any two people are related.";
 
 export default defineNuxtConfig({
