@@ -170,6 +170,59 @@ function onBlur(id: string) {
   if (state.hover === id) state.hover = null;
 }
 
+// The canvas itself is one tab stop. Arrow keys move between people by position; Enter selects.
+const kbFocus = ref<string | null>(null);
+function nearestToCentre(): string {
+  const v = state.view, cx = (state.stage.w / 2 - v.tx) / v.k, cy = (state.stage.h / 2 - v.ty) / v.k;
+  let best = tree.nodes[0]!.id, d = Infinity;
+  for (const n of tree.nodes) {
+    const dn = Math.hypot(n.x - cx, n.y - cy);
+    if (dn < d) { d = dn; best = n.id; }
+  }
+  return best;
+}
+/** The closest box in a direction, favouring boxes in line: rows for left and right, generations for up and down. */
+function neighbour(id: string, key: string): string | null {
+  const a = tree.byId[id]!;
+  let best: string | null = null, score = Infinity;
+  for (const n of tree.nodes) {
+    if (n.id === id) continue;
+    const dx = n.x - a.x, dy = n.y - a.y;
+    const [along, across] = key === "ArrowRight" ? [dx, dy] : key === "ArrowLeft" ? [-dx, dy] : key === "ArrowDown" ? [dy, dx] : [-dy, dx];
+    if (along <= 1) continue;
+    const s = along + 3 * Math.abs(across);
+    if (s < score) { score = s; best = n.id; }
+  }
+  return best;
+}
+function focusNode(id: string) {
+  kbFocus.value = id;
+  onFocus(id);
+}
+function onCanvasFocus() {
+  if (pts.size) return;
+  focusNode(kbFocus.value ?? state.selected ?? nearestToCentre());
+}
+function onCanvasBlur() {
+  if (kbFocus.value && state.hover === kbFocus.value) state.hover = null;
+}
+function onCanvasKey(e: KeyboardEvent) {
+  const cur = kbFocus.value ?? state.selected ?? nearestToCentre();
+  if (e.key.startsWith("Arrow")) {
+    e.preventDefault();
+    const next = neighbour(cur, e.key);
+    if (next) focusNode(next);
+  } else if (e.key === "Enter" || e.key === " ") {
+    e.preventDefault();
+    T.select(cur);
+    focusNode(cur);
+  } else if (e.key === "+" || e.key === "=") {
+    T.zoomBy(1.3);
+  } else if (e.key === "-") {
+    T.zoomBy(1 / 1.3);
+  }
+}
+
 // ---------- lifecycle ----------
 let ro: ResizeObserver | null = null, mo: MutationObserver | null = null;
 const mq = typeof window !== "undefined" ? window.matchMedia("(prefers-color-scheme: dark)") : null;
@@ -212,17 +265,24 @@ onBeforeUnmount(() => {
     <canvas
       id="tree"
       ref="canvas"
-      role="img"
-      aria-label="Family tree of the peoples of Middle-earth"
+      tabindex="0"
+      role="application"
+      aria-roledescription="family tree"
+      aria-label="Family tree of the peoples of Middle-earth. Arrow keys move between people, Enter selects, plus and minus zoom, Escape clears."
       :style="{ cursor }"
+      @focus="onCanvasFocus"
+      @blur="onCanvasBlur"
+      @keydown="onCanvasKey"
       @pointerdown="onDown"
       @pointerleave="onLeave"
       @wheel="onWheel"
     />
+    <!-- For screen readers' reading mode. Out of the tab order: the canvas is the one tab stop. -->
     <ul class="sr-only" aria-label="People on the tree">
       <li v-for="n in people" :key="n.id">
         <button
           type="button"
+          tabindex="-1"
           :data-id="n.id"
           @focus="onFocus(n.id)"
           @blur="onBlur(n.id)"
@@ -232,7 +292,7 @@ onBeforeUnmount(() => {
         </button>
       </li>
       <li v-for="(j, i) in T.jumps" :key="'j' + i">
-        <button type="button" @click="T.select(j.go, true)">{{ j.text }}</button>
+        <button type="button" tabindex="-1" @click="T.select(j.go, true)">{{ j.text }}</button>
       </li>
     </ul>
   </div>

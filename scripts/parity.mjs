@@ -219,6 +219,20 @@ for (const theme of ["light", "dark"]) {
   await R.page.keyboard.press("Enter");
   await R.page.waitForTimeout(150);
   check(t("keyboard Enter selects"), (await R.page.evaluate(() => location.hash)) === "#frodo");
+  // The tree is one tab stop; arrow keys move between people.
+  const tabStops = await R.page.evaluate(() => [...document.querySelectorAll("#stage [tabindex], #stage button, #stage canvas")].filter((e) => e.tabIndex >= 0 && !e.closest("#card")).length);
+  check(t("tree is a single tab stop"), tabStops === 1, String(tabStops));
+  await R.page.evaluate(() => window.__tree.select("frodo"));
+  await R.page.focus("#tree");
+  await R.page.keyboard.press("ArrowUp");
+  const up = await R.page.evaluate(() => window.__tree.state.hover);
+  await R.page.keyboard.press("ArrowDown");
+  const back = await R.page.evaluate(() => window.__tree.state.hover);
+  await R.page.keyboard.press("ArrowRight");
+  const right = await R.page.evaluate(() => window.__tree.state.hover);
+  check(t("arrow keys move between people"), ["drogo", "primula"].includes(up) && back === "frodo" && !!right && right !== "frodo", `${up} ${back} ${right}`);
+  await R.page.keyboard.press("Enter");
+  check(t("Enter on the tree selects the focused person"), (await R.page.evaluate(() => window.__tree.state.selected)) === right);
 
   check(t("no page errors"), pp.every((p) => !p.errors.length), pp.map((p) => p.errors.join("; ")).join(" | "));
   await both(pp, (p) => p.ctx.close());

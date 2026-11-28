@@ -130,6 +130,7 @@ footer.bar{padding-block:8px;color:var(--muted);font-size:.76rem;display:flex;fl
 /* Canvas tree (replaces the legacy #svg). */
 .about-btn{display:none;font:inherit;font-size:.76rem;color:var(--muted);background:none;border:0;padding:4px 0;text-decoration:underline;cursor:pointer}
 .tree-host{position:absolute;inset:0}
+#tree:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
 #tree{display:block;width:100%;height:100%;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 #__nuxt{height:100%}
