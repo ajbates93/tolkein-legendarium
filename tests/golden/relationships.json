@@ -1,0 +1,5265 @@
+[
+ {
+  "a": "aragorn",
+  "b": "arwen",
+  "heading": "Aragorn and Arwen",
+  "headline": "Aragorn is the husband of Arwen.",
+  "paragraphs": [
+   "Aragorn is the husband of Arwen.",
+   "They are also blood relatives. They are distant kin: both descend from Eärendil, through generations the records do not all name."
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "aragorn",
+    "name": "Aragorn"
+   },
+   {
+    "step": "husband of",
+    "id": "arwen",
+    "name": "Arwen"
+   }
+  ],
+  "highlighted": [
+   "aragorn",
+   "arwen"
+  ],
+  "overlays": []
+ },
+ {
+  "a": "feanor",
+  "b": "fingolfin",
+  "heading": "Fëanor and Fingolfin",
+  "headline": "Fëanor is Fingolfin's half-brother.",
+  "paragraphs": [
+   "Fëanor is Fingolfin's half-brother.",
+   "Nearest shared ancestor: Finwë"
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "feanor",
+    "name": "Fëanor"
+   },
+   {
+    "step": "half-brother of",
+    "id": "fingolfin",
+    "name": "Fingolfin"
+   }
+  ],
+  "highlighted": [
+   "feanor",
+   "fingolfin",
+   "finwe"
+  ],
+  "overlays": []
+ },
+ {
+  "a": "galadriel",
+  "b": "arwen",
+  "heading": "Galadriel and Arwen",
+  "headline": "Galadriel is Arwen's grandmother.",
+  "paragraphs": [
+   "Galadriel is Arwen's grandmother."
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "galadriel",
+    "name": "Galadriel"
+   },
+   {
+    "step": "mother of",
+    "id": "celebrian",
+    "name": "Celebrían"
+   },
+   {
+    "step": "mother of",
+    "id": "arwen",
+    "name": "Arwen"
+   }
+  ],
+  "highlighted": [
+   "arwen",
+   "celebrian",
+   "galadriel"
+  ],
+  "overlays": []
+ },
+ {
+  "a": "aragorn",
+  "b": "elros",
+  "heading": "Aragorn and Elros",
+  "headline": "Aragorn is a distant descendant of Elros, through generations the records do not name.",
+  "paragraphs": [
+   "Aragorn is a distant descendant of Elros, through generations the records do not name."
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "aragorn",
+    "name": "Aragorn"
+   },
+   {
+    "step": "son of",
+    "id": "gilraen",
+    "name": "Gilraen"
+   },
+   {
+    "step": "daughter of",
+    "id": "dirhael",
+    "name": "Dírhael"
+   },
+   {
+    "step": "descendant of",
+    "id": "aranarth",
+    "name": "Aranarth"
+   },
+   {
+    "step": "son of",
+    "id": "arvedui",
+    "name": "Arvedui"
+   },
+   {
+    "step": "son of",
+    "id": "araphant",
+    "name": "Araphant"
+   },
+   {
+    "step": "son of",
+    "id": "araval",
+    "name": "Araval"
+   },
+   {
+    "step": "son of",
+    "id": "arveleg2",
+    "name": "Arveleg II"
+   },
+   {
+    "step": "son of",
+    "id": "arvegil",
+    "name": "Arvegil"
+   },
+   {
+    "step": "son of",
+    "id": "argeleb2",
+    "name": "Argeleb II"
+   },
+   {
+    "step": "son of",
+    "id": "araphor",
+    "name": "Araphor"
+   },
+   {
+    "step": "son of",
+    "id": "arveleg1",
+    "name": "Arveleg I"
+   },
+   {
+    "step": "son of",
+    "id": "argeleb1",
+    "name": "Argeleb I"
+   },
+   {
+    "step": "son of",
+    "id": "malvegil",
+    "name": "Malvegil"
+   },
+   {
+    "step": "son of",
+    "id": "celebrindor",
+    "name": "Celebrindor"
+   },
+   {
+    "step": "son of",
+    "id": "celepharn",
+    "name": "Celepharn"
+   },
+   {
+    "step": "son of",
+    "id": "mallor",
+    "name": "Mallor"
+   },
+   {
+    "step": "son of",
+    "id": "beleg_k",
+    "name": "Beleg"
+   },
+   {
+    "step": "son of",
+    "id": "amlaith",
+    "name": "Amlaith"
+   },
+   {
+    "step": "son of",
+    "id": "earendur_k",
+    "name": "Eärendur"
+   },
+   {
+    "step": "son of",
+    "id": "elendur_k",
+    "name": "Elendur"
+   },
+   {
+    "step": "son of",
+    "id": "valandur",
+    "name": "Valandur"
+   },
+   {
+    "step": "son of",
+    "id": "tarondor_a",
+    "name": "Tarondor"
+   },
+   {
+    "step": "son of",
+    "id": "tarcil",
+    "name": "Tarcil"
+   },
+   {
+    "step": "son of",
+    "id": "arantar",
+    "name": "Arantar"
+   },
+   {
+    "step": "son of",
+    "id": "eldacar_a",
+    "name": "Eldacar"
+   },
+   {
+    "step": "son of",
+    "id": "valandil_k",
+    "name": "Valandil"
+   },
+   {
+    "step": "son of",
+    "id": "isildur",
+    "name": "Isildur"
+   },
+   {
+    "step": "son of",
+    "id": "elendil",
+    "name": "Elendil"
+   },
+   {
+    "step": "son of",
+    "id": "amandil",
+    "name": "Amandil"
+   },
+   {
+    "step": "son of",
+    "id": "numendil",
+    "name": "Númendil"
+   },
+   {
+    "step": "descendant of",
+    "id": "earendur_l",
+    "name": "Eärendur"
+   },
+   {
+    "step": "descendant of",
+    "id": "valandil_a",
+    "name": "Valandil"
+   },
+   {
+    "step": "son of",
+    "id": "silmarien",
+    "name": "Silmariën"
+   },
+   {
+    "step": "daughter of",
+    "id": "tarelendil",
+    "name": "Tar-Elendil"
+   },
+   {
+    "step": "son of",
+    "id": "taramandil",
+    "name": "Tar-Amandil"
+   },
+   {
+    "step": "son of",
+    "id": "vardamir",
+    "name": "Vardamir"
+   },
+   {
+    "step": "son of",
+    "id": "elros",
+    "name": "Elros"
+   }
+  ],
+  "highlighted": [
+   "amandil",
+   "amlaith",
+   "aragorn",
+   "aranarth",
+   "arantar",
+   "araphant",
+   "araphor",
+   "araval",
+   "argeleb1",
+   "argeleb2",
+   "arvedui",
+   "arvegil",
+   "arveleg1",
+   "arveleg2",
+   "beleg_k",
+   "celebrindor",
+   "celepharn",
+   "dirhael",
+   "earendur_k",
+   "earendur_l",
+   "eldacar_a",
+   "elendil",
+   "elendur_k",
+   "elros",
+   "gilraen",
+   "isildur",
+   "mallor",
+   "malvegil",
+   "numendil",
+   "silmarien",
+   "taramandil",
+   "tarcil",
+   "tarelendil",
+   "tarondor_a",
+   "valandil_a",
+   "valandil_k",
+   "valandur",
+   "vardamir"
+  ],
+  "overlays": []
+ },
+ {
+  "a": "turin",
+  "b": "tuor",
+  "heading": "Túrin and Tuor",
+  "headline": "Túrin is Tuor's 1st cousin.",
+  "paragraphs": [
+   "Túrin is Tuor's 1st cousin.",
+   "Nearest shared ancestor: Galdor"
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "turin",
+    "name": "Túrin"
+   },
+   {
+    "step": "son of",
+    "id": "hurin",
+    "name": "Húrin"
+   },
+   {
+    "step": "brother of",
+    "id": "huor",
+    "name": "Huor"
+   },
+   {
+    "step": "father of",
+    "id": "tuor",
+    "name": "Tuor"
+   }
+  ],
+  "highlighted": [
+   "huor",
+   "hurin",
+   "tuor",
+   "turin"
+  ],
+  "overlays": [
+   {
+    "d": "M3720,1207V1191H3570V1207",
+    "ids": [
+     "hurin",
+     "huor"
+    ]
+   }
+  ]
+ },
+ {
+  "a": "gimli",
+  "b": "thorin2",
+  "heading": "Gimli and Thorin II",
+  "headline": "Gimli is Thorin II's 3rd cousin once removed.",
+  "paragraphs": [
+   "Gimli is Thorin II's 3rd cousin once removed.",
+   "Nearest shared ancestor: Náin II"
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "gimli",
+    "name": "Gimli"
+   },
+   {
+    "step": "son of",
+    "id": "gloin",
+    "name": "Glóin"
+   },
+   {
+    "step": "son of",
+    "id": "groin",
+    "name": "Gróin"
+   },
+   {
+    "step": "son of",
+    "id": "farin",
+    "name": "Farin"
+   },
+   {
+    "step": "son of",
+    "id": "borin",
+    "name": "Borin"
+   },
+   {
+    "step": "brother of",
+    "id": "dain1",
+    "name": "Dáin I"
+   },
+   {
+    "step": "father of",
+    "id": "thror",
+    "name": "Thrór"
+   },
+   {
+    "step": "father of",
+    "id": "thrain2",
+    "name": "Thráin II"
+   },
+   {
+    "step": "father of",
+    "id": "thorin2",
+    "name": "Thorin II"
+   }
+  ],
+  "highlighted": [
+   "borin",
+   "dain1",
+   "farin",
+   "gimli",
+   "gloin",
+   "groin",
+   "thorin2",
+   "thrain2",
+   "thror"
+  ],
+  "overlays": [
+   {
+    "d": "M380,2145V2123H620V2145",
+    "ids": [
+     "borin",
+     "dain1"
+    ]
+   }
+  ]
+ },
+ {
+  "a": "eowyn",
+  "b": "theoden",
+  "heading": "Éowyn and Théoden",
+  "headline": "Éowyn is Théoden's niece.",
+  "paragraphs": [
+   "Éowyn is Théoden's niece.",
+   "Nearest shared ancestor: Morwen"
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "eowyn",
+    "name": "Éowyn"
+   },
+   {
+    "step": "daughter of",
+    "id": "theodwyn",
+    "name": "Théodwyn"
+   },
+   {
+    "step": "sister of",
+    "id": "theoden",
+    "name": "Théoden"
+   }
+  ],
+  "highlighted": [
+   "eowyn",
+   "theoden",
+   "theodwyn"
+  ],
+  "overlays": [
+   {
+    "d": "M3500,4341V4331H3640V4341",
+    "ids": [
+     "theodwyn",
+     "theoden"
+    ]
+   }
+  ]
+ },
+ {
+  "a": "gandalf",
+  "b": "frodo",
+  "heading": "Gandalf and Frodo",
+  "headline": "No family connection is recorded between them.",
+  "paragraphs": [
+   "No family connection is recorded between them.",
+   "They belong to separate trees on the chart."
+  ],
+  "chain": [],
+  "highlighted": [
+   "frodo",
+   "gandalf"
+  ],
+  "overlays": []
+ },
+ {
+  "a": "elrond",
+  "b": "elros",
+  "heading": "Elrond and Elros",
+  "headline": "Elrond is Elros's brother.",
+  "paragraphs": [
+   "Elrond is Elros's brother.",
+   "Nearest shared ancestor: Eärendil"
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "elrond",
+    "name": "Elrond"
+   },
+   {
+    "step": "brother of",
+    "id": "elros",
+    "name": "Elros"
+   }
+  ],
+  "highlighted": [
+   "elrond",
+   "elros"
+  ],
+  "overlays": [
+   {
+    "d": "M2145,1105V1060H2420V1105",
+    "ids": [
+     "elrond",
+     "elros"
+    ]
+   }
+  ]
+ },
+ {
+  "a": "boromir",
+  "b": "imrahil",
+  "heading": "Boromir and Imrahil",
+  "headline": "Boromir is Imrahil's nephew.",
+  "paragraphs": [
+   "Boromir is Imrahil's nephew.",
+   "Nearest shared ancestor: Adrahil II"
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "boromir",
+    "name": "Boromir"
+   },
+   {
+    "step": "son of",
+    "id": "finduilas_d",
+    "name": "Finduilas"
+   },
+   {
+    "step": "sister of",
+    "id": "imrahil",
+    "name": "Imrahil"
+   }
+  ],
+  "highlighted": [
+   "boromir",
+   "finduilas_d",
+   "imrahil"
+  ],
+  "overlays": [
+   {
+    "d": "M2870,4341V4331H3080V4341",
+    "ids": [
+     "finduilas_d",
+     "imrahil"
+    ]
+   }
+  ]
+ },
+ {
+  "a": "aredhel",
+  "b": "earendil",
+  "heading": "Aredhel and Eärendil",
+  "headline": "Aredhel is Eärendil's great-aunt.",
+  "paragraphs": [
+   "Aredhel is Eärendil's great-aunt.",
+   "Nearest shared ancestor: Fingolfin"
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "aredhel",
+    "name": "Aredhel"
+   },
+   {
+    "step": "sister of",
+    "id": "turgon",
+    "name": "Turgon"
+   },
+   {
+    "step": "father of",
+    "id": "idril",
+    "name": "Idril"
+   },
+   {
+    "step": "mother of",
+    "id": "earendil",
+    "name": "Eärendil"
+   }
+  ],
+  "highlighted": [
+   "aredhel",
+   "earendil",
+   "idril",
+   "turgon"
+  ],
+  "overlays": [
+   {
+    "d": "M840,625V590H1160V625",
+    "ids": [
+     "aredhel",
+     "turgon"
+    ]
+   }
+  ]
+ },
+ {
+  "a": "celegorm",
+  "b": "olwe",
+  "heading": "Celegorm and Olwë",
+  "headline": "They are connected through 5 steps, by marriage as well as blood.",
+  "paragraphs": [
+   "They are connected through 5 steps, by marriage as well as blood."
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "celegorm",
+    "name": "Celegorm"
+   },
+   {
+    "step": "son of",
+    "id": "feanor",
+    "name": "Fëanor"
+   },
+   {
+    "step": "half-brother of",
+    "id": "finarfin",
+    "name": "Finarfin"
+   },
+   {
+    "step": "husband of",
+    "id": "earwen",
+    "name": "Eärwen"
+   },
+   {
+    "step": "daughter of",
+    "id": "olwe",
+    "name": "Olwë"
+   }
+  ],
+  "highlighted": [
+   "celegorm",
+   "earwen",
+   "feanor",
+   "finarfin",
+   "finwe",
+   "olwe"
+  ],
+  "overlays": []
+ },
+ {
+  "a": "arciryas",
+  "b": "narmacil2",
+  "heading": "Arciryas and Narmacil II",
+  "headline": "Arciryas is Narmacil II's brother.",
+  "paragraphs": [
+   "Arciryas is Narmacil II's brother.",
+   "Nearest shared ancestor: Telumehtar"
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "arciryas",
+    "name": "Arciryas"
+   },
+   {
+    "step": "brother of",
+    "id": "narmacil2",
+    "name": "Narmacil II"
+   }
+  ],
+  "highlighted": [
+   "arciryas",
+   "narmacil2"
+  ],
+  "overlays": [
+   {
+    "d": "M2440,4091V4081H2230V4091",
+    "ids": [
+     "arciryas",
+     "narmacil2"
+    ]
+   }
+  ]
+ },
+ {
+  "a": "gildis",
+  "b": "hador",
+  "heading": "Gildis and Hador",
+  "headline": "Gildis is the wife of Hador.",
+  "paragraphs": [
+   "Gildis is the wife of Hador."
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "gildis",
+    "name": "Gildis"
+   },
+   {
+    "step": "wife of",
+    "id": "hador",
+    "name": "Hador"
+   }
+  ],
+  "highlighted": [
+   "gildis",
+   "hador"
+  ],
+  "overlays": []
+ },
+ {
+  "a": "nienor",
+  "b": "hareth",
+  "heading": "Nienor and Hareth",
+  "headline": "Nienor is Hareth's granddaughter.",
+  "paragraphs": [
+   "Nienor is Hareth's granddaughter."
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "nienor",
+    "name": "Nienor"
+   },
+   {
+    "step": "daughter of",
+    "id": "hurin",
+    "name": "Húrin"
+   },
+   {
+    "step": "son of",
+    "id": "hareth",
+    "name": "Hareth"
+   }
+  ],
+  "highlighted": [
+   "hareth",
+   "hurin",
+   "nienor"
+  ],
+  "overlays": []
+ },
+ {
+  "a": "caliondo",
+  "b": "isilme",
+  "heading": "Caliondo and Isilmë",
+  "headline": "Caliondo is Isilmë's 1st cousin.",
+  "paragraphs": [
+   "Caliondo is Isilmë's 1st cousin.",
+   "Nearest shared ancestor: Tar-Amandil"
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "caliondo",
+    "name": "Caliondo"
+   },
+   {
+    "step": "son of",
+    "id": "earendur_p",
+    "name": "Eärendur"
+   },
+   {
+    "step": "brother of",
+    "id": "tarelendil",
+    "name": "Tar-Elendil"
+   },
+   {
+    "step": "father of",
+    "id": "isilme",
+    "name": "Isilmë"
+   }
+  ],
+  "highlighted": [
+   "caliondo",
+   "earendur_p",
+   "isilme",
+   "tarelendil"
+  ],
+  "overlays": [
+   {
+    "d": "M2880,1547V1534H2420V1547",
+    "ids": [
+     "earendur_p",
+     "tarelendil"
+    ]
+   }
+  ]
+ },
+ {
+  "a": "axantur",
+  "b": "taramandil",
+  "heading": "Axantur and Tar-Amandil",
+  "headline": "Axantur is Tar-Amandil's nephew.",
+  "paragraphs": [
+   "Axantur is Tar-Amandil's nephew.",
+   "Nearest shared ancestor: Vardamir"
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "axantur",
+    "name": "Axantur"
+   },
+   {
+    "step": "son of",
+    "id": "nolondil",
+    "name": "Nolondil"
+   },
+   {
+    "step": "brother of",
+    "id": "taramandil",
+    "name": "Tar-Amandil"
+   }
+  ],
+  "highlighted": [
+   "axantur",
+   "nolondil",
+   "taramandil"
+  ],
+  "overlays": [
+   {
+    "d": "M3180,1491V1478H2420V1491",
+    "ids": [
+     "nolondil",
+     "taramandil"
+    ]
+   }
+  ]
+ },
+ {
+  "a": "baragund",
+  "b": "nienor",
+  "heading": "Baragund and Nienor",
+  "headline": "Baragund is Nienor's grandfather.",
+  "paragraphs": [
+   "Baragund is Nienor's grandfather."
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "baragund",
+    "name": "Baragund"
+   },
+   {
+    "step": "father of",
+    "id": "morwen",
+    "name": "Morwen"
+   },
+   {
+    "step": "mother of",
+    "id": "nienor",
+    "name": "Nienor"
+   }
+  ],
+  "highlighted": [
+   "baragund",
+   "morwen",
+   "nienor"
+  ],
+  "overlays": []
+ },
+ {
+  "a": "uldor",
+  "b": "ulfast",
+  "heading": "Uldor and Ulfast",
+  "headline": "Uldor is Ulfast's brother.",
+  "paragraphs": [
+   "Uldor is Ulfast's brother.",
+   "Nearest shared ancestor: Ulfang"
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "uldor",
+    "name": "Uldor"
+   },
+   {
+    "step": "brother of",
+    "id": "ulfast",
+    "name": "Ulfast"
+   }
+  ],
+  "highlighted": [
+   "uldor",
+   "ulfast"
+  ],
+  "overlays": [
+   {
+    "d": "M450,1075V1055H560V1075",
+    "ids": [
+     "uldor",
+     "ulfast"
+    ]
+   }
+  ]
+ },
+ {
+  "a": "finrod",
+  "b": "amarie",
+  "heading": "Finrod and Amarië",
+  "headline": "Finrod is beloved of Amarië.",
+  "paragraphs": [
+   "Finrod is beloved of Amarië."
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "finrod",
+    "name": "Finrod"
+   },
+   {
+    "step": "beloved of",
+    "id": "amarie",
+    "name": "Amarië"
+   }
+  ],
+  "highlighted": [
+   "amarie",
+   "finrod"
+  ],
+  "overlays": []
+ },
+ {
+  "a": "ailinel",
+  "b": "veantur",
+  "heading": "Ailinel and Vëantur",
+  "headline": "Ailinel is Vëantur's granddaughter.",
+  "paragraphs": [
+   "Ailinel is Vëantur's granddaughter."
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "ailinel",
+    "name": "Ailinel"
+   },
+   {
+    "step": "daughter of",
+    "id": "almarian",
+    "name": "Almarian"
+   },
+   {
+    "step": "daughter of",
+    "id": "veantur",
+    "name": "Vëantur"
+   }
+  ],
+  "highlighted": [
+   "ailinel",
+   "almarian",
+   "veantur"
+  ],
+  "overlays": []
+ },
+ {
+  "a": "axantur",
+  "b": "earendur_p",
+  "heading": "Axantur and Eärendur",
+  "headline": "Axantur is Eärendur's 1st cousin.",
+  "paragraphs": [
+   "Axantur is Eärendur's 1st cousin.",
+   "Nearest shared ancestor: Vardamir"
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "axantur",
+    "name": "Axantur"
+   },
+   {
+    "step": "son of",
+    "id": "nolondil",
+    "name": "Nolondil"
+   },
+   {
+    "step": "brother of",
+    "id": "taramandil",
+    "name": "Tar-Amandil"
+   },
+   {
+    "step": "father of",
+    "id": "earendur_p",
+    "name": "Eärendur"
+   }
+  ],
+  "highlighted": [
+   "axantur",
+   "earendur_p",
+   "nolondil",
+   "taramandil"
+  ],
+  "overlays": [
+   {
+    "d": "M3180,1491V1478H2420V1491",
+    "ids": [
+     "nolondil",
+     "taramandil"
+    ]
+   }
+  ]
+ },
+ {
+  "a": "elfwine",
+  "b": "elphir",
+  "heading": "Elfwine and Elphir",
+  "headline": "Elfwine is Elphir's nephew.",
+  "paragraphs": [
+   "Elfwine is Elphir's nephew.",
+   "Nearest shared ancestor: Imrahil"
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "elfwine",
+    "name": "Elfwine"
+   },
+   {
+    "step": "son of",
+    "id": "lothiriel",
+    "name": "Lothíriel"
+   },
+   {
+    "step": "sister of",
+    "id": "elphir",
+    "name": "Elphir"
+   }
+  ],
+  "highlighted": [
+   "elfwine",
+   "elphir",
+   "lothiriel"
+  ],
+  "overlays": [
+   {
+    "d": "M3200,4391V4381H3080V4391",
+    "ids": [
+     "lothiriel",
+     "elphir"
+    ]
+   }
+  ]
+ },
+ {
+  "a": "morwen_l",
+  "b": "theodred",
+  "heading": "Morwen and Théodred",
+  "headline": "Morwen is Théodred's grandmother.",
+  "paragraphs": [
+   "Morwen is Théodred's grandmother."
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "morwen_l",
+    "name": "Morwen"
+   },
+   {
+    "step": "mother of",
+    "id": "theoden",
+    "name": "Théoden"
+   },
+   {
+    "step": "father of",
+    "id": "theodred",
+    "name": "Théodred"
+   }
+  ],
+  "highlighted": [
+   "morwen_l",
+   "theoden",
+   "theodred"
+  ],
+  "overlays": []
+ },
+ {
+  "a": "eldarion",
+  "b": "daughters",
+  "heading": "Eldarion and Daughters",
+  "headline": "Eldarion is Daughters's brother.",
+  "paragraphs": [
+   "Eldarion is Daughters's brother.",
+   "Nearest shared ancestor: Arwen"
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "eldarion",
+    "name": "Eldarion"
+   },
+   {
+    "step": "brother of",
+    "id": "daughters",
+    "name": "Daughters"
+   }
+  ],
+  "highlighted": [
+   "daughters",
+   "eldarion"
+  ],
+  "overlays": [
+   {
+    "d": "M1600,4861V4841H1730V4861",
+    "ids": [
+     "eldarion",
+     "daughters"
+    ]
+   }
+  ]
+ },
+ {
+  "a": "aegnor",
+  "b": "finwe",
+  "heading": "Aegnor and Finwë",
+  "headline": "Aegnor is Finwë's grandson.",
+  "paragraphs": [
+   "Aegnor is Finwë's grandson."
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "aegnor",
+    "name": "Aegnor"
+   },
+   {
+    "step": "son of",
+    "id": "finarfin",
+    "name": "Finarfin"
+   },
+   {
+    "step": "son of",
+    "id": "finwe",
+    "name": "Finwë"
+   }
+  ],
+  "highlighted": [
+   "aegnor",
+   "finarfin",
+   "finwe"
+  ],
+  "overlays": []
+ },
+ {
+  "a": "fingon",
+  "b": "galadriel",
+  "heading": "Fingon and Galadriel",
+  "headline": "Fingon is Galadriel's 1st cousin.",
+  "paragraphs": [
+   "Fingon is Galadriel's 1st cousin.",
+   "Nearest shared ancestor: Finwë"
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "fingon",
+    "name": "Fingon"
+   },
+   {
+    "step": "son of",
+    "id": "fingolfin",
+    "name": "Fingolfin"
+   },
+   {
+    "step": "brother of",
+    "id": "finarfin",
+    "name": "Finarfin"
+   },
+   {
+    "step": "father of",
+    "id": "galadriel",
+    "name": "Galadriel"
+   }
+  ],
+  "highlighted": [
+   "finarfin",
+   "fingolfin",
+   "fingon",
+   "galadriel"
+  ],
+  "overlays": [
+   {
+    "d": "M1190,405V360H1680V405",
+    "ids": [
+     "fingolfin",
+     "finarfin"
+    ]
+   }
+  ]
+ },
+ {
+  "a": "denethor1",
+  "b": "dior_s",
+  "heading": "Denethor I and Dior",
+  "headline": "Denethor I is Dior's nephew.",
+  "paragraphs": [
+   "Denethor I is Dior's nephew.",
+   "Nearest shared ancestor: Barahir"
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "denethor1",
+    "name": "Denethor I"
+   },
+   {
+    "step": "son of",
+    "id": "rian_s",
+    "name": "Rían"
+   },
+   {
+    "step": "sister of",
+    "id": "dior_s",
+    "name": "Dior"
+   }
+  ],
+  "highlighted": [
+   "denethor1",
+   "dior_s",
+   "rian_s"
+  ],
+  "overlays": [
+   {
+    "d": "M2700,3491V3481H2850V3491",
+    "ids": [
+     "rian_s",
+     "dior_s"
+    ]
+   }
+  ]
+ },
+ {
+  "a": "celebrian",
+  "b": "eldarion",
+  "heading": "Celebrían and Eldarion",
+  "headline": "Celebrían is Eldarion's grandmother.",
+  "paragraphs": [
+   "Celebrían is Eldarion's grandmother."
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "celebrian",
+    "name": "Celebrían"
+   },
+   {
+    "step": "mother of",
+    "id": "arwen",
+    "name": "Arwen"
+   },
+   {
+    "step": "mother of",
+    "id": "eldarion",
+    "name": "Eldarion"
+   }
+  ],
+  "highlighted": [
+   "arwen",
+   "celebrian",
+   "eldarion"
+  ],
+  "overlays": []
+ },
+ {
+  "a": "tindomiel",
+  "b": "vardamir",
+  "heading": "Tindómiel and Vardamir",
+  "headline": "Tindómiel is Vardamir's sister.",
+  "paragraphs": [
+   "Tindómiel is Vardamir's sister.",
+   "Nearest shared ancestor: Elros"
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "tindomiel",
+    "name": "Tindómiel"
+   },
+   {
+    "step": "sister of",
+    "id": "vardamir",
+    "name": "Vardamir"
+   }
+  ],
+  "highlighted": [
+   "tindomiel",
+   "vardamir"
+  ],
+  "overlays": [
+   {
+    "d": "M2560,1435V1410H2420V1435",
+    "ids": [
+     "tindomiel",
+     "vardamir"
+    ]
+   }
+  ]
+ },
+ {
+  "a": "herucalmo",
+  "b": "tarvanimelde",
+  "heading": "Herucalmo and Tar-Vanimeldë",
+  "headline": "Herucalmo is the husband of Tar-Vanimeldë.",
+  "paragraphs": [
+   "Herucalmo is the husband of Tar-Vanimeldë.",
+   "They are also blood relatives. They are distant kin: both descend from Tar-Atanamir, through generations the records do not all name."
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "herucalmo",
+    "name": "Herucalmo"
+   },
+   {
+    "step": "husband of",
+    "id": "tarvanimelde",
+    "name": "Tar-Vanimeldë"
+   }
+  ],
+  "highlighted": [
+   "herucalmo",
+   "tarvanimelde"
+  ],
+  "overlays": []
+ },
+ {
+  "a": "almiel",
+  "b": "tarelendil",
+  "heading": "Almiel and Tar-Elendil",
+  "headline": "Almiel is Tar-Elendil's granddaughter.",
+  "paragraphs": [
+   "Almiel is Tar-Elendil's granddaughter."
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "almiel",
+    "name": "Almiel"
+   },
+   {
+    "step": "daughter of",
+    "id": "tarmeneldur",
+    "name": "Tar-Meneldur"
+   },
+   {
+    "step": "son of",
+    "id": "tarelendil",
+    "name": "Tar-Elendil"
+   }
+  ],
+  "highlighted": [
+   "almiel",
+   "tarelendil",
+   "tarmeneldur"
+  ],
+  "overlays": []
+ },
+ {
+  "a": "hundad",
+  "b": "meleth",
+  "heading": "Hundad and Meleth",
+  "headline": "Hundad is Meleth's 1st cousin.",
+  "paragraphs": [
+   "Hundad is Meleth's 1st cousin.",
+   "Nearest shared ancestor: Halmir"
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "hundad",
+    "name": "Hundad"
+   },
+   {
+    "step": "son of",
+    "id": "hundar",
+    "name": "Hundar"
+   },
+   {
+    "step": "brother of",
+    "id": "hiril",
+    "name": "Hiril"
+   },
+   {
+    "step": "mother of",
+    "id": "meleth",
+    "name": "Meleth"
+   }
+  ],
+  "highlighted": [
+   "hiril",
+   "hundad",
+   "hundar",
+   "meleth"
+  ],
+  "overlays": [
+   {
+    "d": "M4440,1145V1134H4290V1145",
+    "ids": [
+     "hundar",
+     "hiril"
+    ]
+   }
+  ]
+ },
+ {
+  "a": "nessanie",
+  "b": "irilde",
+  "heading": "Nessanië and Írildë",
+  "headline": "Nessanië is Írildë's niece.",
+  "paragraphs": [
+   "Nessanië is Írildë's niece.",
+   "Nearest shared ancestor: Cemendur"
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "nessanie",
+    "name": "Nessanië"
+   },
+   {
+    "step": "daughter of",
+    "id": "hallatan",
+    "name": "Hallatan"
+   },
+   {
+    "step": "brother of",
+    "id": "irilde",
+    "name": "Írildë"
+   }
+  ],
+  "highlighted": [
+   "hallatan",
+   "irilde",
+   "nessanie"
+  ],
+  "overlays": [
+   {
+    "d": "M3500,1659V1646H3380V1659",
+    "ids": [
+     "hallatan",
+     "irilde"
+    ]
+   }
+  ]
+ },
+ {
+  "a": "tuor",
+  "b": "elrond",
+  "heading": "Tuor and Elrond",
+  "headline": "Tuor is Elrond's grandfather.",
+  "paragraphs": [
+   "Tuor is Elrond's grandfather."
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "tuor",
+    "name": "Tuor"
+   },
+   {
+    "step": "father of",
+    "id": "earendil",
+    "name": "Eärendil"
+   },
+   {
+    "step": "father of",
+    "id": "elrond",
+    "name": "Elrond"
+   }
+  ],
+  "highlighted": [
+   "earendil",
+   "elrond",
+   "tuor"
+  ],
+  "overlays": []
+ },
+ {
+  "a": "celebrindor",
+  "b": "gamilzirak",
+  "heading": "Celebrindor and Gamil Zirak",
+  "headline": "No family connection is recorded between them.",
+  "paragraphs": [
+   "No family connection is recorded between them.",
+   "They belong to separate trees on the chart."
+  ],
+  "chain": [],
+  "highlighted": [
+   "celebrindor",
+   "gamilzirak"
+  ],
+  "overlays": []
+ },
+ {
+  "a": "firiel",
+  "b": "aredhel",
+  "heading": "Fíriel and Aredhel",
+  "headline": "They are connected through 11 steps, by marriage as well as blood.",
+  "paragraphs": [
+   "They are connected through 11 steps, by marriage as well as blood.",
+   "They also share an ancestor far back: Fingolfin."
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "firiel",
+    "name": "Fíriel"
+   },
+   {
+    "step": "mother of",
+    "id": "aranarth",
+    "name": "Aranarth"
+   },
+   {
+    "step": "forebear of",
+    "id": "dirhael",
+    "name": "Dírhael"
+   },
+   {
+    "step": "father of",
+    "id": "gilraen",
+    "name": "Gilraen"
+   },
+   {
+    "step": "mother of",
+    "id": "aragorn",
+    "name": "Aragorn"
+   },
+   {
+    "step": "husband of",
+    "id": "arwen",
+    "name": "Arwen"
+   },
+   {
+    "step": "daughter of",
+    "id": "elrond",
+    "name": "Elrond"
+   },
+   {
+    "step": "son of",
+    "id": "earendil",
+    "name": "Eärendil"
+   },
+   {
+    "step": "son of",
+    "id": "idril",
+    "name": "Idril"
+   },
+   {
+    "step": "daughter of",
+    "id": "turgon",
+    "name": "Turgon"
+   },
+   {
+    "step": "brother of",
+    "id": "aredhel",
+    "name": "Aredhel"
+   }
+  ],
+  "highlighted": [
+   "aragorn",
+   "aranarth",
+   "aredhel",
+   "arwen",
+   "dirhael",
+   "earendil",
+   "elrond",
+   "firiel",
+   "gilraen",
+   "idril",
+   "turgon"
+  ],
+  "overlays": [
+   {
+    "d": "M1160,625V590H840V625",
+    "ids": [
+     "turgon",
+     "aredhel"
+    ]
+   }
+  ]
+ },
+ {
+  "a": "farin",
+  "b": "argimilzor",
+  "heading": "Farin and Ar-Gimilzôr",
+  "headline": "No family connection is recorded between them.",
+  "paragraphs": [
+   "No family connection is recorded between them.",
+   "They belong to separate trees on the chart."
+  ],
+  "chain": [],
+  "highlighted": [
+   "argimilzor",
+   "farin"
+  ],
+  "overlays": []
+ },
+ {
+  "a": "hathol",
+  "b": "folcred",
+  "heading": "Hathol and Folcred",
+  "headline": "They are connected through 39 steps, by marriage as well as blood.",
+  "paragraphs": [
+   "They are connected through 39 steps, by marriage as well as blood."
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "hathol",
+    "name": "Hathol"
+   },
+   {
+    "step": "father of",
+    "id": "hador",
+    "name": "Hador"
+   },
+   {
+    "step": "father of",
+    "id": "galdor",
+    "name": "Galdor"
+   },
+   {
+    "step": "father of",
+    "id": "huor",
+    "name": "Huor"
+   },
+   {
+    "step": "father of",
+    "id": "tuor",
+    "name": "Tuor"
+   },
+   {
+    "step": "father of",
+    "id": "earendil",
+    "name": "Eärendil"
+   },
+   {
+    "step": "father of",
+    "id": "elrond",
+    "name": "Elrond"
+   },
+   {
+    "step": "father of",
+    "id": "arwen",
+    "name": "Arwen"
+   },
+   {
+    "step": "wife of",
+    "id": "aragorn",
+    "name": "Aragorn"
+   },
+   {
+    "step": "son of",
+    "id": "gilraen",
+    "name": "Gilraen"
+   },
+   {
+    "step": "daughter of",
+    "id": "dirhael",
+    "name": "Dírhael"
+   },
+   {
+    "step": "descendant of",
+    "id": "aranarth",
+    "name": "Aranarth"
+   },
+   {
+    "step": "son of",
+    "id": "firiel",
+    "name": "Fíriel"
+   },
+   {
+    "step": "daughter of",
+    "id": "ondoher",
+    "name": "Ondoher"
+   },
+   {
+    "step": "son of",
+    "id": "calimehtar_k",
+    "name": "Calimehtar"
+   },
+   {
+    "step": "son of",
+    "id": "narmacil2",
+    "name": "Narmacil II"
+   },
+   {
+    "step": "son of",
+    "id": "telumehtar",
+    "name": "Telumehtar"
+   },
+   {
+    "step": "son of",
+    "id": "tarondor_g",
+    "name": "Tarondor"
+   },
+   {
+    "step": "son of",
+    "id": "minastan",
+    "name": "Minastan"
+   },
+   {
+    "step": "son of",
+    "id": "minardil",
+    "name": "Minardil"
+   },
+   {
+    "step": "son of",
+    "id": "hyarmendacil2",
+    "name": "Hyarmendacil II"
+   },
+   {
+    "step": "son of",
+    "id": "aldamir",
+    "name": "Aldamir"
+   },
+   {
+    "step": "son of",
+    "id": "eldacar_g",
+    "name": "Eldacar"
+   },
+   {
+    "step": "son of",
+    "id": "vidumavi",
+    "name": "Vidumavi"
+   },
+   {
+    "step": "daughter of",
+    "id": "vidugavia",
+    "name": "Vidugavia"
+   },
+   {
+    "step": "forebear of",
+    "id": "marhari",
+    "name": "Marhari"
+   },
+   {
+    "step": "father of",
+    "id": "marhwini",
+    "name": "Marhwini"
+   },
+   {
+    "step": "father of",
+    "id": "forthwini",
+    "name": "Forthwini"
+   },
+   {
+    "step": "forebear of",
+    "id": "frumgar",
+    "name": "Frumgar"
+   },
+   {
+    "step": "father of",
+    "id": "fram",
+    "name": "Fram"
+   },
+   {
+    "step": "forebear of",
+    "id": "leod",
+    "name": "Léod"
+   },
+   {
+    "step": "father of",
+    "id": "eorl",
+    "name": "Eorl"
+   },
+   {
+    "step": "father of",
+    "id": "brego",
+    "name": "Brego"
+   },
+   {
+    "step": "father of",
+    "id": "eofor",
+    "name": "Eofor"
+   },
+   {
+    "step": "forebear of",
+    "id": "eomund",
+    "name": "Éomund"
+   },
+   {
+    "step": "husband of",
+    "id": "theodwyn",
+    "name": "Théodwyn"
+   },
+   {
+    "step": "daughter of",
+    "id": "thengel",
+    "name": "Thengel"
+   },
+   {
+    "step": "son of",
+    "id": "fengel",
+    "name": "Fengel"
+   },
+   {
+    "step": "brother of",
+    "id": "folcred",
+    "name": "Folcred"
+   }
+  ],
+  "highlighted": [
+   "aldamir",
+   "aragorn",
+   "aranarth",
+   "arwen",
+   "brego",
+   "calimehtar_k",
+   "dirhael",
+   "earendil",
+   "eldacar_g",
+   "elrond",
+   "eofor",
+   "eomund",
+   "eorl",
+   "fengel",
+   "firiel",
+   "folcred",
+   "forthwini",
+   "fram",
+   "frumgar",
+   "galdor",
+   "gilraen",
+   "hador",
+   "hathol",
+   "huor",
+   "hyarmendacil2",
+   "leod",
+   "marhari",
+   "marhwini",
+   "minardil",
+   "minastan",
+   "narmacil2",
+   "ondoher",
+   "tarondor_g",
+   "telumehtar",
+   "thengel",
+   "theodwyn",
+   "tuor",
+   "vidugavia",
+   "vidumavi"
+  ],
+  "overlays": [
+   {
+    "d": "M3640,4241V4231H3500V4241",
+    "ids": [
+     "fengel",
+     "folcred"
+    ]
+   }
+  ]
+ },
+ {
+  "a": "fastred",
+  "b": "caliondo",
+  "heading": "Fastred and Caliondo",
+  "headline": "They are connected through 39 steps, by marriage as well as blood.",
+  "paragraphs": [
+   "They are connected through 39 steps, by marriage as well as blood."
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "fastred",
+    "name": "Fastred"
+   },
+   {
+    "step": "brother of",
+    "id": "fengel",
+    "name": "Fengel"
+   },
+   {
+    "step": "father of",
+    "id": "thengel",
+    "name": "Thengel"
+   },
+   {
+    "step": "father of",
+    "id": "theodwyn",
+    "name": "Théodwyn"
+   },
+   {
+    "step": "wife of",
+    "id": "eomund",
+    "name": "Éomund"
+   },
+   {
+    "step": "descendant of",
+    "id": "eofor",
+    "name": "Eofor"
+   },
+   {
+    "step": "son of",
+    "id": "brego",
+    "name": "Brego"
+   },
+   {
+    "step": "son of",
+    "id": "eorl",
+    "name": "Eorl"
+   },
+   {
+    "step": "son of",
+    "id": "leod",
+    "name": "Léod"
+   },
+   {
+    "step": "descendant of",
+    "id": "fram",
+    "name": "Fram"
+   },
+   {
+    "step": "son of",
+    "id": "frumgar",
+    "name": "Frumgar"
+   },
+   {
+    "step": "descendant of",
+    "id": "forthwini",
+    "name": "Forthwini"
+   },
+   {
+    "step": "son of",
+    "id": "marhwini",
+    "name": "Marhwini"
+   },
+   {
+    "step": "son of",
+    "id": "marhari",
+    "name": "Marhari"
+   },
+   {
+    "step": "descendant of",
+    "id": "vidugavia",
+    "name": "Vidugavia"
+   },
+   {
+    "step": "father of",
+    "id": "vidumavi",
+    "name": "Vidumavi"
+   },
+   {
+    "step": "mother of",
+    "id": "eldacar_g",
+    "name": "Eldacar"
+   },
+   {
+    "step": "father of",
+    "id": "aldamir",
+    "name": "Aldamir"
+   },
+   {
+    "step": "father of",
+    "id": "hyarmendacil2",
+    "name": "Hyarmendacil II"
+   },
+   {
+    "step": "father of",
+    "id": "minardil",
+    "name": "Minardil"
+   },
+   {
+    "step": "father of",
+    "id": "minastan",
+    "name": "Minastan"
+   },
+   {
+    "step": "father of",
+    "id": "tarondor_g",
+    "name": "Tarondor"
+   },
+   {
+    "step": "father of",
+    "id": "telumehtar",
+    "name": "Telumehtar"
+   },
+   {
+    "step": "father of",
+    "id": "narmacil2",
+    "name": "Narmacil II"
+   },
+   {
+    "step": "father of",
+    "id": "calimehtar_k",
+    "name": "Calimehtar"
+   },
+   {
+    "step": "father of",
+    "id": "ondoher",
+    "name": "Ondoher"
+   },
+   {
+    "step": "father of",
+    "id": "firiel",
+    "name": "Fíriel"
+   },
+   {
+    "step": "mother of",
+    "id": "aranarth",
+    "name": "Aranarth"
+   },
+   {
+    "step": "forebear of",
+    "id": "dirhael",
+    "name": "Dírhael"
+   },
+   {
+    "step": "father of",
+    "id": "gilraen",
+    "name": "Gilraen"
+   },
+   {
+    "step": "mother of",
+    "id": "aragorn",
+    "name": "Aragorn"
+   },
+   {
+    "step": "husband of",
+    "id": "arwen",
+    "name": "Arwen"
+   },
+   {
+    "step": "daughter of",
+    "id": "elrond",
+    "name": "Elrond"
+   },
+   {
+    "step": "brother of",
+    "id": "elros",
+    "name": "Elros"
+   },
+   {
+    "step": "father of",
+    "id": "vardamir",
+    "name": "Vardamir"
+   },
+   {
+    "step": "father of",
+    "id": "taramandil",
+    "name": "Tar-Amandil"
+   },
+   {
+    "step": "father of",
+    "id": "earendur_p",
+    "name": "Eärendur"
+   },
+   {
+    "step": "father of",
+    "id": "caliondo",
+    "name": "Caliondo"
+   }
+  ],
+  "highlighted": [
+   "aldamir",
+   "aragorn",
+   "aranarth",
+   "arwen",
+   "brego",
+   "calimehtar_k",
+   "caliondo",
+   "dirhael",
+   "earendur_p",
+   "eldacar_g",
+   "elrond",
+   "elros",
+   "eofor",
+   "eomund",
+   "eorl",
+   "fastred",
+   "fengel",
+   "firiel",
+   "forthwini",
+   "fram",
+   "frumgar",
+   "gilraen",
+   "hyarmendacil2",
+   "leod",
+   "marhari",
+   "marhwini",
+   "minardil",
+   "minastan",
+   "narmacil2",
+   "ondoher",
+   "taramandil",
+   "tarondor_g",
+   "telumehtar",
+   "thengel",
+   "theodwyn",
+   "vardamir",
+   "vidugavia",
+   "vidumavi"
+  ],
+  "overlays": [
+   {
+    "d": "M3780,4241V4231H3640V4241",
+    "ids": [
+     "fastred",
+     "fengel"
+    ]
+   },
+   {
+    "d": "M2145,1105V1060H2420V1105",
+    "ids": [
+     "elrond",
+     "elros"
+    ]
+   }
+  ]
+ },
+ {
+  "a": "ithilbor",
+  "b": "cemendur",
+  "heading": "Ithilbor and Cemendur",
+  "headline": "No family connection is recorded between them.",
+  "paragraphs": [
+   "No family connection is recorded between them.",
+   "They belong to separate trees on the chart."
+  ],
+  "chain": [],
+  "highlighted": [
+   "cemendur",
+   "ithilbor"
+  ],
+  "overlays": []
+ },
+ {
+  "a": "beren_s",
+  "b": "aragorn1",
+  "heading": "Beren and Aragorn I",
+  "headline": "They are connected through 37 steps, by marriage as well as blood.",
+  "paragraphs": [
+   "They are connected through 37 steps, by marriage as well as blood."
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "beren_s",
+    "name": "Beren"
+   },
+   {
+    "step": "father of",
+    "id": "beregond_s",
+    "name": "Beregond"
+   },
+   {
+    "step": "father of",
+    "id": "belecthor2",
+    "name": "Belecthor II"
+   },
+   {
+    "step": "father of",
+    "id": "thorondir",
+    "name": "Thorondir"
+   },
+   {
+    "step": "father of",
+    "id": "turin2",
+    "name": "Túrin II"
+   },
+   {
+    "step": "father of",
+    "id": "turgon_s",
+    "name": "Turgon"
+   },
+   {
+    "step": "father of",
+    "id": "ecthelion2",
+    "name": "Ecthelion II"
+   },
+   {
+    "step": "father of",
+    "id": "denethor2",
+    "name": "Denethor II"
+   },
+   {
+    "step": "father of",
+    "id": "faramir",
+    "name": "Faramir"
+   },
+   {
+    "step": "husband of",
+    "id": "eowyn",
+    "name": "Éowyn"
+   },
+   {
+    "step": "daughter of",
+    "id": "eomund",
+    "name": "Éomund"
+   },
+   {
+    "step": "descendant of",
+    "id": "eofor",
+    "name": "Eofor"
+   },
+   {
+    "step": "son of",
+    "id": "brego",
+    "name": "Brego"
+   },
+   {
+    "step": "son of",
+    "id": "eorl",
+    "name": "Eorl"
+   },
+   {
+    "step": "son of",
+    "id": "leod",
+    "name": "Léod"
+   },
+   {
+    "step": "descendant of",
+    "id": "fram",
+    "name": "Fram"
+   },
+   {
+    "step": "son of",
+    "id": "frumgar",
+    "name": "Frumgar"
+   },
+   {
+    "step": "descendant of",
+    "id": "forthwini",
+    "name": "Forthwini"
+   },
+   {
+    "step": "son of",
+    "id": "marhwini",
+    "name": "Marhwini"
+   },
+   {
+    "step": "son of",
+    "id": "marhari",
+    "name": "Marhari"
+   },
+   {
+    "step": "descendant of",
+    "id": "vidugavia",
+    "name": "Vidugavia"
+   },
+   {
+    "step": "father of",
+    "id": "vidumavi",
+    "name": "Vidumavi"
+   },
+   {
+    "step": "mother of",
+    "id": "eldacar_g",
+    "name": "Eldacar"
+   },
+   {
+    "step": "father of",
+    "id": "aldamir",
+    "name": "Aldamir"
+   },
+   {
+    "step": "father of",
+    "id": "hyarmendacil2",
+    "name": "Hyarmendacil II"
+   },
+   {
+    "step": "father of",
+    "id": "minardil",
+    "name": "Minardil"
+   },
+   {
+    "step": "father of",
+    "id": "minastan",
+    "name": "Minastan"
+   },
+   {
+    "step": "father of",
+    "id": "tarondor_g",
+    "name": "Tarondor"
+   },
+   {
+    "step": "father of",
+    "id": "telumehtar",
+    "name": "Telumehtar"
+   },
+   {
+    "step": "father of",
+    "id": "narmacil2",
+    "name": "Narmacil II"
+   },
+   {
+    "step": "father of",
+    "id": "calimehtar_k",
+    "name": "Calimehtar"
+   },
+   {
+    "step": "father of",
+    "id": "ondoher",
+    "name": "Ondoher"
+   },
+   {
+    "step": "father of",
+    "id": "firiel",
+    "name": "Fíriel"
+   },
+   {
+    "step": "mother of",
+    "id": "aranarth",
+    "name": "Aranarth"
+   },
+   {
+    "step": "father of",
+    "id": "arahael",
+    "name": "Arahael"
+   },
+   {
+    "step": "father of",
+    "id": "aranuir",
+    "name": "Aranuir"
+   },
+   {
+    "step": "father of",
+    "id": "aravir",
+    "name": "Aravir"
+   },
+   {
+    "step": "father of",
+    "id": "aragorn1",
+    "name": "Aragorn I"
+   }
+  ],
+  "highlighted": [
+   "aldamir",
+   "aragorn1",
+   "arahael",
+   "aranarth",
+   "aranuir",
+   "aravir",
+   "belecthor2",
+   "beregond_s",
+   "beren_s",
+   "brego",
+   "calimehtar_k",
+   "denethor2",
+   "ecthelion2",
+   "eldacar_g",
+   "eofor",
+   "eomund",
+   "eorl",
+   "eowyn",
+   "faramir",
+   "firiel",
+   "forthwini",
+   "fram",
+   "frumgar",
+   "hyarmendacil2",
+   "leod",
+   "marhari",
+   "marhwini",
+   "minardil",
+   "minastan",
+   "narmacil2",
+   "ondoher",
+   "tarondor_g",
+   "telumehtar",
+   "thorondir",
+   "turgon_s",
+   "turin2",
+   "vidugavia",
+   "vidumavi"
+  ],
+  "overlays": []
+ },
+ {
+  "a": "amdir",
+  "b": "belegor",
+  "heading": "Amdír and Belegor",
+  "headline": "No family connection is recorded between them.",
+  "paragraphs": [
+   "No family connection is recorded between them.",
+   "They belong to separate trees on the chart."
+  ],
+  "chain": [],
+  "highlighted": [
+   "amdir",
+   "belegor"
+  ],
+  "overlays": []
+ },
+ {
+  "a": "brandir",
+  "b": "manwe",
+  "heading": "Brandir and Manwë",
+  "headline": "No family connection is recorded between them.",
+  "paragraphs": [
+   "No family connection is recorded between them.",
+   "They belong to separate trees on the chart."
+  ],
+  "chain": [],
+  "highlighted": [
+   "brandir",
+   "manwe"
+  ],
+  "overlays": []
+ },
+ {
+  "a": "elendil",
+  "b": "vardilme",
+  "heading": "Elendil and Vardilmë",
+  "headline": "They are distant kin: both descend from Vardamir, through generations the records do not all name.",
+  "paragraphs": [
+   "They are distant kin: both descend from Vardamir, through generations the records do not all name.",
+   "Nearest shared ancestor: Vardamir"
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "elendil",
+    "name": "Elendil"
+   },
+   {
+    "step": "son of",
+    "id": "amandil",
+    "name": "Amandil"
+   },
+   {
+    "step": "son of",
+    "id": "numendil",
+    "name": "Númendil"
+   },
+   {
+    "step": "descendant of",
+    "id": "earendur_l",
+    "name": "Eärendur"
+   },
+   {
+    "step": "descendant of",
+    "id": "valandil_a",
+    "name": "Valandil"
+   },
+   {
+    "step": "son of",
+    "id": "silmarien",
+    "name": "Silmariën"
+   },
+   {
+    "step": "daughter of",
+    "id": "tarelendil",
+    "name": "Tar-Elendil"
+   },
+   {
+    "step": "son of",
+    "id": "taramandil",
+    "name": "Tar-Amandil"
+   },
+   {
+    "step": "brother of",
+    "id": "vardilme",
+    "name": "Vardilmë"
+   }
+  ],
+  "highlighted": [
+   "amandil",
+   "earendur_l",
+   "elendil",
+   "numendil",
+   "silmarien",
+   "taramandil",
+   "tarelendil",
+   "valandil_a",
+   "vardilme"
+  ],
+  "overlays": [
+   {
+    "d": "M2420,1491V1478H2560V1491",
+    "ids": [
+     "taramandil",
+     "vardilme"
+    ]
+   }
+  ]
+ },
+ {
+  "a": "tarvanimelde",
+  "b": "halmir",
+  "heading": "Tar-Vanimeldë and Halmir",
+  "headline": "Tar-Vanimeldë is Halmir's 18× great-granddaughter.",
+  "paragraphs": [
+   "Tar-Vanimeldë is Halmir's 18× great-granddaughter."
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "tarvanimelde",
+    "name": "Tar-Vanimeldë"
+   },
+   {
+    "step": "daughter of",
+    "id": "tartelemmaite",
+    "name": "Tar-Telemmaitë"
+   },
+   {
+    "step": "son of",
+    "id": "tarancalimon",
+    "name": "Tar-Ancalimon"
+   },
+   {
+    "step": "son of",
+    "id": "taratanamir",
+    "name": "Tar-Atanamir"
+   },
+   {
+    "step": "son of",
+    "id": "tarciryatan",
+    "name": "Tar-Ciryatan"
+   },
+   {
+    "step": "son of",
+    "id": "tarminastir",
+    "name": "Tar-Minastir"
+   },
+   {
+    "step": "son of",
+    "id": "isilmo",
+    "name": "Isilmo"
+   },
+   {
+    "step": "son of",
+    "id": "tarsurion",
+    "name": "Tar-Súrion"
+   },
+   {
+    "step": "son of",
+    "id": "taranarion",
+    "name": "Tar-Anárion"
+   },
+   {
+    "step": "son of",
+    "id": "tarancalime",
+    "name": "Tar-Ancalimë"
+   },
+   {
+    "step": "daughter of",
+    "id": "taraldarion",
+    "name": "Tar-Aldarion"
+   },
+   {
+    "step": "son of",
+    "id": "tarmeneldur",
+    "name": "Tar-Meneldur"
+   },
+   {
+    "step": "son of",
+    "id": "tarelendil",
+    "name": "Tar-Elendil"
+   },
+   {
+    "step": "son of",
+    "id": "taramandil",
+    "name": "Tar-Amandil"
+   },
+   {
+    "step": "son of",
+    "id": "vardamir",
+    "name": "Vardamir"
+   },
+   {
+    "step": "son of",
+    "id": "elros",
+    "name": "Elros"
+   },
+   {
+    "step": "son of",
+    "id": "earendil",
+    "name": "Eärendil"
+   },
+   {
+    "step": "son of",
+    "id": "tuor",
+    "name": "Tuor"
+   },
+   {
+    "step": "son of",
+    "id": "huor",
+    "name": "Huor"
+   },
+   {
+    "step": "son of",
+    "id": "hareth",
+    "name": "Hareth"
+   },
+   {
+    "step": "daughter of",
+    "id": "halmir",
+    "name": "Halmir"
+   }
+  ],
+  "highlighted": [
+   "earendil",
+   "elros",
+   "halmir",
+   "hareth",
+   "huor",
+   "isilmo",
+   "taraldarion",
+   "taramandil",
+   "taranarion",
+   "tarancalime",
+   "tarancalimon",
+   "taratanamir",
+   "tarciryatan",
+   "tarelendil",
+   "tarmeneldur",
+   "tarminastir",
+   "tarsurion",
+   "tartelemmaite",
+   "tarvanimelde",
+   "tuor",
+   "vardamir"
+  ],
+  "overlays": []
+ },
+ {
+  "a": "eol",
+  "b": "galmod",
+  "heading": "Eöl and Gálmód",
+  "headline": "No family connection is recorded between them.",
+  "paragraphs": [
+   "No family connection is recorded between them.",
+   "They belong to separate trees on the chart."
+  ],
+  "chain": [],
+  "highlighted": [
+   "eol",
+   "galmod"
+  ],
+  "overlays": []
+ },
+ {
+  "a": "taranarion",
+  "b": "turgon",
+  "heading": "Tar-Anárion and Turgon",
+  "headline": "Tar-Anárion is Turgon's 8× great-grandson.",
+  "paragraphs": [
+   "Tar-Anárion is Turgon's 8× great-grandson."
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "taranarion",
+    "name": "Tar-Anárion"
+   },
+   {
+    "step": "son of",
+    "id": "tarancalime",
+    "name": "Tar-Ancalimë"
+   },
+   {
+    "step": "daughter of",
+    "id": "taraldarion",
+    "name": "Tar-Aldarion"
+   },
+   {
+    "step": "son of",
+    "id": "tarmeneldur",
+    "name": "Tar-Meneldur"
+   },
+   {
+    "step": "son of",
+    "id": "tarelendil",
+    "name": "Tar-Elendil"
+   },
+   {
+    "step": "son of",
+    "id": "taramandil",
+    "name": "Tar-Amandil"
+   },
+   {
+    "step": "son of",
+    "id": "vardamir",
+    "name": "Vardamir"
+   },
+   {
+    "step": "son of",
+    "id": "elros",
+    "name": "Elros"
+   },
+   {
+    "step": "son of",
+    "id": "earendil",
+    "name": "Eärendil"
+   },
+   {
+    "step": "son of",
+    "id": "idril",
+    "name": "Idril"
+   },
+   {
+    "step": "daughter of",
+    "id": "turgon",
+    "name": "Turgon"
+   }
+  ],
+  "highlighted": [
+   "earendil",
+   "elros",
+   "idril",
+   "taraldarion",
+   "taramandil",
+   "taranarion",
+   "tarancalime",
+   "tarelendil",
+   "tarmeneldur",
+   "turgon",
+   "vardamir"
+  ],
+  "overlays": []
+ },
+ {
+  "a": "hurin",
+  "b": "bain",
+  "heading": "Húrin and Bain",
+  "headline": "No family connection is recorded between them.",
+  "paragraphs": [
+   "No family connection is recorded between them.",
+   "They belong to separate trees on the chart."
+  ],
+  "chain": [],
+  "highlighted": [
+   "bain",
+   "hurin"
+  ],
+  "overlays": []
+ },
+ {
+  "a": "manthor",
+  "b": "earendur_p",
+  "heading": "Manthor and Eärendur",
+  "headline": "Manthor is Eärendur's 2nd cousin 5 times removed.",
+  "paragraphs": [
+   "Manthor is Eärendur's 2nd cousin 5 times removed.",
+   "Nearest shared ancestor: Halmir"
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "manthor",
+    "name": "Manthor"
+   },
+   {
+    "step": "son of",
+    "id": "meleth",
+    "name": "Meleth"
+   },
+   {
+    "step": "daughter of",
+    "id": "hiril",
+    "name": "Hiril"
+   },
+   {
+    "step": "sister of",
+    "id": "hareth",
+    "name": "Hareth"
+   },
+   {
+    "step": "mother of",
+    "id": "huor",
+    "name": "Huor"
+   },
+   {
+    "step": "father of",
+    "id": "tuor",
+    "name": "Tuor"
+   },
+   {
+    "step": "father of",
+    "id": "earendil",
+    "name": "Eärendil"
+   },
+   {
+    "step": "father of",
+    "id": "elros",
+    "name": "Elros"
+   },
+   {
+    "step": "father of",
+    "id": "vardamir",
+    "name": "Vardamir"
+   },
+   {
+    "step": "father of",
+    "id": "taramandil",
+    "name": "Tar-Amandil"
+   },
+   {
+    "step": "father of",
+    "id": "earendur_p",
+    "name": "Eärendur"
+   }
+  ],
+  "highlighted": [
+   "earendil",
+   "earendur_p",
+   "elros",
+   "hareth",
+   "hiril",
+   "huor",
+   "manthor",
+   "meleth",
+   "taramandil",
+   "tuor",
+   "vardamir"
+  ],
+  "overlays": [
+   {
+    "d": "M4290,1145V1134H3730V1145",
+    "ids": [
+     "hiril",
+     "hareth"
+    ]
+   }
+  ]
+ },
+ {
+  "a": "galathil",
+  "b": "eru",
+  "heading": "Galathil and Eru Ilúvatar",
+  "headline": "No family connection is recorded between them.",
+  "paragraphs": [
+   "No family connection is recorded between them.",
+   "They belong to separate trees on the chart."
+  ],
+  "chain": [],
+  "highlighted": [
+   "eru",
+   "galathil"
+  ],
+  "overlays": []
+ },
+ {
+  "a": "laurelin",
+  "b": "nahar",
+  "heading": "Laurelin and Nahar",
+  "headline": "No family connection is recorded between them.",
+  "paragraphs": [
+   "No family connection is recorded between them.",
+   "They belong to separate trees on the chart."
+  ],
+  "chain": [],
+  "highlighted": [
+   "laurelin",
+   "nahar"
+  ],
+  "overlays": []
+ },
+ {
+  "a": "azaghal",
+  "b": "sauron",
+  "heading": "Azaghâl and Sauron",
+  "headline": "No family connection is recorded between them.",
+  "paragraphs": [
+   "No family connection is recorded between them.",
+   "They belong to separate trees on the chart."
+  ],
+  "chain": [],
+  "highlighted": [
+   "azaghal",
+   "sauron"
+  ],
+  "overlays": []
+ },
+ {
+  "a": "beleth",
+  "b": "aragorn1",
+  "heading": "Beleth and Aragorn I",
+  "headline": "They are connected through 15 steps, by marriage as well as blood.",
+  "paragraphs": [
+   "They are connected through 15 steps, by marriage as well as blood.",
+   "They also share an ancestor far back: Bregolas."
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "beleth",
+    "name": "Beleth"
+   },
+   {
+    "step": "sister of",
+    "id": "belegund",
+    "name": "Belegund"
+   },
+   {
+    "step": "father of",
+    "id": "rian",
+    "name": "Rían"
+   },
+   {
+    "step": "mother of",
+    "id": "tuor",
+    "name": "Tuor"
+   },
+   {
+    "step": "father of",
+    "id": "earendil",
+    "name": "Eärendil"
+   },
+   {
+    "step": "father of",
+    "id": "elrond",
+    "name": "Elrond"
+   },
+   {
+    "step": "father of",
+    "id": "arwen",
+    "name": "Arwen"
+   },
+   {
+    "step": "wife of",
+    "id": "aragorn",
+    "name": "Aragorn"
+   },
+   {
+    "step": "son of",
+    "id": "gilraen",
+    "name": "Gilraen"
+   },
+   {
+    "step": "daughter of",
+    "id": "dirhael",
+    "name": "Dírhael"
+   },
+   {
+    "step": "descendant of",
+    "id": "aranarth",
+    "name": "Aranarth"
+   },
+   {
+    "step": "father of",
+    "id": "arahael",
+    "name": "Arahael"
+   },
+   {
+    "step": "father of",
+    "id": "aranuir",
+    "name": "Aranuir"
+   },
+   {
+    "step": "father of",
+    "id": "aravir",
+    "name": "Aravir"
+   },
+   {
+    "step": "father of",
+    "id": "aragorn1",
+    "name": "Aragorn I"
+   }
+  ],
+  "highlighted": [
+   "aragorn",
+   "aragorn1",
+   "arahael",
+   "aranarth",
+   "aranuir",
+   "aravir",
+   "arwen",
+   "belegund",
+   "beleth",
+   "dirhael",
+   "earendil",
+   "elrond",
+   "gilraen",
+   "rian",
+   "tuor"
+  ],
+  "overlays": [
+   {
+    "d": "M3140,1207V1191H3020V1207",
+    "ids": [
+     "beleth",
+     "belegund"
+    ]
+   }
+  ]
+ },
+ {
+  "a": "dis",
+  "b": "turin2",
+  "heading": "Dís and Túrin II",
+  "headline": "No family connection is recorded between them.",
+  "paragraphs": [
+   "No family connection is recorded between them.",
+   "They belong to separate trees on the chart."
+  ],
+  "chain": [],
+  "highlighted": [
+   "dis",
+   "turin2"
+  ],
+  "overlays": []
+ },
+ {
+  "a": "egalmoth",
+  "b": "oromendil",
+  "heading": "Egalmoth and Oromendil",
+  "headline": "No family connection is recorded between them.",
+  "paragraphs": [
+   "No family connection is recorded between them.",
+   "They belong to separate trees on the chart."
+  ],
+  "chain": [],
+  "highlighted": [
+   "egalmoth",
+   "oromendil"
+  ],
+  "overlays": []
+ },
+ {
+  "a": "taranarion",
+  "b": "denethor2",
+  "heading": "Tar-Anárion and Denethor II",
+  "headline": "They are connected through 40 steps, by marriage as well as blood.",
+  "paragraphs": [
+   "They are connected through 40 steps, by marriage as well as blood."
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "taranarion",
+    "name": "Tar-Anárion"
+   },
+   {
+    "step": "son of",
+    "id": "tarancalime",
+    "name": "Tar-Ancalimë"
+   },
+   {
+    "step": "daughter of",
+    "id": "taraldarion",
+    "name": "Tar-Aldarion"
+   },
+   {
+    "step": "son of",
+    "id": "tarmeneldur",
+    "name": "Tar-Meneldur"
+   },
+   {
+    "step": "son of",
+    "id": "tarelendil",
+    "name": "Tar-Elendil"
+   },
+   {
+    "step": "son of",
+    "id": "taramandil",
+    "name": "Tar-Amandil"
+   },
+   {
+    "step": "son of",
+    "id": "vardamir",
+    "name": "Vardamir"
+   },
+   {
+    "step": "son of",
+    "id": "elros",
+    "name": "Elros"
+   },
+   {
+    "step": "brother of",
+    "id": "elrond",
+    "name": "Elrond"
+   },
+   {
+    "step": "father of",
+    "id": "arwen",
+    "name": "Arwen"
+   },
+   {
+    "step": "wife of",
+    "id": "aragorn",
+    "name": "Aragorn"
+   },
+   {
+    "step": "son of",
+    "id": "gilraen",
+    "name": "Gilraen"
+   },
+   {
+    "step": "daughter of",
+    "id": "dirhael",
+    "name": "Dírhael"
+   },
+   {
+    "step": "descendant of",
+    "id": "aranarth",
+    "name": "Aranarth"
+   },
+   {
+    "step": "son of",
+    "id": "firiel",
+    "name": "Fíriel"
+   },
+   {
+    "step": "daughter of",
+    "id": "ondoher",
+    "name": "Ondoher"
+   },
+   {
+    "step": "son of",
+    "id": "calimehtar_k",
+    "name": "Calimehtar"
+   },
+   {
+    "step": "son of",
+    "id": "narmacil2",
+    "name": "Narmacil II"
+   },
+   {
+    "step": "son of",
+    "id": "telumehtar",
+    "name": "Telumehtar"
+   },
+   {
+    "step": "son of",
+    "id": "tarondor_g",
+    "name": "Tarondor"
+   },
+   {
+    "step": "son of",
+    "id": "minastan",
+    "name": "Minastan"
+   },
+   {
+    "step": "son of",
+    "id": "minardil",
+    "name": "Minardil"
+   },
+   {
+    "step": "son of",
+    "id": "hyarmendacil2",
+    "name": "Hyarmendacil II"
+   },
+   {
+    "step": "son of",
+    "id": "aldamir",
+    "name": "Aldamir"
+   },
+   {
+    "step": "son of",
+    "id": "eldacar_g",
+    "name": "Eldacar"
+   },
+   {
+    "step": "son of",
+    "id": "vidumavi",
+    "name": "Vidumavi"
+   },
+   {
+    "step": "daughter of",
+    "id": "vidugavia",
+    "name": "Vidugavia"
+   },
+   {
+    "step": "forebear of",
+    "id": "marhari",
+    "name": "Marhari"
+   },
+   {
+    "step": "father of",
+    "id": "marhwini",
+    "name": "Marhwini"
+   },
+   {
+    "step": "father of",
+    "id": "forthwini",
+    "name": "Forthwini"
+   },
+   {
+    "step": "forebear of",
+    "id": "frumgar",
+    "name": "Frumgar"
+   },
+   {
+    "step": "father of",
+    "id": "fram",
+    "name": "Fram"
+   },
+   {
+    "step": "forebear of",
+    "id": "leod",
+    "name": "Léod"
+   },
+   {
+    "step": "father of",
+    "id": "eorl",
+    "name": "Eorl"
+   },
+   {
+    "step": "father of",
+    "id": "brego",
+    "name": "Brego"
+   },
+   {
+    "step": "father of",
+    "id": "eofor",
+    "name": "Eofor"
+   },
+   {
+    "step": "forebear of",
+    "id": "eomund",
+    "name": "Éomund"
+   },
+   {
+    "step": "father of",
+    "id": "eowyn",
+    "name": "Éowyn"
+   },
+   {
+    "step": "wife of",
+    "id": "faramir",
+    "name": "Faramir"
+   },
+   {
+    "step": "son of",
+    "id": "denethor2",
+    "name": "Denethor II"
+   }
+  ],
+  "highlighted": [
+   "aldamir",
+   "aragorn",
+   "aranarth",
+   "arwen",
+   "brego",
+   "calimehtar_k",
+   "denethor2",
+   "dirhael",
+   "eldacar_g",
+   "elrond",
+   "elros",
+   "eofor",
+   "eomund",
+   "eorl",
+   "eowyn",
+   "faramir",
+   "firiel",
+   "forthwini",
+   "fram",
+   "frumgar",
+   "gilraen",
+   "hyarmendacil2",
+   "leod",
+   "marhari",
+   "marhwini",
+   "minardil",
+   "minastan",
+   "narmacil2",
+   "ondoher",
+   "taraldarion",
+   "taramandil",
+   "taranarion",
+   "tarancalime",
+   "tarelendil",
+   "tarmeneldur",
+   "tarondor_g",
+   "telumehtar",
+   "vardamir",
+   "vidugavia",
+   "vidumavi"
+  ],
+  "overlays": [
+   {
+    "d": "M2420,1105V1060H2145V1105",
+    "ids": [
+     "elros",
+     "elrond"
+    ]
+   }
+  ]
+ },
+ {
+  "a": "valandil_k",
+  "b": "dior",
+  "heading": "Valandil and Dior",
+  "headline": "Valandil is a distant descendant of Dior, through generations the records do not name.",
+  "paragraphs": [
+   "Valandil is a distant descendant of Dior, through generations the records do not name."
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "valandil_k",
+    "name": "Valandil"
+   },
+   {
+    "step": "son of",
+    "id": "isildur",
+    "name": "Isildur"
+   },
+   {
+    "step": "son of",
+    "id": "elendil",
+    "name": "Elendil"
+   },
+   {
+    "step": "son of",
+    "id": "amandil",
+    "name": "Amandil"
+   },
+   {
+    "step": "son of",
+    "id": "numendil",
+    "name": "Númendil"
+   },
+   {
+    "step": "descendant of",
+    "id": "earendur_l",
+    "name": "Eärendur"
+   },
+   {
+    "step": "descendant of",
+    "id": "valandil_a",
+    "name": "Valandil"
+   },
+   {
+    "step": "son of",
+    "id": "silmarien",
+    "name": "Silmariën"
+   },
+   {
+    "step": "daughter of",
+    "id": "tarelendil",
+    "name": "Tar-Elendil"
+   },
+   {
+    "step": "son of",
+    "id": "taramandil",
+    "name": "Tar-Amandil"
+   },
+   {
+    "step": "son of",
+    "id": "vardamir",
+    "name": "Vardamir"
+   },
+   {
+    "step": "son of",
+    "id": "elros",
+    "name": "Elros"
+   },
+   {
+    "step": "son of",
+    "id": "elwing",
+    "name": "Elwing"
+   },
+   {
+    "step": "daughter of",
+    "id": "dior",
+    "name": "Dior"
+   }
+  ],
+  "highlighted": [
+   "amandil",
+   "dior",
+   "earendur_l",
+   "elendil",
+   "elros",
+   "elwing",
+   "isildur",
+   "numendil",
+   "silmarien",
+   "taramandil",
+   "tarelendil",
+   "valandil_a",
+   "valandil_k",
+   "vardamir"
+  ],
+  "overlays": []
+ },
+ {
+  "a": "goldilocks",
+  "b": "boron",
+  "heading": "Goldilocks and Boron",
+  "headline": "No family connection is recorded between them.",
+  "paragraphs": [
+   "No family connection is recorded between them.",
+   "They belong to separate trees on the chart."
+  ],
+  "chain": [],
+  "highlighted": [
+   "boron",
+   "goldilocks"
+  ],
+  "overlays": []
+ },
+ {
+  "a": "oin",
+  "b": "adrahil1",
+  "heading": "Óin and Adrahil I",
+  "headline": "No family connection is recorded between them.",
+  "paragraphs": [
+   "No family connection is recorded between them.",
+   "They belong to separate trees on the chart."
+  ],
+  "chain": [],
+  "highlighted": [
+   "adrahil1",
+   "oin"
+  ],
+  "overlays": []
+ },
+ {
+  "a": "elwe",
+  "b": "aule",
+  "heading": "Elwë Thingol and Aulë",
+  "headline": "No family connection is recorded between them.",
+  "paragraphs": [
+   "No family connection is recorded between them.",
+   "They belong to separate trees on the chart."
+  ],
+  "chain": [],
+  "highlighted": [
+   "aule",
+   "elwe"
+  ],
+  "overlays": []
+ },
+ {
+  "a": "samwise",
+  "b": "vardilme",
+  "heading": "Samwise and Vardilmë",
+  "headline": "No family connection is recorded between them.",
+  "paragraphs": [
+   "No family connection is recorded between them.",
+   "They belong to separate trees on the chart."
+  ],
+  "chain": [],
+  "highlighted": [
+   "samwise",
+   "vardilme"
+  ],
+  "overlays": []
+ },
+ {
+  "a": "elendur_i",
+  "b": "nienna",
+  "heading": "Elendur and Nienna",
+  "headline": "No family connection is recorded between them.",
+  "paragraphs": [
+   "No family connection is recorded between them.",
+   "They belong to separate trees on the chart."
+  ],
+  "chain": [],
+  "highlighted": [
+   "elendur_i",
+   "nienna"
+  ],
+  "overlays": []
+ },
+ {
+  "a": "angrod",
+  "b": "wt1",
+  "heading": "Angrod and First White Tree",
+  "headline": "No family connection is recorded between them.",
+  "paragraphs": [
+   "No family connection is recorded between them.",
+   "They belong to separate trees on the chart."
+  ],
+  "chain": [],
+  "highlighted": [
+   "angrod",
+   "wt1"
+  ],
+  "overlays": []
+ },
+ {
+  "a": "amlaith",
+  "b": "gloin",
+  "heading": "Amlaith and Glóin",
+  "headline": "No family connection is recorded between them.",
+  "paragraphs": [
+   "No family connection is recorded between them.",
+   "They belong to separate trees on the chart."
+  ],
+  "chain": [],
+  "highlighted": [
+   "amlaith",
+   "gloin"
+  ],
+  "overlays": []
+ },
+ {
+  "a": "oin_k",
+  "b": "yavanna",
+  "heading": "Óin and Yavanna",
+  "headline": "No family connection is recorded between them.",
+  "paragraphs": [
+   "No family connection is recorded between them.",
+   "They belong to separate trees on the chart."
+  ],
+  "chain": [],
+  "highlighted": [
+   "oin_k",
+   "yavanna"
+  ],
+  "overlays": []
+ },
+ {
+  "a": "caranthir",
+  "b": "earendur_l",
+  "heading": "Caranthir and Eärendur",
+  "headline": "They are distant kin: both descend from Finwë, through generations the records do not all name.",
+  "paragraphs": [
+   "They are distant kin: both descend from Finwë, through generations the records do not all name.",
+   "Nearest shared ancestor: Finwë"
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "caranthir",
+    "name": "Caranthir"
+   },
+   {
+    "step": "son of",
+    "id": "feanor",
+    "name": "Fëanor"
+   },
+   {
+    "step": "half-brother of",
+    "id": "fingolfin",
+    "name": "Fingolfin"
+   },
+   {
+    "step": "father of",
+    "id": "turgon",
+    "name": "Turgon"
+   },
+   {
+    "step": "father of",
+    "id": "idril",
+    "name": "Idril"
+   },
+   {
+    "step": "mother of",
+    "id": "earendil",
+    "name": "Eärendil"
+   },
+   {
+    "step": "father of",
+    "id": "elros",
+    "name": "Elros"
+   },
+   {
+    "step": "father of",
+    "id": "vardamir",
+    "name": "Vardamir"
+   },
+   {
+    "step": "father of",
+    "id": "taramandil",
+    "name": "Tar-Amandil"
+   },
+   {
+    "step": "father of",
+    "id": "tarelendil",
+    "name": "Tar-Elendil"
+   },
+   {
+    "step": "father of",
+    "id": "silmarien",
+    "name": "Silmariën"
+   },
+   {
+    "step": "mother of",
+    "id": "valandil_a",
+    "name": "Valandil"
+   },
+   {
+    "step": "forebear of",
+    "id": "earendur_l",
+    "name": "Eärendur"
+   }
+  ],
+  "highlighted": [
+   "caranthir",
+   "earendil",
+   "earendur_l",
+   "elros",
+   "feanor",
+   "fingolfin",
+   "finwe",
+   "idril",
+   "silmarien",
+   "taramandil",
+   "tarelendil",
+   "turgon",
+   "valandil_a",
+   "vardamir"
+  ],
+  "overlays": []
+ },
+ {
+  "a": "orome",
+  "b": "frumgar",
+  "heading": "Oromë and Frumgar",
+  "headline": "No family connection is recorded between them.",
+  "paragraphs": [
+   "No family connection is recorded between them.",
+   "They belong to separate trees on the chart."
+  ],
+  "chain": [],
+  "highlighted": [
+   "frumgar",
+   "orome"
+  ],
+  "overlays": []
+ },
+ {
+  "a": "greateagle",
+  "b": "aranuir",
+  "heading": "Lord of the Eagles and Aranuir",
+  "headline": "No family connection is recorded between them.",
+  "paragraphs": [
+   "No family connection is recorded between them.",
+   "They belong to separate trees on the chart."
+  ],
+  "chain": [],
+  "highlighted": [
+   "aranuir",
+   "greateagle"
+  ],
+  "overlays": []
+ },
+ {
+  "a": "pallando",
+  "b": "fimbrethil",
+  "heading": "Pallando and Fimbrethil",
+  "headline": "No family connection is recorded between them.",
+  "paragraphs": [
+   "No family connection is recorded between them.",
+   "They belong to separate trees on the chart."
+  ],
+  "chain": [],
+  "highlighted": [
+   "fimbrethil",
+   "pallando"
+  ],
+  "overlays": []
+ },
+ {
+  "a": "elros",
+  "b": "ecthelion2",
+  "heading": "Elros and Ecthelion II",
+  "headline": "They are connected through 34 steps, by marriage as well as blood.",
+  "paragraphs": [
+   "They are connected through 34 steps, by marriage as well as blood."
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "elros",
+    "name": "Elros"
+   },
+   {
+    "step": "brother of",
+    "id": "elrond",
+    "name": "Elrond"
+   },
+   {
+    "step": "father of",
+    "id": "arwen",
+    "name": "Arwen"
+   },
+   {
+    "step": "wife of",
+    "id": "aragorn",
+    "name": "Aragorn"
+   },
+   {
+    "step": "son of",
+    "id": "gilraen",
+    "name": "Gilraen"
+   },
+   {
+    "step": "daughter of",
+    "id": "dirhael",
+    "name": "Dírhael"
+   },
+   {
+    "step": "descendant of",
+    "id": "aranarth",
+    "name": "Aranarth"
+   },
+   {
+    "step": "son of",
+    "id": "firiel",
+    "name": "Fíriel"
+   },
+   {
+    "step": "daughter of",
+    "id": "ondoher",
+    "name": "Ondoher"
+   },
+   {
+    "step": "son of",
+    "id": "calimehtar_k",
+    "name": "Calimehtar"
+   },
+   {
+    "step": "son of",
+    "id": "narmacil2",
+    "name": "Narmacil II"
+   },
+   {
+    "step": "son of",
+    "id": "telumehtar",
+    "name": "Telumehtar"
+   },
+   {
+    "step": "son of",
+    "id": "tarondor_g",
+    "name": "Tarondor"
+   },
+   {
+    "step": "son of",
+    "id": "minastan",
+    "name": "Minastan"
+   },
+   {
+    "step": "son of",
+    "id": "minardil",
+    "name": "Minardil"
+   },
+   {
+    "step": "son of",
+    "id": "hyarmendacil2",
+    "name": "Hyarmendacil II"
+   },
+   {
+    "step": "son of",
+    "id": "aldamir",
+    "name": "Aldamir"
+   },
+   {
+    "step": "son of",
+    "id": "eldacar_g",
+    "name": "Eldacar"
+   },
+   {
+    "step": "son of",
+    "id": "vidumavi",
+    "name": "Vidumavi"
+   },
+   {
+    "step": "daughter of",
+    "id": "vidugavia",
+    "name": "Vidugavia"
+   },
+   {
+    "step": "forebear of",
+    "id": "marhari",
+    "name": "Marhari"
+   },
+   {
+    "step": "father of",
+    "id": "marhwini",
+    "name": "Marhwini"
+   },
+   {
+    "step": "father of",
+    "id": "forthwini",
+    "name": "Forthwini"
+   },
+   {
+    "step": "forebear of",
+    "id": "frumgar",
+    "name": "Frumgar"
+   },
+   {
+    "step": "father of",
+    "id": "fram",
+    "name": "Fram"
+   },
+   {
+    "step": "forebear of",
+    "id": "leod",
+    "name": "Léod"
+   },
+   {
+    "step": "father of",
+    "id": "eorl",
+    "name": "Eorl"
+   },
+   {
+    "step": "father of",
+    "id": "brego",
+    "name": "Brego"
+   },
+   {
+    "step": "father of",
+    "id": "eofor",
+    "name": "Eofor"
+   },
+   {
+    "step": "forebear of",
+    "id": "eomund",
+    "name": "Éomund"
+   },
+   {
+    "step": "father of",
+    "id": "eowyn",
+    "name": "Éowyn"
+   },
+   {
+    "step": "wife of",
+    "id": "faramir",
+    "name": "Faramir"
+   },
+   {
+    "step": "son of",
+    "id": "denethor2",
+    "name": "Denethor II"
+   },
+   {
+    "step": "son of",
+    "id": "ecthelion2",
+    "name": "Ecthelion II"
+   }
+  ],
+  "highlighted": [
+   "aldamir",
+   "aragorn",
+   "aranarth",
+   "arwen",
+   "brego",
+   "calimehtar_k",
+   "denethor2",
+   "dirhael",
+   "ecthelion2",
+   "eldacar_g",
+   "elrond",
+   "elros",
+   "eofor",
+   "eomund",
+   "eorl",
+   "eowyn",
+   "faramir",
+   "firiel",
+   "forthwini",
+   "fram",
+   "frumgar",
+   "gilraen",
+   "hyarmendacil2",
+   "leod",
+   "marhari",
+   "marhwini",
+   "minardil",
+   "minastan",
+   "narmacil2",
+   "ondoher",
+   "tarondor_g",
+   "telumehtar",
+   "vidugavia",
+   "vidumavi"
+  ],
+  "overlays": [
+   {
+    "d": "M2420,1105V1060H2145V1105",
+    "ids": [
+     "elros",
+     "elrond"
+    ]
+   }
+  ]
+ },
+ {
+  "a": "eldarion",
+  "b": "eowyn",
+  "heading": "Eldarion and Éowyn",
+  "headline": "They are distant kin: both descend from Vidugavia, through generations the records do not all name.",
+  "paragraphs": [
+   "They are distant kin: both descend from Vidugavia, through generations the records do not all name.",
+   "Nearest shared ancestor: Vidugavia"
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "eldarion",
+    "name": "Eldarion"
+   },
+   {
+    "step": "son of",
+    "id": "aragorn",
+    "name": "Aragorn"
+   },
+   {
+    "step": "son of",
+    "id": "gilraen",
+    "name": "Gilraen"
+   },
+   {
+    "step": "daughter of",
+    "id": "dirhael",
+    "name": "Dírhael"
+   },
+   {
+    "step": "descendant of",
+    "id": "aranarth",
+    "name": "Aranarth"
+   },
+   {
+    "step": "son of",
+    "id": "firiel",
+    "name": "Fíriel"
+   },
+   {
+    "step": "daughter of",
+    "id": "ondoher",
+    "name": "Ondoher"
+   },
+   {
+    "step": "son of",
+    "id": "calimehtar_k",
+    "name": "Calimehtar"
+   },
+   {
+    "step": "son of",
+    "id": "narmacil2",
+    "name": "Narmacil II"
+   },
+   {
+    "step": "son of",
+    "id": "telumehtar",
+    "name": "Telumehtar"
+   },
+   {
+    "step": "son of",
+    "id": "tarondor_g",
+    "name": "Tarondor"
+   },
+   {
+    "step": "son of",
+    "id": "minastan",
+    "name": "Minastan"
+   },
+   {
+    "step": "son of",
+    "id": "minardil",
+    "name": "Minardil"
+   },
+   {
+    "step": "son of",
+    "id": "hyarmendacil2",
+    "name": "Hyarmendacil II"
+   },
+   {
+    "step": "son of",
+    "id": "aldamir",
+    "name": "Aldamir"
+   },
+   {
+    "step": "son of",
+    "id": "eldacar_g",
+    "name": "Eldacar"
+   },
+   {
+    "step": "son of",
+    "id": "vidumavi",
+    "name": "Vidumavi"
+   },
+   {
+    "step": "daughter of",
+    "id": "vidugavia",
+    "name": "Vidugavia"
+   },
+   {
+    "step": "forebear of",
+    "id": "marhari",
+    "name": "Marhari"
+   },
+   {
+    "step": "father of",
+    "id": "marhwini",
+    "name": "Marhwini"
+   },
+   {
+    "step": "father of",
+    "id": "forthwini",
+    "name": "Forthwini"
+   },
+   {
+    "step": "forebear of",
+    "id": "frumgar",
+    "name": "Frumgar"
+   },
+   {
+    "step": "father of",
+    "id": "fram",
+    "name": "Fram"
+   },
+   {
+    "step": "forebear of",
+    "id": "leod",
+    "name": "Léod"
+   },
+   {
+    "step": "father of",
+    "id": "eorl",
+    "name": "Eorl"
+   },
+   {
+    "step": "father of",
+    "id": "brego",
+    "name": "Brego"
+   },
+   {
+    "step": "father of",
+    "id": "eofor",
+    "name": "Eofor"
+   },
+   {
+    "step": "forebear of",
+    "id": "eomund",
+    "name": "Éomund"
+   },
+   {
+    "step": "father of",
+    "id": "eowyn",
+    "name": "Éowyn"
+   }
+  ],
+  "highlighted": [
+   "aldamir",
+   "aragorn",
+   "aranarth",
+   "brego",
+   "calimehtar_k",
+   "dirhael",
+   "eldacar_g",
+   "eldarion",
+   "eofor",
+   "eomund",
+   "eorl",
+   "eowyn",
+   "firiel",
+   "forthwini",
+   "fram",
+   "frumgar",
+   "gilraen",
+   "hyarmendacil2",
+   "leod",
+   "marhari",
+   "marhwini",
+   "minardil",
+   "minastan",
+   "narmacil2",
+   "ondoher",
+   "tarondor_g",
+   "telumehtar",
+   "vidugavia",
+   "vidumavi"
+  ],
+  "overlays": []
+ },
+ {
+  "a": "aragost",
+  "b": "turgon_s",
+  "heading": "Aragost and Turgon",
+  "headline": "They are connected through 35 steps, by marriage as well as blood.",
+  "paragraphs": [
+   "They are connected through 35 steps, by marriage as well as blood."
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "aragost",
+    "name": "Aragost"
+   },
+   {
+    "step": "son of",
+    "id": "arahad1",
+    "name": "Arahad I"
+   },
+   {
+    "step": "son of",
+    "id": "araglas",
+    "name": "Araglas"
+   },
+   {
+    "step": "son of",
+    "id": "aragorn1",
+    "name": "Aragorn I"
+   },
+   {
+    "step": "son of",
+    "id": "aravir",
+    "name": "Aravir"
+   },
+   {
+    "step": "son of",
+    "id": "aranuir",
+    "name": "Aranuir"
+   },
+   {
+    "step": "son of",
+    "id": "arahael",
+    "name": "Arahael"
+   },
+   {
+    "step": "son of",
+    "id": "aranarth",
+    "name": "Aranarth"
+   },
+   {
+    "step": "son of",
+    "id": "firiel",
+    "name": "Fíriel"
+   },
+   {
+    "step": "daughter of",
+    "id": "ondoher",
+    "name": "Ondoher"
+   },
+   {
+    "step": "son of",
+    "id": "calimehtar_k",
+    "name": "Calimehtar"
+   },
+   {
+    "step": "son of",
+    "id": "narmacil2",
+    "name": "Narmacil II"
+   },
+   {
+    "step": "son of",
+    "id": "telumehtar",
+    "name": "Telumehtar"
+   },
+   {
+    "step": "son of",
+    "id": "tarondor_g",
+    "name": "Tarondor"
+   },
+   {
+    "step": "son of",
+    "id": "minastan",
+    "name": "Minastan"
+   },
+   {
+    "step": "son of",
+    "id": "minardil",
+    "name": "Minardil"
+   },
+   {
+    "step": "son of",
+    "id": "hyarmendacil2",
+    "name": "Hyarmendacil II"
+   },
+   {
+    "step": "son of",
+    "id": "aldamir",
+    "name": "Aldamir"
+   },
+   {
+    "step": "son of",
+    "id": "eldacar_g",
+    "name": "Eldacar"
+   },
+   {
+    "step": "son of",
+    "id": "vidumavi",
+    "name": "Vidumavi"
+   },
+   {
+    "step": "daughter of",
+    "id": "vidugavia",
+    "name": "Vidugavia"
+   },
+   {
+    "step": "forebear of",
+    "id": "marhari",
+    "name": "Marhari"
+   },
+   {
+    "step": "father of",
+    "id": "marhwini",
+    "name": "Marhwini"
+   },
+   {
+    "step": "father of",
+    "id": "forthwini",
+    "name": "Forthwini"
+   },
+   {
+    "step": "forebear of",
+    "id": "frumgar",
+    "name": "Frumgar"
+   },
+   {
+    "step": "father of",
+    "id": "fram",
+    "name": "Fram"
+   },
+   {
+    "step": "forebear of",
+    "id": "leod",
+    "name": "Léod"
+   },
+   {
+    "step": "father of",
+    "id": "eorl",
+    "name": "Eorl"
+   },
+   {
+    "step": "father of",
+    "id": "brego",
+    "name": "Brego"
+   },
+   {
+    "step": "father of",
+    "id": "eofor",
+    "name": "Eofor"
+   },
+   {
+    "step": "forebear of",
+    "id": "eomund",
+    "name": "Éomund"
+   },
+   {
+    "step": "father of",
+    "id": "eowyn",
+    "name": "Éowyn"
+   },
+   {
+    "step": "wife of",
+    "id": "faramir",
+    "name": "Faramir"
+   },
+   {
+    "step": "son of",
+    "id": "denethor2",
+    "name": "Denethor II"
+   },
+   {
+    "step": "son of",
+    "id": "ecthelion2",
+    "name": "Ecthelion II"
+   },
+   {
+    "step": "son of",
+    "id": "turgon_s",
+    "name": "Turgon"
+   }
+  ],
+  "highlighted": [
+   "aldamir",
+   "araglas",
+   "aragorn1",
+   "aragost",
+   "arahad1",
+   "arahael",
+   "aranarth",
+   "aranuir",
+   "aravir",
+   "brego",
+   "calimehtar_k",
+   "denethor2",
+   "ecthelion2",
+   "eldacar_g",
+   "eofor",
+   "eomund",
+   "eorl",
+   "eowyn",
+   "faramir",
+   "firiel",
+   "forthwini",
+   "fram",
+   "frumgar",
+   "hyarmendacil2",
+   "leod",
+   "marhari",
+   "marhwini",
+   "minardil",
+   "minastan",
+   "narmacil2",
+   "ondoher",
+   "tarondor_g",
+   "telumehtar",
+   "turgon_s",
+   "vidugavia",
+   "vidumavi"
+  ],
+  "overlays": []
+ },
+ {
+  "a": "elwing",
+  "b": "ulfang",
+  "heading": "Elwing and Ulfang",
+  "headline": "No family connection is recorded between them.",
+  "paragraphs": [
+   "No family connection is recorded between them.",
+   "They belong to separate trees on the chart."
+  ],
+  "chain": [],
+  "highlighted": [
+   "elwing",
+   "ulfang"
+  ],
+  "overlays": []
+ },
+ {
+  "a": "turin2",
+  "b": "caliondo",
+  "heading": "Túrin II and Caliondo",
+  "headline": "They are connected through 40 steps, by marriage as well as blood.",
+  "paragraphs": [
+   "They are connected through 40 steps, by marriage as well as blood."
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "turin2",
+    "name": "Túrin II"
+   },
+   {
+    "step": "father of",
+    "id": "turgon_s",
+    "name": "Turgon"
+   },
+   {
+    "step": "father of",
+    "id": "ecthelion2",
+    "name": "Ecthelion II"
+   },
+   {
+    "step": "father of",
+    "id": "denethor2",
+    "name": "Denethor II"
+   },
+   {
+    "step": "father of",
+    "id": "faramir",
+    "name": "Faramir"
+   },
+   {
+    "step": "husband of",
+    "id": "eowyn",
+    "name": "Éowyn"
+   },
+   {
+    "step": "daughter of",
+    "id": "eomund",
+    "name": "Éomund"
+   },
+   {
+    "step": "descendant of",
+    "id": "eofor",
+    "name": "Eofor"
+   },
+   {
+    "step": "son of",
+    "id": "brego",
+    "name": "Brego"
+   },
+   {
+    "step": "son of",
+    "id": "eorl",
+    "name": "Eorl"
+   },
+   {
+    "step": "son of",
+    "id": "leod",
+    "name": "Léod"
+   },
+   {
+    "step": "descendant of",
+    "id": "fram",
+    "name": "Fram"
+   },
+   {
+    "step": "son of",
+    "id": "frumgar",
+    "name": "Frumgar"
+   },
+   {
+    "step": "descendant of",
+    "id": "forthwini",
+    "name": "Forthwini"
+   },
+   {
+    "step": "son of",
+    "id": "marhwini",
+    "name": "Marhwini"
+   },
+   {
+    "step": "son of",
+    "id": "marhari",
+    "name": "Marhari"
+   },
+   {
+    "step": "descendant of",
+    "id": "vidugavia",
+    "name": "Vidugavia"
+   },
+   {
+    "step": "father of",
+    "id": "vidumavi",
+    "name": "Vidumavi"
+   },
+   {
+    "step": "mother of",
+    "id": "eldacar_g",
+    "name": "Eldacar"
+   },
+   {
+    "step": "father of",
+    "id": "aldamir",
+    "name": "Aldamir"
+   },
+   {
+    "step": "father of",
+    "id": "hyarmendacil2",
+    "name": "Hyarmendacil II"
+   },
+   {
+    "step": "father of",
+    "id": "minardil",
+    "name": "Minardil"
+   },
+   {
+    "step": "father of",
+    "id": "minastan",
+    "name": "Minastan"
+   },
+   {
+    "step": "father of",
+    "id": "tarondor_g",
+    "name": "Tarondor"
+   },
+   {
+    "step": "father of",
+    "id": "telumehtar",
+    "name": "Telumehtar"
+   },
+   {
+    "step": "father of",
+    "id": "narmacil2",
+    "name": "Narmacil II"
+   },
+   {
+    "step": "father of",
+    "id": "calimehtar_k",
+    "name": "Calimehtar"
+   },
+   {
+    "step": "father of",
+    "id": "ondoher",
+    "name": "Ondoher"
+   },
+   {
+    "step": "father of",
+    "id": "firiel",
+    "name": "Fíriel"
+   },
+   {
+    "step": "mother of",
+    "id": "aranarth",
+    "name": "Aranarth"
+   },
+   {
+    "step": "forebear of",
+    "id": "dirhael",
+    "name": "Dírhael"
+   },
+   {
+    "step": "father of",
+    "id": "gilraen",
+    "name": "Gilraen"
+   },
+   {
+    "step": "mother of",
+    "id": "aragorn",
+    "name": "Aragorn"
+   },
+   {
+    "step": "husband of",
+    "id": "arwen",
+    "name": "Arwen"
+   },
+   {
+    "step": "daughter of",
+    "id": "elrond",
+    "name": "Elrond"
+   },
+   {
+    "step": "brother of",
+    "id": "elros",
+    "name": "Elros"
+   },
+   {
+    "step": "father of",
+    "id": "vardamir",
+    "name": "Vardamir"
+   },
+   {
+    "step": "father of",
+    "id": "taramandil",
+    "name": "Tar-Amandil"
+   },
+   {
+    "step": "father of",
+    "id": "earendur_p",
+    "name": "Eärendur"
+   },
+   {
+    "step": "father of",
+    "id": "caliondo",
+    "name": "Caliondo"
+   }
+  ],
+  "highlighted": [
+   "aldamir",
+   "aragorn",
+   "aranarth",
+   "arwen",
+   "brego",
+   "calimehtar_k",
+   "caliondo",
+   "denethor2",
+   "dirhael",
+   "earendur_p",
+   "ecthelion2",
+   "eldacar_g",
+   "elrond",
+   "elros",
+   "eofor",
+   "eomund",
+   "eorl",
+   "eowyn",
+   "faramir",
+   "firiel",
+   "forthwini",
+   "fram",
+   "frumgar",
+   "gilraen",
+   "hyarmendacil2",
+   "leod",
+   "marhari",
+   "marhwini",
+   "minardil",
+   "minastan",
+   "narmacil2",
+   "ondoher",
+   "taramandil",
+   "tarondor_g",
+   "telumehtar",
+   "turgon_s",
+   "turin2",
+   "vardamir",
+   "vidugavia",
+   "vidumavi"
+  ],
+  "overlays": [
+   {
+    "d": "M2145,1105V1060H2420V1105",
+    "ids": [
+     "elrond",
+     "elros"
+    ]
+   }
+  ]
+ },
+ {
+  "a": "faramir",
+  "b": "mairen",
+  "heading": "Faramir and Mairen",
+  "headline": "They are connected through 35 steps, by marriage as well as blood.",
+  "paragraphs": [
+   "They are connected through 35 steps, by marriage as well as blood."
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "faramir",
+    "name": "Faramir"
+   },
+   {
+    "step": "husband of",
+    "id": "eowyn",
+    "name": "Éowyn"
+   },
+   {
+    "step": "daughter of",
+    "id": "eomund",
+    "name": "Éomund"
+   },
+   {
+    "step": "descendant of",
+    "id": "eofor",
+    "name": "Eofor"
+   },
+   {
+    "step": "son of",
+    "id": "brego",
+    "name": "Brego"
+   },
+   {
+    "step": "son of",
+    "id": "eorl",
+    "name": "Eorl"
+   },
+   {
+    "step": "son of",
+    "id": "leod",
+    "name": "Léod"
+   },
+   {
+    "step": "descendant of",
+    "id": "fram",
+    "name": "Fram"
+   },
+   {
+    "step": "son of",
+    "id": "frumgar",
+    "name": "Frumgar"
+   },
+   {
+    "step": "descendant of",
+    "id": "forthwini",
+    "name": "Forthwini"
+   },
+   {
+    "step": "son of",
+    "id": "marhwini",
+    "name": "Marhwini"
+   },
+   {
+    "step": "son of",
+    "id": "marhari",
+    "name": "Marhari"
+   },
+   {
+    "step": "descendant of",
+    "id": "vidugavia",
+    "name": "Vidugavia"
+   },
+   {
+    "step": "father of",
+    "id": "vidumavi",
+    "name": "Vidumavi"
+   },
+   {
+    "step": "mother of",
+    "id": "eldacar_g",
+    "name": "Eldacar"
+   },
+   {
+    "step": "father of",
+    "id": "aldamir",
+    "name": "Aldamir"
+   },
+   {
+    "step": "father of",
+    "id": "hyarmendacil2",
+    "name": "Hyarmendacil II"
+   },
+   {
+    "step": "father of",
+    "id": "minardil",
+    "name": "Minardil"
+   },
+   {
+    "step": "father of",
+    "id": "minastan",
+    "name": "Minastan"
+   },
+   {
+    "step": "father of",
+    "id": "tarondor_g",
+    "name": "Tarondor"
+   },
+   {
+    "step": "father of",
+    "id": "telumehtar",
+    "name": "Telumehtar"
+   },
+   {
+    "step": "father of",
+    "id": "narmacil2",
+    "name": "Narmacil II"
+   },
+   {
+    "step": "father of",
+    "id": "calimehtar_k",
+    "name": "Calimehtar"
+   },
+   {
+    "step": "father of",
+    "id": "ondoher",
+    "name": "Ondoher"
+   },
+   {
+    "step": "father of",
+    "id": "firiel",
+    "name": "Fíriel"
+   },
+   {
+    "step": "mother of",
+    "id": "aranarth",
+    "name": "Aranarth"
+   },
+   {
+    "step": "forebear of",
+    "id": "dirhael",
+    "name": "Dírhael"
+   },
+   {
+    "step": "father of",
+    "id": "gilraen",
+    "name": "Gilraen"
+   },
+   {
+    "step": "mother of",
+    "id": "aragorn",
+    "name": "Aragorn"
+   },
+   {
+    "step": "husband of",
+    "id": "arwen",
+    "name": "Arwen"
+   },
+   {
+    "step": "daughter of",
+    "id": "elrond",
+    "name": "Elrond"
+   },
+   {
+    "step": "brother of",
+    "id": "elros",
+    "name": "Elros"
+   },
+   {
+    "step": "father of",
+    "id": "vardamir",
+    "name": "Vardamir"
+   },
+   {
+    "step": "father of",
+    "id": "taramandil",
+    "name": "Tar-Amandil"
+   },
+   {
+    "step": "father of",
+    "id": "mairen",
+    "name": "Mairen"
+   }
+  ],
+  "highlighted": [
+   "aldamir",
+   "aragorn",
+   "aranarth",
+   "arwen",
+   "brego",
+   "calimehtar_k",
+   "dirhael",
+   "eldacar_g",
+   "elrond",
+   "elros",
+   "eofor",
+   "eomund",
+   "eorl",
+   "eowyn",
+   "faramir",
+   "firiel",
+   "forthwini",
+   "fram",
+   "frumgar",
+   "gilraen",
+   "hyarmendacil2",
+   "leod",
+   "mairen",
+   "marhari",
+   "marhwini",
+   "minardil",
+   "minastan",
+   "narmacil2",
+   "ondoher",
+   "taramandil",
+   "tarondor_g",
+   "telumehtar",
+   "vardamir",
+   "vidugavia",
+   "vidumavi"
+  ],
+  "overlays": [
+   {
+    "d": "M2145,1105V1060H2420V1105",
+    "ids": [
+     "elrond",
+     "elros"
+    ]
+   }
+  ]
+ },
+ {
+  "a": "wulf",
+  "b": "tarelendil",
+  "heading": "Wulf and Tar-Elendil",
+  "headline": "They are connected through 36 steps, by marriage as well as blood.",
+  "paragraphs": [
+   "They are connected through 36 steps, by marriage as well as blood."
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "wulf",
+    "name": "Wulf"
+   },
+   {
+    "step": "son of",
+    "id": "freca",
+    "name": "Freca"
+   },
+   {
+    "step": "descendant of",
+    "id": "freawine",
+    "name": "Fréawine"
+   },
+   {
+    "step": "son of",
+    "id": "frea",
+    "name": "Fréa"
+   },
+   {
+    "step": "son of",
+    "id": "aldor",
+    "name": "Aldor"
+   },
+   {
+    "step": "son of",
+    "id": "brego",
+    "name": "Brego"
+   },
+   {
+    "step": "son of",
+    "id": "eorl",
+    "name": "Eorl"
+   },
+   {
+    "step": "son of",
+    "id": "leod",
+    "name": "Léod"
+   },
+   {
+    "step": "descendant of",
+    "id": "fram",
+    "name": "Fram"
+   },
+   {
+    "step": "son of",
+    "id": "frumgar",
+    "name": "Frumgar"
+   },
+   {
+    "step": "descendant of",
+    "id": "forthwini",
+    "name": "Forthwini"
+   },
+   {
+    "step": "son of",
+    "id": "marhwini",
+    "name": "Marhwini"
+   },
+   {
+    "step": "son of",
+    "id": "marhari",
+    "name": "Marhari"
+   },
+   {
+    "step": "descendant of",
+    "id": "vidugavia",
+    "name": "Vidugavia"
+   },
+   {
+    "step": "father of",
+    "id": "vidumavi",
+    "name": "Vidumavi"
+   },
+   {
+    "step": "mother of",
+    "id": "eldacar_g",
+    "name": "Eldacar"
+   },
+   {
+    "step": "father of",
+    "id": "aldamir",
+    "name": "Aldamir"
+   },
+   {
+    "step": "father of",
+    "id": "hyarmendacil2",
+    "name": "Hyarmendacil II"
+   },
+   {
+    "step": "father of",
+    "id": "minardil",
+    "name": "Minardil"
+   },
+   {
+    "step": "father of",
+    "id": "minastan",
+    "name": "Minastan"
+   },
+   {
+    "step": "father of",
+    "id": "tarondor_g",
+    "name": "Tarondor"
+   },
+   {
+    "step": "father of",
+    "id": "telumehtar",
+    "name": "Telumehtar"
+   },
+   {
+    "step": "father of",
+    "id": "narmacil2",
+    "name": "Narmacil II"
+   },
+   {
+    "step": "father of",
+    "id": "calimehtar_k",
+    "name": "Calimehtar"
+   },
+   {
+    "step": "father of",
+    "id": "ondoher",
+    "name": "Ondoher"
+   },
+   {
+    "step": "father of",
+    "id": "firiel",
+    "name": "Fíriel"
+   },
+   {
+    "step": "mother of",
+    "id": "aranarth",
+    "name": "Aranarth"
+   },
+   {
+    "step": "forebear of",
+    "id": "dirhael",
+    "name": "Dírhael"
+   },
+   {
+    "step": "father of",
+    "id": "gilraen",
+    "name": "Gilraen"
+   },
+   {
+    "step": "mother of",
+    "id": "aragorn",
+    "name": "Aragorn"
+   },
+   {
+    "step": "husband of",
+    "id": "arwen",
+    "name": "Arwen"
+   },
+   {
+    "step": "daughter of",
+    "id": "elrond",
+    "name": "Elrond"
+   },
+   {
+    "step": "brother of",
+    "id": "elros",
+    "name": "Elros"
+   },
+   {
+    "step": "father of",
+    "id": "vardamir",
+    "name": "Vardamir"
+   },
+   {
+    "step": "father of",
+    "id": "taramandil",
+    "name": "Tar-Amandil"
+   },
+   {
+    "step": "father of",
+    "id": "tarelendil",
+    "name": "Tar-Elendil"
+   }
+  ],
+  "highlighted": [
+   "aldamir",
+   "aldor",
+   "aragorn",
+   "aranarth",
+   "arwen",
+   "brego",
+   "calimehtar_k",
+   "dirhael",
+   "eldacar_g",
+   "elrond",
+   "elros",
+   "eorl",
+   "firiel",
+   "forthwini",
+   "fram",
+   "frea",
+   "freawine",
+   "freca",
+   "frumgar",
+   "gilraen",
+   "hyarmendacil2",
+   "leod",
+   "marhari",
+   "marhwini",
+   "minardil",
+   "minastan",
+   "narmacil2",
+   "ondoher",
+   "taramandil",
+   "tarelendil",
+   "tarondor_g",
+   "telumehtar",
+   "vardamir",
+   "vidugavia",
+   "vidumavi",
+   "wulf"
+  ],
+  "overlays": [
+   {
+    "d": "M2145,1105V1060H2420V1105",
+    "ids": [
+     "elrond",
+     "elros"
+    ]
+   }
+  ]
+ },
+ {
+  "a": "bombur",
+  "b": "lenwe",
+  "heading": "Bombur and Lenwë",
+  "headline": "No family connection is recorded between them.",
+  "paragraphs": [
+   "No family connection is recorded between them.",
+   "They belong to separate trees on the chart."
+  ],
+  "chain": [],
+  "highlighted": [
+   "bombur",
+   "lenwe"
+  ],
+  "overlays": []
+ },
+ {
+  "a": "dis",
+  "b": "cemendur",
+  "heading": "Dís and Cemendur",
+  "headline": "No family connection is recorded between them.",
+  "paragraphs": [
+   "No family connection is recorded between them.",
+   "They belong to separate trees on the chart."
+  ],
+  "chain": [],
+  "highlighted": [
+   "cemendur",
+   "dis"
+  ],
+  "overlays": []
+ },
+ {
+  "a": "arciryas",
+  "b": "ciryon",
+  "heading": "Arciryas and Ciryon",
+  "headline": "They are connected through 24 steps, by marriage as well as blood.",
+  "paragraphs": [
+   "They are connected through 24 steps, by marriage as well as blood.",
+   "They also share an ancestor far back: Elendil."
+  ],
+  "chain": [
+   {
+    "step": "",
+    "id": "arciryas",
+    "name": "Arciryas"
+   },
+   {
+    "step": "brother of",
+    "id": "narmacil2",
+    "name": "Narmacil II"
+   },
+   {
+    "step": "father of",
+    "id": "calimehtar_k",
+    "name": "Calimehtar"
+   },
+   {
+    "step": "father of",
+    "id": "ondoher",
+    "name": "Ondoher"
+   },
+   {
+    "step": "father of",
+    "id": "firiel",
+    "name": "Fíriel"
+   },
+   {
+    "step": "mother of",
+    "id": "aranarth",
+    "name": "Aranarth"
+   },
+   {
+    "step": "forebear of",
+    "id": "dirhael",
+    "name": "Dírhael"
+   },
+   {
+    "step": "father of",
+    "id": "gilraen",
+    "name": "Gilraen"
+   },
+   {
+    "step": "mother of",
+    "id": "aragorn",
+    "name": "Aragorn"
+   },
+   {
+    "step": "husband of",
+    "id": "arwen",
+    "name": "Arwen"
+   },
+   {
+    "step": "daughter of",
+    "id": "elrond",
+    "name": "Elrond"
+   },
+   {
+    "step": "brother of",
+    "id": "elros",
+    "name": "Elros"
+   },
+   {
+    "step": "father of",
+    "id": "vardamir",
+    "name": "Vardamir"
+   },
+   {
+    "step": "father of",
+    "id": "taramandil",
+    "name": "Tar-Amandil"
+   },
+   {
+    "step": "father of",
+    "id": "tarelendil",
+    "name": "Tar-Elendil"
+   },
+   {
+    "step": "father of",
+    "id": "silmarien",
+    "name": "Silmariën"
+   },
+   {
+    "step": "mother of",
+    "id": "valandil_a",
+    "name": "Valandil"
+   },
+   {
+    "step": "forebear of",
+    "id": "earendur_l",
+    "name": "Eärendur"
+   },
+   {
+    "step": "forebear of",
+    "id": "numendil",
+    "name": "Númendil"
+   },
+   {
+    "step": "father of",
+    "id": "amandil",
+    "name": "Amandil"
+   },
+   {
+    "step": "father of",
+    "id": "elendil",
+    "name": "Elendil"
+   },
+   {
+    "step": "father of",
+    "id": "isildur",
+    "name": "Isildur"
+   },
+   {
+    "step": "father of",
+    "id": "ciryon",
+    "name": "Ciryon"
+   }
+  ],
+  "highlighted": [
+   "amandil",
+   "aragorn",
+   "aranarth",
+   "arciryas",
+   "arwen",
+   "calimehtar_k",
+   "ciryon",
+   "dirhael",
+   "earendur_l",
+   "elendil",
+   "elrond",
+   "elros",
+   "firiel",
+   "gilraen",
+   "isildur",
+   "narmacil2",
+   "numendil",
+   "ondoher",
+   "silmarien",
+   "taramandil",
+   "tarelendil",
+   "valandil_a",
+   "vardamir"
+  ],
+  "overlays": [
+   {
+    "d": "M2440,4091V4081H2230V4091",
+    "ids": [
+     "arciryas",
+     "narmacil2"
+    ]
+   },
+   {
+    "d": "M2145,1105V1060H2420V1105",
+    "ids": [
+     "elrond",
+     "elros"
+    ]
+   }
+  ]
+ }
+]
