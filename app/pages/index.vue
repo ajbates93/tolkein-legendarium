@@ -108,7 +108,10 @@ onBeforeUnmount(() => { document.removeEventListener("pointerdown", onDocDown); 
 <template>
   <div class="app">
     <header class="bar top">
-      <h1>Peoples of Middle-earth</h1>
+      <div class="brand">
+        <h1>Peoples of Middle-earth</h1>
+        <a class="credit" href="https://alexbates.dev" rel="author">by Alex Bates</a>
+      </div>
       <SearchBox />
       <nav class="menus" aria-label="Tree options">
         <div class="menu" :class="{ open: openMenu === 'peoples' }">
@@ -203,6 +206,7 @@ onBeforeUnmount(() => { document.removeEventListener("pointerdown", onDocDown); 
             <p>From the Music of the Ainur to the Fourth Age. Hover a name for its story; select it to trace the bloodline.</p>
             <p>Every people on the original chart: Ainur, Elves, Dwarves, Men, Hobbits, Ents, Eagles and the servants of the Enemy.</p>
             <p>Relationships follow the “Definitive Family Tree of the Tolkien Legendarium” (v7) by u/PotterGandalf117. Biographies summarise J.R.R. Tolkien's writings.</p>
+            <p>Made by Alex Bates. More at <a href="https://alexbates.dev" rel="author">alexbates.dev</a>.</p>
           </div>
         </div>
       </nav>

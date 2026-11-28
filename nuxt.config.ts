@@ -44,6 +44,7 @@ export default defineNuxtConfig({
             "An interactive family tree of every people in Tolkien's legendarium: hover for biographies, trace bloodlines, and ask how any two people are related.",
         },
         { name: "color-scheme", content: "light dark" },
+        { name: "author", content: "Alex Bates" },
       ],
     },
   },

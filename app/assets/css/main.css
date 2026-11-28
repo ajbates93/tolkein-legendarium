@@ -208,3 +208,10 @@ header.top .find input,header.top .find.wide input{width:100%}
 .sil-dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:0 0 auto}
 .sil-dot.sil-0{background:var(--sil-0)}.sil-dot.sil-1{background:var(--sil-1)}.sil-dot.sil-2{background:var(--sil-2)}
 .sil-dot:last-of-type{margin-right:3px}
+/* Title with a quiet credit beside it. */
+.brand{display:flex;align-items:baseline;gap:10px;flex:0 0 auto;min-width:0}
+.brand h1{white-space:nowrap}
+.credit{font-size:.74rem;color:var(--muted);text-decoration:none;white-space:nowrap}
+.credit:hover,.credit:focus-visible{color:var(--accent);text-decoration:underline}
+.menu-panel.about a{color:var(--accent)}
+@media (max-width:640px){ .brand{flex:1 1 100%} header.top .brand h1{flex:0 0 auto} }
