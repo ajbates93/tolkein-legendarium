@@ -11,6 +11,12 @@ export async function alignToLegacy(legacyPage, rebuildPage, width) {
     if (R !== L.h) await rebuildPage.setViewportSize({ width, height: vp.height + L.h - R });
   };
   await fix();
+  // Apply the style before the page's own scripts run on the reload, so anything the app does on load
+  // (such as centring on a #hash person) already sees the aligned stage.
+  await rebuildPage.addInitScript((top) => {
+    const add = () => { const st = document.createElement("style"); st.textContent = `header.top{box-sizing:border-box;height:${top}px;overflow:visible}.zoom.on-tree{visibility:hidden}`; document.documentElement.appendChild(st); };
+    if (document.documentElement) add(); else document.addEventListener("readystatechange", add, { once: true });
+  }, L.top);
   await rebuildPage.reload();
   await rebuildPage.evaluate(() => document.fonts.ready);
   await inject(L.top);

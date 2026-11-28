@@ -215,3 +215,13 @@ header.top .find input,header.top .find.wide input{width:100%}
 .credit:hover,.credit:focus-visible{color:var(--accent);text-decoration:underline}
 .menu-panel.about a{color:var(--accent)}
 @media (max-width:640px){ .brand{flex:1 1 100%} header.top .brand h1{flex:0 0 auto} }
+/* Light/dark toggle: a round icon button like (i). Shows the sun in dark mode and the moon in light mode. */
+.menu-btn.icon{width:34px;padding:0;justify-content:center;border-radius:50%}
+.theme-btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.theme-btn .sun circle{fill:currentColor;stroke:none}
+.theme-btn .moon path{fill:currentColor;stroke:none}
+.theme-btn .sun{display:none}
+:root[data-theme="dark"] .theme-btn .sun{display:block}:root[data-theme="dark"] .theme-btn .moon{display:none}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .theme-btn .sun{display:block} :root:not([data-theme="light"]) .theme-btn .moon{display:none} }
+:root[data-theme="light"]{color-scheme:light}
+@media (max-width:640px){ .menu-btn.icon{width:30px} }

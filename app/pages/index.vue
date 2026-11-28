@@ -188,6 +188,7 @@ onBeforeUnmount(() => { document.removeEventListener("pointerdown", onDocDown); 
           </div>
         </div>
         <button id="tbtn" type="button" class="menu-btn" :aria-pressed="state.timeOn" @click="toggleTime">Timeline</button>
+        <ThemeToggle />
         <div class="menu" :class="{ open: openMenu === 'about' }">
           <button
             id="about-btn"

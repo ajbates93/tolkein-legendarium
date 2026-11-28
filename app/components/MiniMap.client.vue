@@ -66,8 +66,13 @@ onMounted(async () => {
   drawMini();
   window.addEventListener("resize", drawMini);
   mq?.addEventListener("change", drawMini);
+  // Redraw when the visitor switches between light and dark.
+  themeObserver = new MutationObserver(drawMini);
+  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 });
+let themeObserver: MutationObserver | null = null;
 onBeforeUnmount(() => {
+  themeObserver?.disconnect();
   window.removeEventListener("resize", drawMini);
   mq?.removeEventListener("change", drawMini);
 });

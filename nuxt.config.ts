@@ -46,6 +46,13 @@ export default defineNuxtConfig({
         { name: "color-scheme", content: "light dark" },
         { name: "author", content: "Alex Bates" },
       ],
+      // Apply a visitor's saved light or dark choice before the first paint (see ThemeToggle.vue).
+      script: [
+        {
+          innerHTML:
+            "try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}",
+        },
+      ],
     },
   },
   runtimeConfig: {
