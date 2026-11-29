@@ -211,6 +211,9 @@ function focusNode(id: string) {
 }
 function onCanvasFocus() {
   if (pts.size) return;
+  // Only keyboard focus should show a card. A tap or click also focuses the canvas (after the pointer is released),
+  // and without this check tapping empty space to deselect opened the card of whoever was nearest the centre.
+  if (!canvas.value?.matches(":focus-visible")) return;
   focusNode(kbFocus.value ?? state.selected ?? nearestToCentre());
 }
 function onCanvasBlur() {
