@@ -1,0 +1,66 @@
+name: Suggest a missing character
+description: Someone from Tolkien's writings who is not on the chart yet.
+title: "New character: "
+labels: ["new character"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        New characters are added by hand, because each one needs placing on the chart and joining to their family. Please read the [source policy](https://github.com/ajbates93/tolkein-legendarium/blob/main/CONTRIBUTING.md#which-sources-count) first.
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      placeholder: Elrond
+    validations:
+      required: true
+  - type: input
+    id: aka
+    attributes:
+      label: Other names or titles
+      placeholder: Peredhel, Lord of Rivendell
+  - type: input
+    id: people
+    attributes:
+      label: People
+      description: Elf (and which clan), Man, Dwarf, Hobbit, Maia and so on.
+    validations:
+      required: true
+  - type: textarea
+    id: family
+    attributes:
+      label: Family
+      description: Parents, spouse and children, using names already on the chart where you can.
+    validations:
+      required: true
+  - type: input
+    id: dates
+    attributes:
+      label: Born and died
+      description: With the age, for example "born First Age 532". Leave blank if unknown.
+  - type: textarea
+    id: bio
+    attributes:
+      label: Short biography
+      description: Two to four sentences, in your own words.
+    validations:
+      required: true
+  - type: dropdown
+    id: source_type
+    attributes:
+      label: Source type
+      options:
+        - The Hobbit or The Lord of the Rings (including the appendices)
+        - The Silmarillion
+        - Unfinished Tales or The Letters of J.R.R. Tolkien
+        - The History of Middle-earth, The Nature of Middle-earth or The Fall of Númenor
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: Book, chapter and page or paragraph if you have it.
+    validations:
+      required: true

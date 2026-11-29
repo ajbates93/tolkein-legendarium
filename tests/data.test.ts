@@ -1,33 +1,39 @@
-// Phase 2: the extracted JSON must reproduce the legacy page's data exactly (tests/golden/data.json).
+// data/*.json is the source of truth and is corrected over time, so it is not compared with the legacy record.
+// These tests check that it is valid and that the tree still builds from it. The port itself is tested against
+// the frozen legacy copy in tests/legacy-dataset.ts.
 import { describe, expect, it } from "vitest";
-import golden from "./golden/data.json";
 import { dataset } from "../shared/dataset";
 import { validateDataset } from "../shared/data";
-
-const AUTHORED = ["id", "kind", "name", "sub", "g", "sex", "x", "y", "title", "bio", "aka", "tags", "king", "sil", "fate"];
-const pick = (o: Record<string, unknown>) => Object.fromEntries(AUTHORED.filter((k) => k in o).map((k) => [k, o[k]]));
-const noUnderscore = (o: Record<string, unknown>) => Object.fromEntries(Object.entries(o).filter(([k]) => !k.startsWith("_")));
-const T = golden.tables as Record<string, any>;
+import { legacyDataset } from "./legacy-dataset";
+import { buildTree } from "../app/utils/tree";
+import { buildEdges, buildJumps } from "../app/utils/geometry";
+import { relate } from "../app/utils/relations";
 
 describe("data/*.json", () => {
   it("passes validation", () => {
     expect(validateDataset(dataset)).toEqual([]);
   });
 
-  it("has every node, in order, with identical authored fields", () => {
-    expect(dataset.people.map((n) => pick(n as never))).toEqual(golden.nodes.map((n) => pick(n as never)));
+  it("keeps every id from the original chart, so shared links keep working", () => {
+    const ids = new Set(dataset.people.map((n) => n.id));
+    expect(legacyDataset.people.map((n) => n.id).filter((id) => !ids.has(id))).toEqual([]);
   });
 
-  it("has identical groups, links, dates and notes", () => {
-    expect(dataset.groups).toEqual({ groups: T.GROUPS, order: T.GORDER });
-    expect(dataset.links.marriages).toEqual(T.M);
-    expect(dataset.links.hiddenMarriages).toEqual(T.HIDM);
-    expect(dataset.links.families).toEqual(T.F.map(noUnderscore));
-    expect(dataset.links.hiddenFamilies).toEqual(T.HID.map(noUnderscore));
-    expect(dataset.links.links).toEqual(T.K);
-    expect(dataset.links.far).toEqual(T.FAR);
-    expect(dataset.links.jumps).toEqual(T.J);
-    expect(dataset.dates).toEqual(T.DT);
-    expect(dataset.notes).toEqual(T.NOTES);
+  it("gives every node a name and a biography", () => {
+    expect(dataset.people.filter((n) => !n.name.trim() || !n.bio.trim()).map((n) => n.id)).toEqual([]);
+  });
+
+  it("builds the tree, its lines and a relationship", () => {
+    const tree = buildTree(dataset);
+    expect(tree.nodes.length).toBe(dataset.people.length);
+    expect(buildEdges(tree).length).toBeGreaterThan(0);
+    expect(buildJumps(tree).length).toBeGreaterThan(0);
+    expect(relate(tree, "aragorn", "arwen").chain.length).toBeGreaterThan(0);
+  });
+});
+
+describe("legacy record", () => {
+  it("passes validation", () => {
+    expect(validateDataset(legacyDataset)).toEqual([]);
   });
 });

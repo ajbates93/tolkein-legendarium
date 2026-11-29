@@ -1,0 +1,63 @@
+name: Correct a character
+description: Something about a person already on the chart is wrong or missing.
+title: "Correction: "
+labels: ["correction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping. Please read the [source policy](https://github.com/ajbates93/tolkein-legendarium/blob/main/CONTRIBUTING.md#which-sources-count) first: where Tolkien's writings disagree, the most authoritative published source wins.
+  - type: input
+    id: who
+    attributes:
+      label: Character
+      description: The name as it appears on the chart.
+      placeholder: Gil-galad
+    validations:
+      required: true
+  - type: dropdown
+    id: what
+    attributes:
+      label: What needs correcting?
+      multiple: true
+      options:
+        - Biography
+        - Dates
+        - Name, title or other names
+        - Parents, children or spouse
+        - Group or people
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What it says now, and what it should say
+      description: Please write in your own words rather than pasting from a book or wiki.
+    validations:
+      required: true
+  - type: dropdown
+    id: source_type
+    attributes:
+      label: Source type
+      options:
+        - The Hobbit or The Lord of the Rings (including the appendices)
+        - The Silmarillion
+        - Unfinished Tales or The Letters of J.R.R. Tolkien
+        - The History of Middle-earth, The Nature of Middle-earth or The Fall of Númenor
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: Book, chapter and page or paragraph if you have it.
+      placeholder: The Silmarillion, "Of the Ruin of Doriath"
+    validations:
+      required: true
+  - type: textarea
+    id: conflicts
+    attributes:
+      label: Do other sources disagree?
+      description: If you know of a conflicting version, mention it. It may go in the biography as an alternative.

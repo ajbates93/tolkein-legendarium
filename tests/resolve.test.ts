@@ -1,5 +1,6 @@
+// Name resolution, tested against the frozen legacy data so corrections to data/*.json do not change the answers.
 import { describe, expect, it } from "vitest";
-import { dataset } from "../shared/dataset";
+import { legacyDataset as dataset } from "./legacy-dataset";
 import { buildTree } from "../app/utils/tree";
 import { editDistance, isQuestionShaped, resolveName, suggestNames } from "../app/utils/resolve";
 
