@@ -3,12 +3,14 @@
 import { computed } from "vue";
 import { useTree } from "../composables/useTree";
 import { cardInfo } from "../utils/card";
+import { collectionsOf } from "../utils/collections";
 import type { TreeNode } from "../utils/tree";
 
 const props = defineProps<{ node: TreeNode; pinned: boolean }>();
 const T = useTree();
 const info = computed(() => cardInfo(T.tree, props.node));
 const name = (id: string) => T.tree.byId[id]!.name;
+const memberOf = computed(() => collectionsOf(T.collections, props.node.id));
 </script>
 
 <template>
@@ -20,6 +22,7 @@ const name = (id: string) => T.tree.byId[id]!.name;
     <span v-if="info.silmaril" class="tag sil-tag">
       <i v-for="j in info.silmaril.jewels" :key="j" class="sil-dot" :class="`sil-${j}`" aria-hidden="true" />{{ info.silmaril.text }}
     </span>
+    <button v-for="c in memberOf" :key="c.id" type="button" class="tag coll" :title="`Show ${c.name}`" @click="T.showCollection(c.id)">{{ c.name }}</button>
     <span v-if="info.fate" class="tag">{{ info.fate }}</span>
   </div>
   <p v-if="info.title"><strong>{{ info.title }}</strong></p>

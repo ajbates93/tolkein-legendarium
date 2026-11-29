@@ -33,7 +33,7 @@ function nodeRect(id: string) {
 function place() {
   const v = T.cardView.value, el = card.value;
   if (!el || !v) return;
-  if (v.kind === "relation") { cardPos.value = { left: 12, top: 12 }; return; }
+  if (v.kind !== "person") { cardPos.value = { left: 12, top: 12 }; return; }
   // The legacy page measured the stage's outer box here (borders included), unlike everywhere else.
   const S = document.getElementById("stage")!.getBoundingClientRect();
   const r = nodeRect(v.node.id);
@@ -59,6 +59,10 @@ function keepClearOfSheet() {
   if (room < 80) return;
   if (v.kind === "relation") {
     if (v.relation.path.length) T.setView(fitBox(bbox(v.relation.path.map((i) => tree.byId[i]!)), W, room, 1));
+    return;
+  }
+  if (v.kind === "collection") {
+    T.setView(fitBox(bbox(v.collection.members.map((i) => tree.byId[i]!)), W, room, 1));
     return;
   }
   const r = nodeRect(v.node.id);
@@ -246,10 +250,11 @@ onBeforeUnmount(() => { document.removeEventListener("pointerdown", onDocDown); 
         id="card"
         ref="card"
         aria-live="polite"
-        :class="{ pin: T.cardView.value.kind === 'relation' || T.cardView.value.pinned, rel: T.cardView.value.kind === 'relation' }"
+        :class="{ pin: T.cardView.value.kind !== 'person' || T.cardView.value.pinned, rel: T.cardView.value.kind !== 'person' }"
         :style="{ '--c': cardColour, left: cardPos.left + 'px', top: cardPos.top + 'px' }"
       >
         <RelationCard v-if="T.cardView.value.kind === 'relation'" :relation="T.cardView.value.relation" />
+        <CollectionCard v-else-if="T.cardView.value.kind === 'collection'" :collection="T.cardView.value.collection" />
         <PersonCard v-else :node="T.cardView.value.node" :pinned="T.cardView.value.pinned" />
       </aside>
     </main>
