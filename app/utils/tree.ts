@@ -97,11 +97,19 @@ export function buildTree(ds: Dataset): Tree {
   return tree;
 }
 
-/** Siblings through any family, drawn or hidden, in first-seen order. */
+/**
+ * Siblings through any family, drawn or hidden, in first-seen order. One couple's children can be split across
+ * several families (to fit the chart, or because one is drawn elsewhere), so families with the same parents count as one.
+ */
 export function siblings(tree: Tree, id: string): string[] {
+  const all = tree.links.families.concat(tree.links.hiddenFamilies);
+  const key = (f: Family) => [...f.p].sort().join("+");
   const s = new Set<string>();
-  for (const f of tree.links.families.concat(tree.links.hiddenFamilies))
-    if (f.c.includes(id)) for (const x of f.c) if (x !== id) s.add(x);
+  for (const own of all) {
+    if (!own.c.includes(id)) continue;
+    for (const f of all)
+      if (f === own || (own.p.length && key(f) === key(own))) for (const x of f.c) if (x !== id) s.add(x);
+  }
   return [...s];
 }
 

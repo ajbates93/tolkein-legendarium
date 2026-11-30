@@ -251,6 +251,94 @@
   [
    "goldilocks",
    "faramir_t"
+  ],
+  [
+   "balbo",
+   "berylla"
+  ],
+  [
+   "largo",
+   "tanta"
+  ],
+  [
+   "mungo",
+   "laura"
+  ],
+  [
+   "ponto",
+   "mimosa"
+  ],
+  [
+   "fosco",
+   "ruby"
+  ],
+  [
+   "camellia",
+   "longo"
+  ],
+  [
+   "bungo",
+   "belladonna"
+  ],
+  [
+   "otho",
+   "lobelia"
+  ],
+  [
+   "adamanta",
+   "gerontius"
+  ],
+  [
+   "rosa_b",
+   "hildigrim"
+  ],
+  [
+   "mirabella",
+   "gorbadoc"
+  ],
+  [
+   "rosamunda",
+   "odovacar"
+  ],
+  [
+   "eglantine",
+   "paladin2"
+  ],
+  [
+   "esmeralda",
+   "saradoc"
+  ],
+  [
+   "peregrin",
+   "diamond"
+  ],
+  [
+   "gormadoc",
+   "malva"
+  ],
+  [
+   "madoc",
+   "hanna"
+  ],
+  [
+   "marmadoc",
+   "adaldrida"
+  ],
+  [
+   "rorimac",
+   "menegilda"
+  ],
+  [
+   "gaffer",
+   "bell"
+  ],
+  [
+   "tolman_c",
+   "lily_c"
+  ],
+  [
+   "samwise",
+   "rosie"
   ]
  ],
  "families": [
@@ -1406,41 +1494,6 @@
     "dwalin"
    ],
    "bus": 2325
-  },
-  {
-   "p": [
-    "gaffer"
-   ],
-   "c": [
-    "samwise"
-   ]
-  },
-  {
-   "p": [
-    "drogo",
-    "primula"
-   ],
-   "c": [
-    "frodo"
-   ]
-  },
-  {
-   "p": [
-    "samwise"
-   ],
-   "c": [
-    "elanor",
-    "goldilocks"
-   ],
-   "bus": 3310
-  },
-  {
-   "p": [
-    "peregrin"
-   ],
-   "c": [
-    "faramir_t"
-   ]
   },
   {
    "p": [
@@ -2773,6 +2826,267 @@
    "c": [
     "bard2"
    ]
+  },
+  {
+   "p": [
+    "balbo",
+    "berylla"
+   ],
+   "c": [
+    "mungo",
+    "ponto",
+    "largo"
+   ]
+  },
+  {
+   "p": [
+    "largo",
+    "tanta"
+   ],
+   "c": [
+    "fosco"
+   ]
+  },
+  {
+   "p": [
+    "mungo",
+    "laura"
+   ],
+   "c": [
+    "bungo",
+    "longo"
+   ],
+   "via": [
+    479,
+    3130
+   ],
+   "bus": 3395
+  },
+  {
+   "p": [
+    "fosco",
+    "ruby"
+   ],
+   "c": [
+    "drogo"
+   ]
+  },
+  {
+   "p": [
+    "longo",
+    "camellia"
+   ],
+   "c": [
+    "otho"
+   ]
+  },
+  {
+   "p": [
+    "otho",
+    "lobelia"
+   ],
+   "c": [
+    "lotho"
+   ]
+  },
+  {
+   "p": [
+    "bungo",
+    "belladonna"
+   ],
+   "c": [
+    "bilbo"
+   ]
+  },
+  {
+   "p": [
+    "drogo",
+    "primula"
+   ],
+   "c": [
+    "frodo"
+   ]
+  },
+  {
+   "p": [
+    "gerontius",
+    "adamanta"
+   ],
+   "c": [
+    "isengrim3",
+    "hildigard",
+    "isumbras4",
+    "isembold",
+    "hildifons",
+    "isembard",
+    "donnamira",
+    "isengar"
+   ],
+   "bus": 3250
+  },
+  {
+   "p": [
+    "gerontius",
+    "adamanta"
+   ],
+   "c": [
+    "hildigrim",
+    "hildibrand",
+    "belladonna",
+    "mirabella"
+   ],
+   "bus": 3395
+  },
+  {
+   "p": [
+    "hildigrim",
+    "rosa_b"
+   ],
+   "c": [
+    "adalgrim"
+   ]
+  },
+  {
+   "p": [
+    "hildibrand"
+   ],
+   "c": [
+    "sigismond"
+   ]
+  },
+  {
+   "p": [
+    "sigismond"
+   ],
+   "c": [
+    "rosamunda"
+   ]
+  },
+  {
+   "p": [
+    "adalgrim"
+   ],
+   "c": [
+    "paladin2",
+    "esmeralda"
+   ]
+  },
+  {
+   "p": [
+    "rosamunda",
+    "odovacar"
+   ],
+   "c": [
+    "fredegar",
+    "estella"
+   ]
+  },
+  {
+   "p": [
+    "paladin2",
+    "eglantine"
+   ],
+   "c": [
+    "peregrin"
+   ]
+  },
+  {
+   "p": [
+    "peregrin",
+    "diamond"
+   ],
+   "c": [
+    "faramir_t"
+   ]
+  },
+  {
+   "p": [
+    "gormadoc",
+    "malva"
+   ],
+   "c": [
+    "madoc"
+   ]
+  },
+  {
+   "p": [
+    "madoc",
+    "hanna"
+   ],
+   "c": [
+    "marmadoc"
+   ]
+  },
+  {
+   "p": [
+    "marmadoc",
+    "adaldrida"
+   ],
+   "c": [
+    "gorbadoc"
+   ],
+   "via": [
+    1213,
+    3237
+   ],
+   "bus": 3395
+  },
+  {
+   "p": [
+    "gorbadoc",
+    "mirabella"
+   ],
+   "c": [
+    "rorimac"
+   ]
+  },
+  {
+   "p": [
+    "rorimac",
+    "menegilda"
+   ],
+   "c": [
+    "saradoc"
+   ]
+  },
+  {
+   "p": [
+    "saradoc",
+    "esmeralda"
+   ],
+   "c": [
+    "meriadoc"
+   ]
+  },
+  {
+   "p": [
+    "gaffer",
+    "bell"
+   ],
+   "c": [
+    "samwise",
+    "marigold"
+   ]
+  },
+  {
+   "p": [
+    "tolman_c",
+    "lily_c"
+   ],
+   "c": [
+    "tom_c",
+    "rosie"
+   ]
+  },
+  {
+   "p": [
+    "samwise",
+    "rosie"
+   ],
+   "c": [
+    "elanor",
+    "goldilocks"
+   ]
   }
  ],
  "hiddenFamilies": [
@@ -2869,12 +3183,38 @@
    "c": [
     "vidumavi"
    ]
+  },
+  {
+   "p": [
+    "ponto",
+    "mimosa"
+   ],
+   "c": [
+    "rosa_b"
+   ]
+  },
+  {
+   "p": [
+    "gorbadoc",
+    "mirabella"
+   ],
+   "c": [
+    "primula"
+   ]
   }
  ],
  "hiddenMarriages": [
   [
    "imrazor",
    "mithrellas"
+  ],
+  [
+   "meriadoc",
+   "estella"
+  ],
+  [
+   "tom_c",
+   "marigold"
   ]
  ],
  "links": [
@@ -3329,31 +3669,6 @@
    "origin"
   ],
   [
-   "gorhendad",
-   "primula",
-   "origin"
-  ],
-  [
-   "gorhendad",
-   "meriadoc",
-   "origin"
-  ],
-  [
-   "gerontius",
-   "bilbo",
-   "origin"
-  ],
-  [
-   "gerontius",
-   "meriadoc",
-   "origin"
-  ],
-  [
-   "gerontius",
-   "peregrin",
-   "origin"
-  ],
-  [
    "earendur_k",
    "c_cardolan",
    "origin"
@@ -3457,6 +3772,11 @@
    "erkenbrand",
    "dunhere",
    "origin"
+  ],
+  [
+   "gorhendad",
+   "gormadoc",
+   "origin"
   ]
  ],
  "far": [
@@ -3467,10 +3787,6 @@
   [
    "valandil_a",
    "lindorie"
-  ],
-  [
-   "gerontius",
-   "frodo"
   ],
   [
    "nahar",
@@ -3693,6 +4009,54 @@
    "right",
    "tarpalantir",
    "the tree of the Kings"
+  ],
+  [
+   "ponto+mimosa",
+   "down",
+   "rosa_b",
+   "to Rosa"
+  ],
+  [
+   "rosa_b",
+   "down",
+   "ponto",
+   "from Ponto"
+  ],
+  [
+   "gorbadoc",
+   "down",
+   "primula",
+   "to Primula"
+  ],
+  [
+   "primula",
+   "up",
+   "gorbadoc",
+   "from Gorbadoc"
+  ],
+  [
+   "meriadoc",
+   "down",
+   "estella",
+   "wed Estella"
+  ],
+  [
+   "estella",
+   "down",
+   "meriadoc",
+   "wed Merry"
+  ],
+  [
+   "marigold",
+   "down",
+   "tom_c",
+   "wed Tom"
+  ],
+  [
+   "tom_c",
+   "right",
+   "marigold",
+   "wed Marigold"
   ]
  ]
 }

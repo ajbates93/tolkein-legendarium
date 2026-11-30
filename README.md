@@ -1,6 +1,6 @@
 # Peoples of Middle-earth
 
-An interactive family tree of every people in Tolkien's legendarium: 611 entries covering the Ainur, Elves, Dwarves, Men, Hobbits, Ents, Eagles and the servants of the Enemy.
+An interactive family tree of every people in Tolkien's legendarium: 667 entries covering the Ainur, Elves, Dwarves, Men, Hobbits, Ents, Eagles and the servants of the Enemy.
 
 Hover a name for a short biography and dates. Select it to trace ancestors and descendants. "How is X related to…?" works out the relationship between any two people, and an optional search box answers the same question typed in plain English. A timeline slider fades everyone not alive in a given year, and a mini-map shows where you are.
 
@@ -62,7 +62,7 @@ Run the last two against `npm run preview` (`http://localhost:8787/`) built with
 
 ## Sources and credit
 
-The relationships follow the "Definitive Family Tree of the Tolkien Legendarium" (v7) by u/PotterGandalf117. Biographies and dates summarise J.R.R. Tolkien's published writings and were written from memory, so some dates may be wrong.
+The relationships follow the "Definitive Family Tree of the Tolkien Legendarium" (v7) by u/PotterGandalf117. Biographies and dates summarise J.R.R. Tolkien's published writings and were written from memory, so some dates may be wrong. The hobbit families added later were drawn from the family trees on [The Thain's Book](https://thainsbook.minastirith.cz/), an encyclopedia originally at tuckborough.net, which cites Appendix C of *The Lord of the Rings*; some other dates and parents were also checked against it. The biographies and the layout are our own.
 
 This is an unofficial fan project. It is not affiliated with or endorsed by the Tolkien Estate or Middle-earth Enterprises.
 

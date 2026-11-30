@@ -1,6 +1,6 @@
 # Contributing
 
-Corrections and missing characters are very welcome. The chart covers 611 people and was written largely from memory, so some details will be wrong.
+Corrections and missing characters are very welcome. The chart has 667 entries and was written largely from memory, so some details will be wrong.
 
 Contributions are for the **data** (who is on the chart, how they are related, their biographies and dates). Changes to the site's code are not accepted.
 

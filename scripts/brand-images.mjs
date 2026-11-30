@@ -26,7 +26,7 @@ body{margin:0;width:1200px;height:630px;background:#15183F;color:#F3F1FB;display
 h1{font:400 76px/1.05 Marcellus,serif;margin:0 0 22px;letter-spacing:.01em}
 p{font:400 28px/1.4 Inter,sans-serif;margin:0;color:#B9BBE6;max-width:600px}
 small{display:block;margin-top:34px;font:400 20px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#A9ABFF}
-</style>${mark}<div><h1>Peoples of<br>Middle-earth</h1><p>An interactive family tree of every people in Tolkien's legendarium.</p><small>611 names · Ainur to Hobbits</small></div>`;
+</style>${mark}<div><h1>Peoples of<br>Middle-earth</h1><p>An interactive family tree of every people in Tolkien's legendarium.</p><small>667 entries · Ainur to Hobbits</small></div>`;
 
 const browser = await chromium.launch();
 const shot = async (html, width, height, file) => {

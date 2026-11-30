@@ -24,6 +24,15 @@ import gLit from "./golden/highlight.json";
 const tree = buildTree(dataset);
 const edges = buildEdges(tree);
 const jumps = buildJumps(tree);
+// Deliberate differences from the legacy page. It only counted siblings listed in the same family record, so
+// people drawn apart from their siblings (Éowyn from Éomer) lost them. These are the only cards this changes.
+const SIBLINGS: Record<string, string[]> = {
+  magor: ["adanel"], adanel: ["magor"],
+  artamir: ["faramir_p", "firiel"], faramir_p: ["artamir", "firiel"], firiel: ["artamir", "faramir_p"],
+  eomer: ["eowyn"], eowyn: ["eomer"],
+};
+// It also gave only one blood tie. Túrin and Tuor are related through both their fathers and their mothers.
+const SECOND_TIE: Record<string, string> = { "turin|tuor": "Also Tuor's 2nd cousin, through Bregolas." };
 const inf = (v: number | undefined) => (v === Infinity ? "Infinity" : v);
 const s = (v: number) => String(v);
 
@@ -39,7 +48,8 @@ describe("tree model", () => {
       parents: tree.parents[n.id], kids: tree.kids[n.id], spouses: tree.spouses[n.id], betrothed: tree.betrothed[n.id],
       fore: tree.fore[n.id], heirs: tree.heirs[n.id], siblings: siblings(tree, n.id),
     }]));
-    expect(got).toEqual(gData.relations);
+    const want = Object.fromEntries(Object.entries(gData.relations).map(([id, r]) => [id, id in SIBLINGS ? { ...r, siblings: SIBLINGS[id] } : r]));
+    expect(got).toEqual(want);
   });
 });
 
@@ -55,7 +65,7 @@ describe("relationship finder", () => {
       const r = relate(tree, g.a, g.b);
       expect(`${tree.byId[g.a]!.name} and ${tree.byId[g.b]!.name}`).toBe(g.heading);
       expect(partsText(tree, r.headline)).toBe(g.headline);
-      expect([r.headline, ...r.more].map((p) => partsText(tree, p))).toEqual(g.paragraphs);
+      expect([r.headline, ...r.more].map((p) => partsText(tree, p))).toEqual([...g.paragraphs, ...(SECOND_TIE[`${g.a}|${g.b}`] ? [SECOND_TIE[`${g.a}|${g.b}`]] : [])]);
       expect(r.chain.map((c) => ({ step: c.step, id: c.id, name: tree.byId[c.id]!.name }))).toEqual(g.chain);
       expect([...r.highlight].sort()).toEqual(g.highlighted);
       expect(r.overlays).toEqual(g.overlays);
@@ -90,7 +100,14 @@ describe("cards", () => {
       const c = cardInfo(tree, n);
       return [n.id, { name: c.name, aka: c.aka, meta: [...c.meta, ...(c.fate ? [c.fate] : [])], title: c.title, dates: c.dates, relatives: c.relatives }];
     }));
-    const want = Object.fromEntries(Object.entries(gCards).map(([id, c]) => [id, { ...c, meta: c.meta.filter(notSil) }]));
+    // Relatives are listed in a fixed order, so the corrected siblings go after the last of these labels.
+    const before = ["Parents", "Forebear", "Spouse", "Beloved"];
+    const withSiblings = (id: string, rel: { label: string; ids: string[] }[]) => {
+      if (!(id in SIBLINGS)) return rel;
+      const rest = rel.filter((r) => r.label !== "Siblings");
+      return [...rest.filter((r) => before.includes(r.label)), { label: "Siblings", ids: SIBLINGS[id] }, ...rest.filter((r) => !before.includes(r.label))];
+    };
+    const want = Object.fromEntries(Object.entries(gCards).map(([id, c]) => [id, { ...c, meta: c.meta.filter(notSil), relatives: withSiblings(id, c.relatives) }]));
     expect(got).toEqual(want);
   });
   it("Silmaril badges say which jewels and in what order", () => {
