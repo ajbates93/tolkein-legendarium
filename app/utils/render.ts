@@ -16,6 +16,8 @@ export interface Theme {
   group: Record<string, string>;
   mark: Record<string, string>;
   sil: string[];
+  /** Opacity of the even wash behind each people. 0 draws the stacked glow instead, which builds up in crowded areas. */
+  wash: number;
   display: string; body: string;
   /** Changes whenever the colours do; used to invalidate caches. */
   key: string;
@@ -35,6 +37,7 @@ export function readTheme(el: Element, groups: string[]): Theme {
     group: Object.fromEntries(groups.map((g) => [g, v("--g-" + g)])),
     mark: Object.fromEntries(MARKS.map((m) => [m, v("--mk-" + m)])),
     sil: [v("--sil-0"), v("--sil-1"), v("--sil-2")],
+    wash: Number(v("--wash")) || 0,
     display: v("--display"), body: v("--body"),
   };
   return { ...t, key: JSON.stringify(t) };
@@ -104,6 +107,8 @@ export function prepareScene(tree: Tree, edges: Edge[], jumps: JumpLabel[], glyp
 const GLOW_SCALE = 0.25;
 const GLOW_BLUR = 26; // stdDeviation of the legacy feGaussianBlur
 const GLOW_ALPHA = 0.14;
+/** How much of the glow's strength is left while a line or relationship is highlighted. */
+const GLOW_FOCUS = 0.06 / GLOW_ALPHA;
 
 export interface Glow { canvas: HTMLCanvasElement; x: number; y: number; w: number; h: number; key: string }
 
@@ -120,20 +125,62 @@ export function buildGlow(scene: Scene, theme: Theme): Glow {
   const canvas = document.createElement("canvas");
   canvas.width = W; canvas.height = H;
   const ctx = canvas.getContext("2d")!;
-  ctx.setTransform(GLOW_SCALE, 0, 0, GLOW_SCALE, -x0 * GLOW_SCALE, -y0 * GLOW_SCALE);
-  ctx.globalAlpha = GLOW_ALPHA;
-  for (const n of scene.tree.nodes) {
-    const b = scene.glyphs.get(n.id)!.blob;
-    if (!b) continue;
-    ctx.fillStyle = theme.group[n.g]!;
-    ctx.beginPath();
-    ctx.roundRect(b.x, b.y, b.w, b.h, b.r);
-    ctx.fill();
+  if (theme.wash > 0) paintWash(ctx, scene, theme, x0, y0);
+  else {
+    ctx.setTransform(GLOW_SCALE, 0, 0, GLOW_SCALE, -x0 * GLOW_SCALE, -y0 * GLOW_SCALE);
+    ctx.globalAlpha = GLOW_ALPHA;
+    for (const n of scene.tree.nodes) {
+      const b = scene.glyphs.get(n.id)!.blob;
+      if (!b) continue;
+      ctx.fillStyle = theme.group[n.g]!;
+      ctx.beginPath();
+      ctx.roundRect(b.x, b.y, b.w, b.h, b.r);
+      ctx.fill();
+    }
   }
   const img = ctx.getImageData(0, 0, W, H);
   gaussianBlur(img.data, W, H, GLOW_BLUR * GLOW_SCALE);
   ctx.putImageData(img, 0, 0);
   return { canvas, x: x0, y: y0, w: W / GLOW_SCALE, h: H / GLOW_SCALE, key: theme.key };
+}
+
+/**
+ * Paints each people as one even wash. Their patches are merged at full strength on a shared scratch canvas, then
+ * copied across once at low opacity, so overlaps within a people don't build up to the strength of the box fills.
+ * Only the area each people covers is cleared and copied. The caller blurs the result once, for all of them.
+ */
+function paintWash(ctx: CanvasRenderingContext2D, scene: Scene, theme: Theme, x0: number, y0: number) {
+  const W = ctx.canvas.width, H = ctx.canvas.height;
+  const peoples = new Map<string, NonNullable<Glyph["blob"]>[]>();
+  for (const n of scene.tree.nodes) {
+    const b = scene.glyphs.get(n.id)!.blob;
+    if (!b) continue;
+    const list = peoples.get(n.g);
+    if (list) list.push(b); else peoples.set(n.g, [b]);
+  }
+  const scratch = document.createElement("canvas");
+  scratch.width = W; scratch.height = H;
+  const sctx = scratch.getContext("2d")!;
+  ctx.globalAlpha = theme.wash;
+  for (const [g, blobs] of peoples) {
+    // This people's bounds in glow pixels, rounded outwards.
+    const px = Math.max(0, Math.floor((Math.min(...blobs.map((b) => b.x)) - x0) * GLOW_SCALE));
+    const py = Math.max(0, Math.floor((Math.min(...blobs.map((b) => b.y)) - y0) * GLOW_SCALE));
+    const pw = Math.min(W, Math.ceil((Math.max(...blobs.map((b) => b.x + b.w)) - x0) * GLOW_SCALE)) - px;
+    const ph = Math.min(H, Math.ceil((Math.max(...blobs.map((b) => b.y + b.h)) - y0) * GLOW_SCALE)) - py;
+    sctx.setTransform(1, 0, 0, 1, 0, 0);
+    sctx.clearRect(px, py, pw, ph);
+    sctx.setTransform(GLOW_SCALE, 0, 0, GLOW_SCALE, -x0 * GLOW_SCALE, -y0 * GLOW_SCALE);
+    sctx.fillStyle = theme.group[g]!;
+    for (const b of blobs) {
+      sctx.beginPath();
+      sctx.roundRect(b.x, b.y, b.w, b.h, b.r);
+      sctx.fill();
+    }
+    ctx.drawImage(scratch, px, py, pw, ph, px, py, pw, ph);
+  }
+  // Free the scratch pixels now rather than waiting for garbage collection.
+  scratch.width = scratch.height = 0;
 }
 
 /** Three box blurs approximate a gaussian. Works on premultiplied-looking data well enough for a soft glow. */
@@ -236,7 +283,7 @@ export function draw(ctx: CanvasRenderingContext2D, scene: Scene, theme: Theme, 
 
   // Glows.
   if (glow) {
-    ctx.globalAlpha = focus ? 0.06 / GLOW_ALPHA : 1;
+    ctx.globalAlpha = focus ? GLOW_FOCUS : 1;
     ctx.imageSmoothingEnabled = true;
     ctx.drawImage(glow.canvas, glow.x, glow.y, glow.w, glow.h);
     ctx.globalAlpha = 1;

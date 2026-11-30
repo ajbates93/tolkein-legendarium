@@ -1,7 +1,7 @@
 :root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.45 system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: one full-height app. Slim header and key on top, a pannable genealogy canvas filling the rest. */
 :root{
-  --bg:#ecebf5; --surface:#fbfbfe; --ink:#15183f; --muted:#55587a; --line:#3b3f66; --faint:#c9c8de; --accent:#4a4ed6; --tutor:#b3392c; --star:#c98f0a; --route:#15183f; --canvas:#fcfcfd;
+  --bg:#ecebf5; --surface:#fbfbfe; --ink:#15183f; --muted:#55587a; --line:#3b3f66; --faint:#c9c8de; --accent:#4a4ed6; --tutor:#b3392c; --star:#c98f0a; --route:#15183f; --canvas:#fcfcfd; --wash:.07;
   --g-noldor:#2a9648; --g-vanyar:#d9608c; --g-teleri:#1297ad; --g-sindar:#3a70d0; --g-nandor:#c07a10; --g-avari:#7468bf; --g-halfelven:#e2641c; --g-maia:#8b3fc4;
   --g-beor:#b23fa0; --g-hador:#8f8d0c; --g-haladin:#c23b3b; --g-easterling:#8a6a45; --g-numenor:#0f9d78;
   --g-valar:#d4a017; --g-evil:#5b6470; --g-wild:#6b9a1f; --g-dwarf:#9b7f55; --g-hobbit:#c98a2b; --g-arnor:#2f7fb5; --g-gondor:#4a4fa8; --g-rohan:#b8860b;
@@ -10,13 +10,13 @@
   --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --bg:#0c0e26; --surface:#15183f; --ink:#f3f1fb; --muted:#a9abc9; --line:#b9bbe0; --faint:#2e3263; --accent:#a9abff; --tutor:#f0796a; --star:#f5b83d; --route:#f3f1fb; --canvas:#17181f;
+  --bg:#0c0e26; --surface:#15183f; --ink:#f3f1fb; --muted:#a9abc9; --line:#b9bbe0; --faint:#2e3263; --accent:#a9abff; --tutor:#f0796a; --star:#f5b83d; --route:#f3f1fb; --canvas:#17181f; --wash:0;
   --g-noldor:#4fc46f; --g-vanyar:#f58bb0; --g-teleri:#3fc4d8; --g-sindar:#6f9df0; --g-nandor:#e6a93a; --g-avari:#a399ea; --g-halfelven:#f58a4f; --g-maia:#bd7aec;
   --g-beor:#e070cf; --g-hador:#cfcb3a; --g-haladin:#f07070; --g-easterling:#bb9a72; --g-numenor:#3fd0a8;
   --g-valar:#f2c84b; --g-evil:#a7b0bb; --g-wild:#a8d456; --g-dwarf:#cfb287; --g-hobbit:#eab35a; --g-arnor:#6db6e8; --g-gondor:#9aa0f0; --g-rohan:#e0b23a; --create:#7fb0ff;
   color-scheme:dark } }
 :root[data-theme="dark"]{
-  --bg:#0c0e26; --surface:#15183f; --ink:#f3f1fb; --muted:#a9abc9; --line:#b9bbe0; --faint:#2e3263; --accent:#a9abff; --tutor:#f0796a; --star:#f5b83d; --route:#f3f1fb; --canvas:#17181f;
+  --bg:#0c0e26; --surface:#15183f; --ink:#f3f1fb; --muted:#a9abc9; --line:#b9bbe0; --faint:#2e3263; --accent:#a9abff; --tutor:#f0796a; --star:#f5b83d; --route:#f3f1fb; --canvas:#17181f; --wash:0;
   --g-noldor:#4fc46f; --g-vanyar:#f58bb0; --g-teleri:#3fc4d8; --g-sindar:#6f9df0; --g-nandor:#e6a93a; --g-avari:#a399ea; --g-halfelven:#f58a4f; --g-maia:#bd7aec;
   --g-beor:#e070cf; --g-hador:#cfcb3a; --g-haladin:#f07070; --g-easterling:#bb9a72; --g-numenor:#3fd0a8;
   --g-valar:#f2c84b; --g-evil:#a7b0bb; --g-wild:#a8d456; --g-dwarf:#cfb287; --g-hobbit:#eab35a; --g-arnor:#6db6e8; --g-gondor:#9aa0f0; --g-rohan:#e0b23a; --create:#7fb0ff;
