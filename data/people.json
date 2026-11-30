@@ -627,7 +627,7 @@
   "x": 1650,
   "y": 760,
   "title": "Second and last King of Nargothrond",
-  "bio": "Warden of Tol Sirion until Sauron took it. He ruled Nargothrond after Finrod and fell in the Battle of Tumhalad. The chart follows Tolkien's later view that he was Angrod's son.",
+  "bio": "Warden of Tol Sirion until Sauron took it. He ruled Nargothrond after Finrod and fell in the Battle of Tumhalad. Here he is Angrod's son, as in Tolkien's later writings; the published Silmarillion makes him Angrod's brother.",
   "king": 1
  },
  {
@@ -3563,7 +3563,7 @@
   "x": 3800,
   "y": -440,
   "title": "Master of wood, water and hill",
-  "bio": "Eldest and fatherless, by his own account. The Ring has no power over him. What he is, nobody says, and the chart marks him with a question.",
+  "bio": "He calls himself Eldest; to the Elves he is Iarwain Ben-adar, \"oldest and fatherless\". The Ring has no power over him. What he is, nobody says.",
   "aka": "Iarwain Ben-adar",
   "fate": "a"
  },
@@ -3633,7 +3633,7 @@
   "x": 2060,
   "y": -300,
   "title": "Bred in mockery of the Children",
-  "bio": "Tolkien never settled their origin: Elves taken and corrupted, Men, or both. The chart marks the question."
+  "bio": "Tolkien never settled their origin: Elves taken and corrupted, Men, or both."
  },
  {
   "id": "urukhai",
@@ -3974,7 +3974,7 @@
   "sex": "",
   "x": 3900,
   "y": 560,
-  "bio": "The younger Children of Ilúvatar, who awoke in Hildórien at the first rising of the Sun. The chart divides them into Easterlings, Haradrim, the Middle Peoples (from whom the Northmen come), the Edain, Lossoth, Drúedain, Hobbits, Dunlendings and Men of Bree."
+  "bio": "The younger Children of Ilúvatar, who awoke in Hildórien at the first rising of the Sun. Their peoples include Easterlings, Haradrim, the Middle Peoples (from whom the Northmen come), the Edain, Lossoth, Drúedain, Hobbits, Dunlendings and Men of Bree."
  },
  {
   "id": "c_middle",
@@ -4018,7 +4018,7 @@
   "sex": "",
   "x": 4250,
   "y": 660,
-  "bio": "Remnant of the people who once held the White Mountain vales, dispossessed by Gondor and Rohan and their enemies ever after. The chart derives them from the same stock as the Haladin."
+  "bio": "Remnant of the people who once held the White Mountain vales, dispossessed by Gondor and Rohan and their enemies ever after. Their forebears were akin to the Haladin."
  },
  {
   "id": "c_bree",
