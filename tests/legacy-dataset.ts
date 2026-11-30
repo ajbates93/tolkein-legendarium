@@ -23,4 +23,6 @@ export const legacyDataset = {
   },
   dates: T.DT,
   notes: T.NOTES,
+  // Collections did not exist on the legacy page.
+  collections: [],
 } as Dataset;

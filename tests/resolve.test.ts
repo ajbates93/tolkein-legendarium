@@ -1,6 +1,7 @@
 // Name resolution, tested against the frozen legacy data so corrections to data/*.json do not change the answers.
 import { describe, expect, it } from "vitest";
 import { legacyDataset as dataset } from "./legacy-dataset";
+import { dataset as live } from "../shared/dataset";
 import { buildTree } from "../app/utils/tree";
 import { searchCollections, collectionsOf } from "../app/utils/collections";
 import { validateDataset } from "../shared/data";
@@ -73,7 +74,9 @@ describe("type-ahead suggestions", () => {
   });
 });
 
+// Collections are new data, not part of the legacy page, so these tests use the live data in data/*.json.
 describe("collections", () => {
+  const dataset = live;
   const all = dataset.collections;
   const ids = (q: string) => searchCollections(all, q).map((c) => c.id);
   it("has valid data: every member is a person on the tree", () => {

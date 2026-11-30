@@ -26,6 +26,7 @@ body:
         - Name, title or other names
         - Parents, children or spouse
         - Group or people
+        - Collections (such as the Istari or the Fellowship)
         - Something else
     validations:
       required: true
