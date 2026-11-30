@@ -1,0 +1,43 @@
+# Runs on every pull request and every push to main.
+# Uses `pull_request`, never `pull_request_target`, so pull requests from forks run with a read-only token and
+# no access to secrets. The site is deployed by hand (npm run deploy), so nothing here publishes anything.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run typecheck
+
+  # Pull requests from anyone but the owner may only correct existing data. See CONTRIBUTING.md.
+  contribution:
+    if: github.event_name == 'pull_request' && github.event.pull_request.user.login != github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Only data corrections
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          git fetch --no-tags origin "$BASE_REF"
+          node scripts/check-contribution.mjs "origin/$BASE_REF"

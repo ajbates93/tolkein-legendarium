@@ -65,3 +65,22 @@ Run the last two against `npm run preview` (`http://localhost:8787/`) built with
 The relationships follow the "Definitive Family Tree of the Tolkien Legendarium" (v7) by u/PotterGandalf117. Biographies and dates summarise J.R.R. Tolkien's published writings and were written from memory, so some dates may be wrong.
 
 This is an unofficial fan project. It is not affiliated with or endorsed by the Tolkien Estate or Middle-earth Enterprises.
+
+## Contributing
+
+Spotted a mistake, or someone missing? Corrections to the data are welcome; changes to the code are not.
+
+- **Anything:** [open an issue](https://github.com/ajbates93/tolkien-legendarium/issues/new/choose). There is a form for correcting a character and one for suggesting a missing character. No GitHub experience is needed.
+- **Text fixes:** biographies, dates, names and titles can also be corrected by pull request to `data/people.json` or `data/dates.json`.
+
+Where Tolkien's writings disagree, the most authoritative published source wins: *The Hobbit* and *The Lord of the Rings*, then *The Silmarillion*, then *Unfinished Tales* and the *Letters*, then *The History of Middle-earth* and later books. [CONTRIBUTING.md](CONTRIBUTING.md) has the full rules.
+
+### For the maintainer
+
+`data/*.json` is the source of truth. The port tests in `tests/logic.test.ts` and `tests/resolve.test.ts` run against a frozen copy of the original page's data (`tests/legacy-dataset.ts`), so editing the data does not break them; `tests/data.test.ts` checks the live data is valid, keeps every original id and still builds.
+
+CI (`.github/workflows/ci.yml`) runs the tests and type check on every pull request. On pull requests from anyone but the owner it also runs `scripts/check-contribution.mjs`, which fails unless the change is limited to the text of existing entries in `data/people.json` and to `data/dates.json`. Merging deploys nothing; `npm run deploy` is still a manual step.
+
+## Licence
+
+The code is [MIT](LICENSE). The data in `data/` is [CC BY-SA 4.0](data/LICENSE.md).

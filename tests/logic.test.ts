@@ -1,7 +1,8 @@
 // Phase 3: the ported pure functions must reproduce every golden file recorded from the legacy page.
+// They run against the frozen legacy data (tests/legacy-dataset.ts), not data/*.json, which is edited over time.
 // If one of these fails, the port is wrong, not the golden file.
 import { describe, expect, it } from "vitest";
-import { dataset } from "../shared/dataset";
+import { legacyDataset as dataset } from "./legacy-dataset";
 import { buildTree, lineage, siblings } from "../app/utils/tree";
 import { relate, partsText } from "../app/utils/relations";
 import { absLabel, ABS } from "../app/utils/dates";
