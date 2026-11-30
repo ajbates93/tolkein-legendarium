@@ -96,36 +96,6 @@
   "small"
  ],
  [
-  812,
-  2940,
-  "ten generations",
-  "small"
- ],
- [
-  1072,
-  2985,
-  "twelve generations",
-  "small"
- ],
- [
-  1072,
-  3180,
-  "three generations",
-  "small"
- ],
- [
-  470,
-  3354,
-  "and eleven more children",
-  "small"
- ],
- [
-  500,
-  3166,
-  "one of six children",
-  "small"
- ],
- [
   1560,
   3060,
   "Kings of Arnor",
@@ -232,5 +202,23 @@
   3950,
   "Mearas",
   ""
+ ],
+ [
+  1192,
+  2940,
+  "ten generations",
+  "small"
+ ],
+ [
+  942,
+  3020,
+  "twelve generations",
+  "small"
+ ],
+ [
+  555,
+  3984,
+  "and eleven more children",
+  "small"
  ]
 ]

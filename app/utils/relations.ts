@@ -50,6 +50,25 @@ export function blood(tree: Tree, a: string, b: string): Blood | null {
   return { ...b0, path: down(A).reverse().concat(down(B).slice(1)) };
 }
 
+/**
+ * A second, separate blood tie: the closest shared ancestor that is not a forebear of another shared ancestor
+ * and gives a different relationship from the first. Null when there is none, or when it crosses unnamed generations.
+ */
+export function secondBlood(tree: Tree, a: string, b: string, first: Blood): { top: string; u: number; d: number } | null {
+  if (first.vague || first.u === 0 || first.d === 0) return null;
+  const A = climb(tree, a), B = climb(tree, b);
+  const shared = [...A.keys()].filter((id) => B.has(id));
+  const above = new Set<string>();
+  for (const id of shared) for (const up of climb(tree, id).keys()) if (up !== id) above.add(up);
+  let best: { top: string; u: number; d: number } | null = null;
+  for (const id of shared) {
+    const va = A.get(id)!, vb = B.get(id)!;
+    if (above.has(id) || va.vague || vb.vague || (va.n === first.u && vb.n === first.d)) continue;
+    if (!best || va.n + vb.n < best.u + best.d) best = { top: id, u: va.n, d: vb.n };
+  }
+  return best;
+}
+
 /** Shortest route through any recorded tie: marriage, beloved, parent, child, forebear, heir. */
 export function anyPath(tree: Tree, a: string, b: string): string[] | null {
   const prev = new Map<string, string | null>([[a, null]]);
@@ -169,6 +188,8 @@ export function relate(tree: Tree, a: string, b: string): Relation {
     path = bl.path;
     headline = [bloodLine(bl)];
     if (bl.u > 0 && bl.d > 0) more.push(["Nearest shared ancestor: ", { id: bl.top }]);
+    const second = secondBlood(tree, a, b, bl);
+    if (second) more.push([`Also ${B.name}'s ${kinTerm(tree, second.u, second.d, A.sex, a, b)}, through `, { id: second.top }, "."]);
   } else if (any) {
     kind = "route";
     path = any;
