@@ -8,6 +8,7 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { useTree } from "../composables/useTree";
 import { isQuestionShaped, resolveName, suggestNames } from "../utils/resolve";
 import { searchNames } from "../utils/search";
+import { searchCollections } from "../utils/collections";
 import type { TreeNode, TreePerson } from "../utils/tree";
 
 interface Turnstile {
@@ -31,11 +32,13 @@ const hitsOpen = ref(false);
 // Suggestions as you type. With the model on, epithets ("Gandalf the Grey") resolve here too, so a plain name never
 // needs Turnstile or a model call. With the model off, the box behaves exactly as the legacy page's.
 const hits = computed(() => (askOn.value ? suggestNames(tree.nodes, q.value) : searchNames(tree.nodes, q.value)));
+/** Collections matching what was typed ("Istari", "Fellowship"), offered above the names. */
+const collHits = computed(() => searchCollections(T.collections, q.value));
 const sub = (n: TreeNode) => (n.kind === "person" ? n.title ?? "" : n.sub);
 const person = (id: string) => tree.byId[id] as TreePerson;
 
 const questionShaped = isQuestionShaped;
-const offerAsk = computed(() => askOn.value && !!q.value.trim() && (questionShaped(q.value) || !hits.value.length));
+const offerAsk = computed(() => askOn.value && !!q.value.trim() && (questionShaped(q.value) || (!hits.value.length && !collHits.value.length)));
 
 // ---------- popover for the question flow ----------
 const busy = ref(false);
@@ -151,6 +154,8 @@ function onKey(e: KeyboardEvent) {
   if (e.key !== "Enter") return;
   onInput();
   if (offerAsk.value) { void ask(q.value); return; }
+  const coll = collHits.value[0];
+  if (coll) { pickCollection(coll.id); (e.target as HTMLInputElement).blur(); return; }
   const first = hits.value[0];
   if (first) {
     T.select(first.id, true);
@@ -160,6 +165,11 @@ function onKey(e: KeyboardEvent) {
 }
 function pickHit(id: string) {
   T.select(id, true);
+  hitsOpen.value = false;
+  q.value = "";
+}
+function pickCollection(id: string) {
+  T.showCollection(id);
   hitsOpen.value = false;
   q.value = "";
 }
@@ -199,10 +209,13 @@ onBeforeUnmount(() => {
       <li v-if="offerAsk" class="ask-row">
         <button type="button" @click="ask(q)">Ask: <q>{{ q.trim() }}</q> <small>Enter</small></button>
       </li>
+      <li v-for="c in collHits" :key="c.id">
+        <button type="button" @click="pickCollection(c.id)">{{ c.name }} <small>Collection · {{ c.members.length }} on the tree</small></button>
+      </li>
       <li v-for="n in hits" :key="n.id">
         <button type="button" @click="pickHit(n.id)">{{ n.name }} <small>{{ sub(n) }}</small></button>
       </li>
-      <li v-if="!hits.length && !offerAsk"><button type="button" disabled>No one by that name here</button></li>
+      <li v-if="!hits.length && !collHits.length && !offerAsk"><button type="button" disabled>No one by that name here</button></li>
     </ul>
     <div v-if="askOn" class="ask-pop" :class="{ shown: popOpen }" role="status" aria-live="polite">
       <p v-if="busy && !needsTick" class="ask-msg">Asking…</p>

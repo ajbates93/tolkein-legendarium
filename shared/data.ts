@@ -86,7 +86,19 @@ export type Dates = Record<string, string>;
 /** [x, y, text, style] free-floating caption. */
 export type Note = [number, number, string, string];
 
+/** A named group that cuts across the peoples: the Istari, the Fellowship. */
+export interface Collection {
+  id: string;
+  name: string;
+  /** Comma-separated alternative names, matched by search. */
+  aka?: string;
+  description: string;
+  /** Person ids. */
+  members: string[];
+}
+
 export interface Dataset {
+  collections: Collection[];
   people: Node[];
   groups: Groups;
   links: Links;
@@ -188,5 +200,19 @@ export function validateDataset(d: Dataset): string[] {
   d.notes.forEach((n, i) => {
     if (!(Array.isArray(n) && n.length === 4 && isNum(n[0]) && isNum(n[1]) && isStr(n[2]) && isStr(n[3]))) err(`note ${i}: bad shape`);
   });
+  if (!Array.isArray(d.collections)) err("collections.json is not an array");
+  else {
+    const seen = new Set<string>();
+    for (const c of d.collections) {
+      const where = `collection ${(c as { id?: unknown }).id}`;
+      if (!isStr(c.id) || !/^[a-z0-9-]+$/.test(c.id)) err(`${where}: id must be lower-case letters, digits and hyphens`);
+      if (seen.has(c.id) || ids.has(c.id)) err(`${where}: id is already used`);
+      seen.add(c.id);
+      if (!isStr(c.name) || !isStr(c.description)) err(`${where}: name and description must be strings`);
+      if (c.aka !== undefined && !isStr(c.aka)) err(`${where}: bad aka`);
+      if (!isStrArr(c.members) || !c.members.length) err(`${where}: members must be a non-empty list`);
+      else for (const m of c.members) if (!ids.has(m)) err(`${where}: unknown member ${m}`);
+    }
+  }
   return errs;
 }

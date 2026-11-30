@@ -2,6 +2,8 @@
 import { describe, expect, it } from "vitest";
 import { legacyDataset as dataset } from "./legacy-dataset";
 import { buildTree } from "../app/utils/tree";
+import { searchCollections, collectionsOf } from "../app/utils/collections";
+import { validateDataset } from "../shared/data";
 import { editDistance, isQuestionShaped, resolveName, suggestNames } from "../app/utils/resolve";
 
 const tree = buildTree(dataset);
@@ -68,5 +70,32 @@ describe("type-ahead suggestions", () => {
   });
   it("keeps the legacy substring results when there are any", () => {
     expect(first("galadr")).toBe("galadriel");
+  });
+});
+
+describe("collections", () => {
+  const all = dataset.collections;
+  const ids = (q: string) => searchCollections(all, q).map((c) => c.id);
+  it("has valid data: every member is a person on the tree", () => {
+    expect(validateDataset(dataset)).toEqual([]);
+    const people = new Set(dataset.people.filter((n) => n.kind === "person").map((n) => n.id));
+    for (const c of all) for (const m of c.members) expect(people.has(m), `${c.id}: ${m}`).toBe(true);
+  });
+  it("finds a collection by name, alternative name and without accents", () => {
+    expect(ids("istari")).toEqual(["istari"]);
+    expect(ids("wizards")).toEqual(["istari"]);
+    expect(ids("nazgul")).toEqual(["nazgul"]);
+    expect(ids("ringwraiths")).toEqual(["nazgul"]);
+    expect(ids("fellowship")).toEqual(["fellowship"]);
+    expect(ids("sons of feanor")).toEqual(["sons-of-feanor"]);
+  });
+  it("ignores one letter and unrelated text", () => {
+    expect(ids("i")).toEqual([]);
+    expect(ids("aragorn")).toEqual([]);
+  });
+  it("lists the collections a person belongs to", () => {
+    expect(collectionsOf(all, "gandalf").map((c) => c.id)).toEqual(["istari", "fellowship"]);
+    expect(collectionsOf(all, "bilbo").map((c) => c.id)).toEqual(["thorins-company", "ring-bearers"]);
+    expect(collectionsOf(all, "finwe")).toEqual([]);
   });
 });

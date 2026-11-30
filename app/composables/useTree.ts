@@ -6,6 +6,7 @@ import { buildTree, lineage, type TreeNode } from "../utils/tree";
 import { bbox, buildEdges, buildJumps, glyph } from "../utils/geometry";
 import { goneAt, groupSet, lit } from "../utils/highlight";
 import { relate, type Relation } from "../utils/relations";
+import type { Collection } from "../../shared/data";
 import { TSTART } from "../utils/timeline";
 import { centreOn, fitBox, homeView, zoomAt, type View } from "../utils/viewport";
 import { slug } from "../utils/hash";
@@ -19,6 +20,8 @@ const allBox = bbox(tree.nodes);
 const state = reactive({
   /** Pinned person: their bloodline is highlighted and their card stays open. */
   selected: null as string | null,
+  /** Collection being shown (the Istari, the Fellowship…), by id. */
+  collection: null as string | null,
   /** People button that is on. */
   groupFocus: null as string | null,
   /** Person under the pointer or keyboard focus. Shows a card without changing the highlight. */
@@ -35,10 +38,14 @@ const state = reactive({
 /** The relationship being shown, if any. */
 const relation = shallowRef<Relation | null>(null);
 
+const collections = dataset.collections;
+const collection = computed(() => collections.find((c) => c.id === state.collection) ?? null);
+
 /** The highlight set, in the legacy page's priority: a relationship, then a selected person, then a people. */
 const highlightSet = computed<Set<string> | null>(() => {
   if (relation.value) return new Set(relation.value.highlight);
   if (state.selected && tree.byId[state.selected]?.kind === "person") return lineage(tree, state.selected);
+  if (collection.value) return new Set(collection.value.members);
   if (state.groupFocus) return groupSet(tree, state.groupFocus);
   return null;
 });
@@ -50,6 +57,7 @@ const shownCount = computed(() => (gone.value ? tree.nodes.filter((n) => n.kind 
 const cardView = computed<
   | { kind: "person"; node: TreeNode; pinned: boolean }
   | { kind: "relation"; relation: Relation }
+  | { kind: "collection"; collection: Collection }
   | null
 >(() => {
   const h = state.hover && !state.dragging ? tree.byId[state.hover] : null;
@@ -59,6 +67,7 @@ const cardView = computed<
   if (state.relFrom) return null;
   if (state.selected) return { kind: "person", node: tree.byId[state.selected]!, pinned: true };
   if (relation.value) return { kind: "relation", relation: relation.value };
+  if (collection.value) return { kind: "collection", collection: collection.value };
   return null;
 });
 
@@ -90,6 +99,7 @@ function select(id: string | null, move = false) {
     return;
   }
   relation.value = null;
+  state.collection = null;
   state.selected = id;
   state.hover = null;
   if (id && move) centre(id);
@@ -104,6 +114,7 @@ function showRelation(a: string, b: string) {
   const r = relate(tree, a, b);
   state.selected = null;
   state.hover = null;
+  state.collection = null;
   relation.value = r;
   if (r.path.length) {
     let v = fitBox(bbox(r.path.map((i) => tree.byId[i]!)), W(), H(), 1);
@@ -116,6 +127,26 @@ function showRelation(a: string, b: string) {
   }
 }
 
+/** Show a collection: highlight its members, fit them in view and open its card. */
+function showCollection(id: string) {
+  const c = collections.find((x) => x.id === id);
+  if (!c) return;
+  state.relFrom = null;
+  relation.value = null;
+  state.selected = null;
+  state.hover = null;
+  state.groupFocus = null;
+  state.collection = id;
+  setHash(id);
+  let v = fitBox(bbox(c.members.map((m) => tree.byId[m]!)), W(), H(), 1);
+  if (W() > 820) {
+    const pad = cardWidth + 24;
+    v = zoomAt(v, (W() - pad) / W(), W() / 2, H() / 2);
+    v = { ...v, tx: v.tx + pad / 2 };
+  }
+  setView(v);
+}
+
 function startRelate(id: string) {
   state.relFrom = id;
   relation.value = null;
@@ -124,6 +155,7 @@ function startRelate(id: string) {
 function toggleGroup(g: string) {
   const off = state.groupFocus === g && !state.selected && !relation.value;
   state.groupFocus = off ? null : g;
+  state.collection = null;
   state.selected = null;
   relation.value = null;
   setHash(null);
@@ -142,8 +174,8 @@ const zoomBy = (f: number, cx = W() / 2, cy = H() / 2) => setView(zoomAt(state.v
 
 export function useTree() {
   return {
-    tree, edges, jumps, glyphs, allBox,
+    tree, edges, jumps, glyphs, allBox, collections, collection,
     state, relation, highlightSet, litState, gone, shownCount, cardView,
-    select, showRelation, startRelate, toggleGroup, clearAll, centre, setView, home, fitAll, zoomBy, setCardWidth,
+    select, showRelation, showCollection, startRelate, toggleGroup, clearAll, centre, setView, home, fitAll, zoomBy, setCardWidth,
   };
 }

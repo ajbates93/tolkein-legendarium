@@ -82,7 +82,10 @@ function resize() {
 }
 
 function readHash(hash: string | Event = location.hash) {
-  const id = idFromHash(typeof hash === "string" ? hash : location.hash, (i) => i in tree.byId);
+  const raw = typeof hash === "string" ? hash : location.hash;
+  const coll = T.collections.find((c) => "#" + c.id === raw);
+  if (coll) { if (state.collection !== coll.id) T.showCollection(coll.id); return; }
+  const id = idFromHash(raw, (i) => i in tree.byId);
   if (id && id !== state.selected) {
     T.select(id);
     T.centre(id);
