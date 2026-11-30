@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        New characters are added by hand, because each one needs placing on the chart and joining to their family. Please read the [source policy](https://github.com/ajbates93/tolkein-legendarium/blob/main/CONTRIBUTING.md#which-sources-count) first.
+        New characters are added by hand, because each one needs placing on the chart and joining to their family. Please read the [source policy](https://github.com/ajbates93/tolkien-legendarium/blob/main/CONTRIBUTING.md#which-sources-count) first.
   - type: input
     id: name
     attributes:

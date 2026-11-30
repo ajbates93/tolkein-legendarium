@@ -8,9 +8,9 @@ Contributions are for the **data** (who is on the chart, how they are related, t
 
 | You want to… | Do this |
 |---|---|
-| Fix a biography, date, name, title or other name | [Open a correction issue](https://github.com/ajbates93/tolkein-legendarium/issues/new?template=correction.yml), or send a pull request (below) |
-| Correct parents, children, spouses or a person's group | [Open a correction issue](https://github.com/ajbates93/tolkein-legendarium/issues/new?template=correction.yml) |
-| Add someone who is missing | [Suggest a missing character](https://github.com/ajbates93/tolkein-legendarium/issues/new?template=new-character.yml) |
+| Fix a biography, date, name, title or other name | [Open a correction issue](https://github.com/ajbates93/tolkien-legendarium/issues/new?template=correction.yml), or send a pull request (below) |
+| Correct parents, children, spouses or a person's group | [Open a correction issue](https://github.com/ajbates93/tolkien-legendarium/issues/new?template=correction.yml) |
+| Add someone who is missing | [Suggest a missing character](https://github.com/ajbates93/tolkien-legendarium/issues/new?template=new-character.yml) |
 
 No GitHub experience is needed for an issue: fill in the form and it will be picked up.
 

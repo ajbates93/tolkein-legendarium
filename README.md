@@ -70,7 +70,7 @@ This is an unofficial fan project. It is not affiliated with or endorsed by the 
 
 Spotted a mistake, or someone missing? Corrections to the data are welcome; changes to the code are not.
 
-- **Anything:** [open an issue](https://github.com/ajbates93/tolkein-legendarium/issues/new/choose). There is a form for correcting a character and one for suggesting a missing character. No GitHub experience is needed.
+- **Anything:** [open an issue](https://github.com/ajbates93/tolkien-legendarium/issues/new/choose). There is a form for correcting a character and one for suggesting a missing character. No GitHub experience is needed.
 - **Text fixes:** biographies, dates, names and titles can also be corrected by pull request to `data/people.json` or `data/dates.json`.
 
 Where Tolkien's writings disagree, the most authoritative published source wins: *The Hobbit* and *The Lord of the Rings*, then *The Silmarillion*, then *Unfinished Tales* and the *Letters*, then *The History of Middle-earth* and later books. [CONTRIBUTING.md](CONTRIBUTING.md) has the full rules.
