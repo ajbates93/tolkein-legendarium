@@ -20,5 +20,14 @@
     "NUXT_PUBLIC_SEARCH_ENABLED": "true",
     // Public Turnstile site key (not a secret). The secret key is the Worker secret NUXT_TURNSTILE_SECRET_KEY.
     "NUXT_PUBLIC_TURNSTILE_SITE_KEY": "0x4AAAAAAGXEUEYYbOd0R5Ub"
+  },
+  // Values for preview builds of non-main branches (Workers Builds runs `npx wrangler preview`). Search is off so a
+  // preview never calls Turnstile or the model. The page is prerendered from `vars` above, so a preview still shows
+  // the box; /api/ask returns 404 there. The site key is Cloudflare's public always-pass test key.
+  "previews": {
+    "vars": {
+      "NUXT_PUBLIC_SEARCH_ENABLED": "false",
+      "NUXT_PUBLIC_TURNSTILE_SITE_KEY": "1x00000000000000000000AA"
+    }
   }
 }

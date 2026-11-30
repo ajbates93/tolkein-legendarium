@@ -79,7 +79,7 @@ Where Tolkien's writings disagree, the most authoritative published source wins:
 
 `data/*.json` is the source of truth. The port tests in `tests/logic.test.ts` and `tests/resolve.test.ts` run against a frozen copy of the original page's data (`tests/legacy-dataset.ts`), so editing the data does not break them; `tests/data.test.ts` checks the live data is valid, keeps every original id and still builds.
 
-CI (`.github/workflows/ci.yml`) runs the tests and type check on every pull request. On pull requests from anyone but the owner it also runs `scripts/check-contribution.mjs`, which fails unless the change is limited to the text of existing entries in `data/people.json` and to `data/dates.json`. Merging deploys nothing; `npm run deploy` is still a manual step.
+CI (`.github/workflows/ci.yml`) runs the tests and type check on every pull request. On pull requests from anyone but the owner it also runs `scripts/check-contribution.mjs`, which fails unless the change is limited to the text of existing entries in `data/people.json` and to `data/dates.json`. Every push to `main` deploys to production through Cloudflare Workers Builds (`npm run build`, then `npx wrangler deploy`); other branches get preview builds only. `npm run deploy` is still there for a manual deploy.
 
 ## Licence
 
