@@ -14,6 +14,11 @@
   "routes": [{ "pattern": "thelegendarium.app", "custom_domain": true }],
   "workers_dev": true,
   "preview_urls": true,
+  // Per-IP limit on /api/ask: 20 requests a minute, counted separately in each Cloudflare location. namespace_id is
+  // any positive integer not used by another rate limiter in this Cloudflare account. Read in server/api/ask.post.ts.
+  "ratelimits": [
+    { "name": "ASK_RATE_LIMITER", "namespace_id": "137464392", "simple": { "limit": 20, "period": 60 } }
+  ],
   "vars": {
     // Kill switch for the natural-language search. "false" hides the box and makes /api/ask return 404.
     // nuxt.config.ts reads these at build time too, so a change needs a rebuild and redeploy: npm run deploy.

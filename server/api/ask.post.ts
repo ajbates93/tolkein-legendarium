@@ -1,7 +1,7 @@
 // POST /api/ask { question, token } -> { intent, a, b }
 // Turns a visitor's question into a structured intent with Claude Haiku 5.5. The page resolves the names and runs
 // the relationship finder itself; the model never works out a relationship. Order matters for cost: the kill
-// switch, input checks and Turnstile all run before the model is called, so a blocked request costs nothing.
+// switch, input checks, per-IP rate limit and Turnstile all run before the model is called, so a blocked request costs nothing.
 import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
@@ -27,6 +27,7 @@ Return one of three intents:
 Copy each name exactly as the visitor wrote it, including any spelling mistakes, accents or numbers such as "II". Do not correct, expand or translate names, and do not add titles. If the visitor uses a well-known epithet or alternative name instead of a name (for example "the Witch-king" or "Strider"), copy that. Never answer the question itself.`;
 
 interface Body { question?: unknown; token?: unknown }
+interface RateLimiter { limit(options: { key: string }): Promise<{ success: boolean }> }
 
 async function verifyTurnstile(secret: string, token: string, ip: string | undefined): Promise<boolean> {
   const form = new FormData();
@@ -59,6 +60,21 @@ export default defineEventHandler(async (event): Promise<Intent> => {
   }
 
   const ip = getRequestHeader(event, "cf-connecting-ip") ?? undefined;
+  // Per-IP limit, set in wrangler.jsonc. If it is missing or fails, carry on: Turnstile and the Anthropic spend limit
+  // still apply, and a limiter fault should not take search down.
+  const limiter = (event.context.cloudflare?.env as { ASK_RATE_LIMITER?: RateLimiter } | undefined)?.ASK_RATE_LIMITER;
+  let allowed = true;
+  if (limiter && ip) {
+    try {
+      allowed = (await limiter.limit({ key: ip })).success;
+    } catch (e) {
+      console.error("ask: rate limiter error", e instanceof Error ? e.message : e);
+    }
+  } else if (!limiter && !import.meta.dev) {
+    console.error("ask: missing ASK_RATE_LIMITER binding");
+  }
+  if (!allowed) throw createError({ statusCode: 429, statusMessage: "Too many questions right now. Try again shortly." });
+
   let human = false;
   try {
     human = await verifyTurnstile(secret, token, ip);
