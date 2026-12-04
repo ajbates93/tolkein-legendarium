@@ -76,6 +76,14 @@ export default defineNuxtConfig({
           innerHTML:
             "try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}",
         },
+        // Cloudflare Web Analytics: counts page views without cookies or local storage. The token is public. The script
+        // and the endpoint it reports to are allowed in the page's Content-Security-Policy by scripts/csp.mjs.
+        {
+          src: "https://static.cloudflareinsights.com/beacon.min.js",
+          type: "module",
+          "data-cf-beacon": JSON.stringify({ token: "9d8991d9f497442cbda7955759f995ed" }),
+          tagPosition: "bodyClose",
+        },
       ],
     },
   },

@@ -22,14 +22,17 @@ for (const m of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)) {
 if (!hashes.length) throw new Error("csp.mjs: found no inline scripts in index.html; has the page changed?");
 
 const TURNSTILE = "https://challenges.cloudflare.com";
+// Cloudflare Web Analytics, added in nuxt.config.ts: the beacon script, and the endpoint it sends page views to.
+const ANALYTICS_SCRIPT = "https://static.cloudflareinsights.com/beacon.min.js";
+const ANALYTICS_ENDPOINT = "https://cloudflareinsights.com";
 const policy = [
   "default-src 'self'",
-  `script-src 'self' ${hashes.join(" ")} ${TURNSTILE}`,
+  `script-src 'self' ${hashes.join(" ")} ${TURNSTILE} ${ANALYTICS_SCRIPT}`,
   // Vue renders style attributes (people colours, card position), so inline styles stay allowed; scripts do not.
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
   "font-src 'self'",
-  "connect-src 'self'",
+  `connect-src 'self' ${ANALYTICS_ENDPOINT}`,
   `frame-src ${TURNSTILE}`,
   "object-src 'none'",
   "base-uri 'self'",
