@@ -227,6 +227,7 @@ onBeforeUnmount(() => { document.removeEventListener("pointerdown", onDocDown); 
             <p>Relationships follow the “Definitive Family Tree of the Tolkien Legendarium” (v7) by u/PotterGandalf117. Biographies summarise J.R.R. Tolkien's writings. Hobbit families were added using <a href="https://thainsbook.minastirith.cz/" target="_blank" rel="noopener">The Thain's Book</a>, originally at tuckborough.net.</p>
             <p>Spotted a mistake, or someone missing? <a href="https://github.com/ajbates93/tolkien-legendarium/issues/new/choose" target="_blank" rel="noopener">Suggest a correction on GitHub</a>. Where Tolkien's writings disagree, the published books come first.</p>
             <p>Made by Alex Bates. More at <a href="https://alexbates.dev" rel="author">alexbates.dev</a>.</p>
+            <p>Visits are counted with Cloudflare Web Analytics, which does not use cookies.</p>
           </div>
         </div>
       </nav>
