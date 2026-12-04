@@ -224,7 +224,7 @@ onBeforeUnmount(() => { document.removeEventListener("pointerdown", onDocDown); 
             <h3>About this chart</h3>
             <p>From the Music of the Ainur to the Fourth Age. Hover a name for its story; select it to trace the bloodline.</p>
             <p>Every people on the original chart: Ainur, Elves, Dwarves, Men, Hobbits, Ents, Eagles and the servants of the Enemy.</p>
-            <p>Relationships follow the “Definitive Family Tree of the Tolkien Legendarium” (v7) by u/PotterGandalf117. Biographies summarise J.R.R. Tolkien's writings. Hobbit families were added using <a href="https://thainsbook.minastirith.cz/" target="_blank" rel="noopener">The Thain's Book</a>, originally at tuckborough.net.</p>
+            <p>Relationships follow the <a href="https://www.reddit.com/r/lotr/comments/13mpqxm/the_definitive_family_tree_of_the_tolkien/" target="_blank" rel="noopener">“Definitive Family Tree of the Tolkien Legendarium”</a> (v7) by u/PotterGandalf117. Biographies summarise J.R.R. Tolkien's writings. Hobbit families were added using <a href="https://thainsbook.minastirith.cz/" target="_blank" rel="noopener">The Thain's Book</a>, originally at tuckborough.net.</p>
             <p>Spotted a mistake, or someone missing? <a href="https://github.com/ajbates93/tolkien-legendarium/issues/new/choose" target="_blank" rel="noopener">Suggest a correction on GitHub</a>. Where Tolkien's writings disagree, the published books come first.</p>
             <p>Made by Alex Bates. More at <a href="https://alexbates.dev" rel="author">alexbates.dev</a>.</p>
             <p>Visits are counted with Cloudflare Web Analytics, which does not use cookies.</p>

@@ -62,7 +62,7 @@ Run the last two against `npm run preview` (`http://localhost:8787/`) built with
 
 ## Sources and credit
 
-The relationships follow the "Definitive Family Tree of the Tolkien Legendarium" (v7) by u/PotterGandalf117. Biographies and dates summarise J.R.R. Tolkien's published writings and were written from memory, so some dates may be wrong. The hobbit families added later were drawn from the family trees on [The Thain's Book](https://thainsbook.minastirith.cz/), an encyclopedia originally at tuckborough.net, which cites Appendix C of *The Lord of the Rings*; some other dates and parents were also checked against it. The biographies and the layout are our own.
+The relationships follow the ["Definitive Family Tree of the Tolkien Legendarium"](https://www.reddit.com/r/lotr/comments/13mpqxm/the_definitive_family_tree_of_the_tolkien/) (v7) by u/PotterGandalf117. Biographies and dates summarise J.R.R. Tolkien's published writings and were written from memory, so some dates may be wrong. The hobbit families added later were drawn from the family trees on [The Thain's Book](https://thainsbook.minastirith.cz/), an encyclopedia originally at tuckborough.net, which cites Appendix C of *The Lord of the Rings*; some other dates and parents were also checked against it. The biographies and the layout are our own.
 
 This is an unofficial fan project. It is not affiliated with or endorsed by the Tolkien Estate or Middle-earth Enterprises.
 
